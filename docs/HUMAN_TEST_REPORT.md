@@ -237,6 +237,15 @@ was a local recovery step. A fresh server can still start on its default map.
 The human retest of the changed failure display and successful live execution
 is pending.
 
+The December 4 follow-up also found that the single-run launch page kept only
+its original acceptance receipt. It now follows that run's progress and final
+status on the same page, displays execution errors, identifies stale status
+after a connection failure and offers a refresh action. The implementation
+reuses the existing run-status polling and cancellation of reads when hidden.
+All 404 frontend tests and the production build passed. The two new regression
+cases cover a running-to-failed transition and a failed status refresh. Manual
+retest remains pending.
+
 ## Release assessment and remaining work
 
 ### November 5–6 human S15 comparison and native evidence checks

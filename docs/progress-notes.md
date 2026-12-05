@@ -868,3 +868,13 @@ Loading Town03 on the owned server allowed a standalone wet dusk TransFuser
 confirmation to complete with 121 frames and 8.02 m of ego displacement. The
 first cancelled diagnostic and failed suite remain in the evidence record.
 All 402 frontend tests and the production build passed. [Recovery details](validation/s10-s19-acceptance-20261105.md#november-6-live-suite-failure-and-recovery)
+
+## December 4 — follow the launched run on the scenario page
+
+The scenario launch screen now follows the accepted run's current progress and
+terminal status. Execution errors appear there, and a failed read labels the
+last confirmed status. Users can refresh the status or follow the existing
+run-detail link. The original acceptance receipt keeps the submitted identity
+and settings. This addresses the reported lack of dashboard updates while
+using the existing serial polling and revision checks. All 404 frontend tests
+and the production build pass. The human retest is pending.

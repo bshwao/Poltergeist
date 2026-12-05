@@ -48,6 +48,8 @@ function setup(t, props = {}, mocks = {}) {
   api.getAgentReadiness = async () => { throw new Error("Unexpected readiness request"); };
   api.getSimulationQueue = async () => { throw new Error("Unexpected queue request"); };
   api.launchSimulation = async () => { throw new Error("Unexpected launch request"); };
+  api.getSimulation = async () => ({ ...accepted(), revision: 1, simulation: { ...accepted().simulation, progress: 0 } });
+  api.getSimulationProgress = async () => ({ status: "queued", progress: 0, revision: 1 });
   Object.assign(api, mocks);
   let view;
   act(() => { view = TestRenderer.create(React.createElement(LaunchPanel, { scenario: structuredClone(recipe), disabledReason: null, ...props })); });
@@ -177,6 +179,41 @@ test("an accepted queued run shows its ID and acceptance status without assertin
   assert.match(text(receipt), /Queue position at acceptanceNot available/);
   assert.match(text(receipt), /does not track its subsequent progress or outcome/);
   assert.doesNotMatch(text(receipt), /completed|successful/i);
+});
+
+test("the launch page follows running progress and displays a later execution failure", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const failure = "Requested map 'Town03' differs from current map 'Carla/Maps/Town10HD_Opt'";
+  let progressReads = 0, launches = 0;
+  const view = setup(t, {}, {
+    launchSimulation: async () => { launches++; return accepted(); },
+    getSimulation: async () => progressReads < 2
+      ? { ...accepted(), revision: 1, simulation: { ...accepted().simulation, progress: 0 } }
+      : { ...accepted("failed"), revision: 3, result: {}, simulation: { ...accepted("failed").simulation, progress: .4, error: failure } },
+    getSimulationProgress: async () => ({ status: ++progressReads === 1 ? "running" : "failed", progress: .4, revision: progressReads + 1, error: progressReads === 1 ? null : failure }),
+  });
+  choose(view, "test");
+  await submit(view);
+  const status = () => view.root.findByProps({ "aria-label": "Launched run status" });
+  assert.match(text(status()), /Current run status · running · 40%/);
+  await act(async () => t.mock.timers.tick(1201));
+  assert.match(text(status()), /Current run status · failed · 40%/);
+  assert.match(text(status()), /Town03.*Town10HD_Opt/);
+  await act(async () => t.mock.timers.tick(1201));
+  assert.equal(progressReads, 2);
+  assert.equal(launches, 1);
+});
+
+test("launch status identifies a stale observation when its progress refresh fails", async t => {
+  const view = setup(t, {}, {
+    launchSimulation: async () => accepted(),
+    getSimulationProgress: async () => { throw new ApiError("The API could not be reached"); },
+  });
+  choose(view, "test");
+  await submit(view);
+  const status = view.root.findByProps({ "aria-label": "Launched run status" });
+  assert.match(text(status), /Last confirmed run status · queued · 0%/);
+  assert.match(text(status), /API could not be reached/);
 });
 
 test("a late acceptance remains visible after the recipe changes and retains the submitted snapshot", async t => {

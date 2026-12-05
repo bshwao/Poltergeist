@@ -9,11 +9,26 @@ import {
 import type { RunMode } from "./launch-form";
 import { simulationLink } from "../navigation";
 import { AgentIdentity } from "./AgentIdentity";
+import { useSimulation } from "../hooks/useSimulation";
 
 type Receipt = { record: SimulationRecord; recipeJson: string; name: string; mode: RunMode; agentId: string | null };
 type Failure = { message: string; uncertain: boolean; issues: { path: string; message: string }[] };
 const canonicalSnapshot = (value: unknown) => JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+
+function LaunchRunStatus({ id, active }: { id: string; active: boolean }) {
+  const state = useSimulation(id, active);
+  const latest = state.progress ?? state.record?.simulation;
+  return <div className="notice" aria-label="Launched run status">
+    <p role="status"><strong>{state.error ? "Last confirmed run status" : "Current run status"}</strong> · {latest?.status ?? "Checking…"}
+      {latest && ` · ${(latest.progress * 100).toFixed(0)}%`}</p>
+    {latest?.status === "queued" && <p>Waiting for execution to start. Simulator and controller setup can take time.</p>}
+    {latest && <progress aria-label="Launched run progress" value={latest.progress} max={1} />}
+    {latest?.error && <p className="notice error-notice" role="alert">{latest.error}</p>}
+    {state.error && <p role="alert">{state.error}</p>}
+    <button type="button" className="button secondary small" disabled={!active || state.loading} onClick={state.refresh}>Refresh run status</button>
+  </div>;
+}
 
 export function LaunchPanel({ scenario, disabledReason, active = true, registryRevision = 0 }: { scenario: Scenario | null; disabledReason: string | null; active?: boolean; registryRevision?: number }) {
   const prefix = useId();
@@ -307,6 +322,7 @@ export function LaunchPanel({ scenario, disabledReason, active = true, registryR
         {failure && <div className="notice error-notice" role="alert"><strong>{failure.uncertain ? "Run acceptance is uncertain" : "Run was not accepted"}</strong><p>{failure.message}</p>{failure.issues.length > 0 && <ul>{failure.issues.map((issue, index) => <li key={index}><code>{issue.path || "launch"}</code>: {issue.message}</li>)}</ul>}{failure.uncertain && <p>Check <a href="#simulations">run history</a> before retrying. The server may have accepted this run even though its response was lost.</p>}</div>}
         {receipt && <div className="launch-receipt notice"><strong>Run accepted{priorRecipe ? " for a prior recipe" : ""}</strong><p>{receipt.name} · {receipt.mode === "carla" ? "CARLA" : "Synthetic test"}</p><AgentIdentity simulation={receipt.record.simulation} /><dl><div><dt>Run ID</dt><dd><code>{receipt.record.simulation.id}</code></dd></div><div><dt>Controller registration</dt><dd>{receipt.agentId ? <code>{receipt.agentId}</code> : "Baseline controller"}</dd></div><div><dt>Status at acceptance</dt><dd>{receipt.record.simulation.status}</dd></div><div><dt>Queue position at acceptance</dt><dd>{receipt.record.job?.queue_position ?? "Not available"}</dd></div></dl><p className="field-hint">The API accepted this run. This receipt does not track its subsequent progress or outcome.</p><a className="button secondary" href={simulationLink(receipt.record.simulation.id)}>Track this run</a></div>}
       </div>
+      {receipt && <LaunchRunStatus key={receipt.record.simulation.id} id={receipt.record.simulation.id} active={active} />}
     </section>
   );
 }
