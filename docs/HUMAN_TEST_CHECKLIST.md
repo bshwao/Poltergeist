@@ -255,8 +255,10 @@ default policy, the JSON download and the saved comparison after refresh.
 On December 5, the tester repeated the download, opened the JSON and supplied
 the matching `operation_id`. They then refreshed after an actual restart of the
 same acceptance API and confirmed completed status, both cases and the
-AIM/TransFuser comparison. The report records those scoped passes; other exported
-fields and the separate U12 connection-loss/retry observations remain unverified.
+AIM/TransFuser comparison. They also supplied the exported inconclusive state
+and default policy (minimum 3 pairs; severity threshold 5, contact threshold 0).
+The report records those scoped passes; exported assessment values and the
+separate U12 connection-loss/retry observations remain unverified.
 These observations do not pass the separate synthetic Test F procedure above.
 
 The tester also opened native candidate
