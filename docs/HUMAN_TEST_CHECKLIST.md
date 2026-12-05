@@ -257,8 +257,10 @@ the matching `operation_id`. They then refreshed after an actual restart of the
 same acceptance API and confirmed completed status, both cases and the
 AIM/TransFuser comparison. They also supplied the exported inconclusive state
 and default policy (minimum 3 pairs; severity threshold 5, contact threshold 0).
-The report records those scoped passes; exported assessment values and the
-separate U12 connection-loss/retry observations remain unverified.
+They confirmed zero observed severity pairs and a null mean change in the first
+severity assessment. The report records those scoped passes; the exported
+observed contact comparison and separate U12 connection-loss/retry observations
+remain unverified.
 These observations do not pass the separate synthetic Test F procedure above.
 
 The tester also opened native candidate

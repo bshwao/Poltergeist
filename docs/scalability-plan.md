@@ -462,8 +462,11 @@ metric assessments. Clear-case braking/clearance worsen under the selected
 thresholds; severity and clear-case TTC remain unavailable. Same Python and
 dependency fingerprints do not make this a weights-only comparison: architecture,
 preprocessing and checkpoint change, and AIM explicitly ignores the declared
-LiDAR. The tester confirmed opening the completed comparison and both cases;
-report review/export/reopen and broader human/hardware acceptance remain.
+LiDAR. The tester confirmed the completed comparison, clear-case peak result,
+unavailable severity, download identity, exported default policy/null severity
+and reopening after an actual API restart. The exported observed contact
+comparison and broader human/hardware acceptance remain; the
+[human report](HUMAN_TEST_REPORT.md) records each scoped observation.
 See the [agent guide](evidence-regression-agents.md).
 
 - Compare frozen model versions on matched saved recipes and seeds, recording
