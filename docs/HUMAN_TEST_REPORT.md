@@ -263,8 +263,9 @@ Suite run: `97d512f2-8505-4e9c-a7f0-190c33bc3ff2`.
 | F-N2 select Peak deceleration in Regression Agent | “Peak deceleration stays selected” after the instruction to retain the 1 m/s² threshold and minimum 3 matched pairs | PASS for checkbox selection retention only; report values not yet manually verified |
 | F-N3a review the peak-deceleration result | “Yes, those results match” for Clear lead braking, Worsening pattern observed, 3/3 pairs and mean change about +3.667, with threshold 1 m/s² and minimum 3 pairs | PASS for these displayed values only |
 | F-N3b review missing severity after refresh | “Yes, severity is unavailable and the review is inconclusive” using the default Heuristic severity / Contact episodes selection | PASS for visible unavailable severity and the default-policy outcome |
-| F-N4a download the regression review | “Yes, the JSON file downloaded” after Download regression review, expecting `poltergeist-regression-97d512f2-8505-4e9c-a7f0-190c33bc3ff2.json` | PASS for the observed browser download; downloaded file contents have not been inspected |
+| F-N4a download the regression review | “Yes, the JSON file downloaded” after Download regression review, expecting `poltergeist-regression-97d512f2-8505-4e9c-a7f0-190c33bc3ff2.json` | PASS for the observed browser download; the later file-identity check is F-N4c |
 | F-N4b reopen the saved comparison | “Yes, the saved comparison is still there” after refreshing, expecting completed status, both named cases and AIM/TransFuser | PASS for persistence across browser refresh; not a backend restart test |
+| F-N4c locate and open a fresh regression export — December 5 | The tester could not find the earlier file in browser Downloads. After reopening the same comparison, they answered “yes” to completed status, the download control appearing after review, and a fresh completed download with the expected filename. Asked to open it in Notepad and inspect its identity, they supplied `"operation_id": "97d512f2-8505-4e9c-a7f0-190c33bc3ff2"`. | PASS for the fresh download and readable matching operation identity. The missing earlier download does not establish an export failure. Other exported fields and backend-restart recovery have not been personally verified. |
 | N-A1 open the saved native candidate | “Yes, all three match” for completed status, CARLA mode and 121 telemetry frames on `1033955b-efe0-4003-9682-2a01296909dc` | PASS for visible run identity/status/mode/frame count |
 | N-A2 analyze the saved candidate | “Yes, the coverage, value and frame match” for 121 reviewed frames, incomplete safety coverage and about 26.4 m/s² at frame 815261 / 1.200 s | PASS for the displayed Analyst summary and braking citation |
 | N-A3 follow the peak-frame link | “Yes, it selects that frame and value” after Inspect frame 815261, expecting Measured motion at 1.200 s and about 26.351 m/s² | PASS for the selected frame/time and displayed deceleration |
@@ -274,7 +275,8 @@ Suite run: `97d512f2-8505-4e9c-a7f0-190c33bc3ff2`.
 
 Native execution, independent metric/report audits and CI are engineering
 evidence recorded separately. Only the explicit observations above establish
-these manual passes. Earlier A11–A14, file-content inspection and backend-restart
+these manual passes. The December 5 follow-up verifies the downloaded operation
+identity only. Earlier A11–A14, the other exported fields and backend-restart
 recovery remain unobserved.
 
 ### November 5 engineering findings under the adjusted S10–S19 plan

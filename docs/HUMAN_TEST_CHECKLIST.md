@@ -252,9 +252,11 @@ The tester explicitly confirmed completed status and both named cases, retained
 Peak deceleration selection, the clear-case worsening result (3/3 pairs, mean
 about +3.667 with threshold 1 m/s² / minimum 3), unavailable severity under the
 default policy, the JSON download and the saved comparison after refresh.
-The report records each scoped PASS; downloaded file contents and recovery
-after restarting the backend have not been inspected by the tester. These
-observations do not pass the separate synthetic Test F procedure above.
+On December 5, the tester repeated the download, opened the JSON and supplied
+the matching `operation_id`. The report records that scoped PASS; other exported
+fields and recovery after restarting the backend have not been inspected by the
+tester. These observations do not pass the separate synthetic Test F procedure
+above.
 
 The tester also opened native candidate
 `1033955b-efe0-4003-9682-2a01296909dc`, confirming completed/CARLA/121 frames,
