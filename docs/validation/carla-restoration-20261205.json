@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-05",
+  "application_source": "847900be8e5df11c4bd88775fc09d33324c96a44",
+  "download": {
+    "source_release": "https://github.com/carla-simulator/carla/releases/tag/0.9.16",
+    "download_url": "https://downloads.carlasim.com/Windows/CARLA_0.9.16.zip",
+    "bytes": 7812252810,
+    "observed_sha256": "0972f26fa3f1c741fbfcb4602b4ccf520415b8f8cf3d06cb83c9502fe8118bd2",
+    "elapsed_seconds": 112.51499999999942,
+    "scope": "Official HTTPS archive acquisition and observed byte count/hash. ZIP integrity and installation remain to be checked."
+  },
+  "installation": {
+    "executable": "C:\\Users\\glass\\Downloads\\CARLA_0.9.16\\CarlaUE4.exe",
+    "expanded_bytes": 19398059218,
+    "file_count": 31417,
+    "zip_crc_checks": "passed while reading every extracted member",
+    "elapsed_seconds": 187.21899999999732
+  },
+  "startup": {
+    "executable": "C:\\Users\\glass\\Downloads\\CARLA_0.9.16\\CarlaUE4.exe",
+    "launcher_pid": 1464,
+    "arguments": [
+      "C:\\Users\\glass\\Downloads\\CARLA_0.9.16\\CarlaUE4.exe",
+      "/Game/Carla/Maps/Town03",
+      "-carla-rpc-port=2000",
+      "-quality-level=Low",
+      "-windowed",
+      "-ResX=640",
+      "-ResY=360",
+      "-nosound"
+    ],
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "requested_map": "Town03",
+    "map": "Carla/Maps/Town10HD_Opt",
+    "synchronous": false,
+    "dynamic_actor_ids": [],
+    "wall_seconds": 44.5780000000002,
+    "new_executions": 0
+  },
+  "execution": {
+    "passed": true,
+    "simulation_id": "5573b41d-94c5-4fd8-8a87-4cab83eb0aa1",
+    "mode": "carla",
+    "controller": "baseline",
+    "map": "Carla/Maps/Town10HD_Opt",
+    "status": "completed",
+    "frames": 41,
+    "measured_duration_s": 2.0000000298023224,
+    "ego_displacement_m": 6.378095862741322,
+    "world_restored": true,
+    "wall_seconds": 3.2970000000000255,
+    "scope": "One new standalone installation diagnostic. Prior discovery and trained-comparison operations were retained."
+  },
+  "manual_acceptance": "pending",
+  "service_launch": "Foreground tool sessions after detached launch was rejected by automatic approval review with blocked by policy."
+}
