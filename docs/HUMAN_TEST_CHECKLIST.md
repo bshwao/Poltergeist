@@ -253,10 +253,11 @@ Peak deceleration selection, the clear-case worsening result (3/3 pairs, mean
 about +3.667 with threshold 1 m/s² / minimum 3), unavailable severity under the
 default policy, the JSON download and the saved comparison after refresh.
 On December 5, the tester repeated the download, opened the JSON and supplied
-the matching `operation_id`. The report records that scoped PASS; other exported
-fields and recovery after restarting the backend have not been inspected by the
-tester. These observations do not pass the separate synthetic Test F procedure
-above.
+the matching `operation_id`. They then refreshed after an actual restart of the
+same acceptance API and confirmed completed status, both cases and the
+AIM/TransFuser comparison. The report records those scoped passes; other exported
+fields and the separate U12 connection-loss/retry observations remain unverified.
+These observations do not pass the separate synthetic Test F procedure above.
 
 The tester also opened native candidate
 `1033955b-efe0-4003-9682-2a01296909dc`, confirming completed/CARLA/121 frames,

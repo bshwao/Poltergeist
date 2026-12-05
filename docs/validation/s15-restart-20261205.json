@@ -1,0 +1,27 @@
+{
+  "schema_version": "poltergeist-s15-restart-acceptance-v1",
+  "date": "2026-12-05",
+  "source_commit": "8c8b593cdc315c7930809a1bb4be3e2b07d2231e",
+  "operation_id": "97d512f2-8505-4e9c-a7f0-190c33bc3ff2",
+  "engineering_evidence": {
+    "storage_directory": "validation-evidence/s10-s19-20261105/data",
+    "private_receipts": "validation-evidence/s15-restart-20261205-76918d7b",
+    "both_work_queues_idle_before_stop": true,
+    "api_process_before": 31148,
+    "api_process_after": 33628,
+    "same_launcher_and_storage": true,
+    "suite_status_after": "completed",
+    "case_count_after": 2,
+    "trial_count_after": 12,
+    "suite_response_sha256_before": "c1d098bcfee1988f37664ff99ff2ce87c9c0ed6d49ad92b94f09de22d1f6a51b",
+    "suite_response_sha256_after": "c1d098bcfee1988f37664ff99ff2ce87c9c0ed6d49ad92b94f09de22d1f6a51b",
+    "new_executions_started_by_check": 0
+  },
+  "human_observation": {
+    "action": "Refresh the same saved comparison after the API restart.",
+    "expected": "Completed status, both braking cases, and the AIM/TransFuser comparison remain visible.",
+    "reply": "yes",
+    "result": "PASS",
+    "scope": "This saved comparison reopens after restart. Other exported fields, U12 connection-loss/retry observations, and broader recovery paths remain unverified."
+  }
+}
