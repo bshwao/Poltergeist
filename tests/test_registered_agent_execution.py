@@ -32,6 +32,12 @@ from simulator.errors import SimulationError
 from simulator.test_adapter import TestSimulationAdapter
 
 
+# Worker startup alone may legitimately use its 30-second load deadline. These
+# integration waits must also allow reset, the short episode and finalization,
+# including on a busy Windows runner. Agent operation deadlines stay unchanged.
+INTEGRATION_TIMEOUT_S = 60
+
+
 def scene(*, sensors=False):
     recipe = {
         "name": "registered-agent-execution", "duration_s": .1,
@@ -128,7 +134,7 @@ def calls(log):
     return [json.loads(line) for line in log.read_text(encoding="utf-8").split("\n")[:-1]]
 
 
-def wait_until(predicate, *, timeout=15):
+def wait_until(predicate, *, timeout=INTEGRATION_TIMEOUT_S):
     deadline = monotonic() + timeout
     while monotonic() < deadline:
         value = predicate()
@@ -138,7 +144,7 @@ def wait_until(predicate, *, timeout=15):
     raise AssertionError("Registered agent did not reach the expected state")
 
 
-def finished(client, simulation_id, *, timeout=15):
+def finished(client, simulation_id, *, timeout=INTEGRATION_TIMEOUT_S):
     last_state = {}
     def result():
         response = client.get(f"/simulations/{simulation_id}")

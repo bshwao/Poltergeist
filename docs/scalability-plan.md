@@ -463,9 +463,10 @@ thresholds; severity and clear-case TTC remain unavailable. Same Python and
 dependency fingerprints do not make this a weights-only comparison: architecture,
 preprocessing and checkpoint change, and AIM explicitly ignores the declared
 LiDAR. The tester confirmed the completed comparison, clear-case peak result,
-unavailable severity, download identity, exported default policy/null severity
-and reopening after an actual API restart. The exported observed contact
-comparison and broader human/hardware acceptance remain; the
+unavailable severity, download identity, exported default policy/null severity,
+three observed contact pairs with zero mean change, and reopening after an actual
+API restart. These representative human report/export/reopen follow-ups pass on
+this PC; broader human/hardware acceptance remains. The
 [human report](HUMAN_TEST_REPORT.md) records each scoped observation.
 See the [agent guide](evidence-regression-agents.md).
 
