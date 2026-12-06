@@ -1,0 +1,417 @@
+{
+  "schema_version": "poltergeist-s16-pedestrian-native-validation-v1",
+  "date": "2026-12-05",
+  "source_commit": "b1510696591dcc3c4de49ad7e6c3cd3552b7a7f7",
+  "scope": "Two native trained-policy input/control checks on one mapped pedestrian scene; human Test B, route success, avoidance, general driving quality and safety are separate.",
+  "hardware": {
+    "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics",
+    "logical_processors": 16,
+    "physical_memory_bytes": 16438054912,
+    "available_gpus": [
+      "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "AMD Radeon(TM) 780M Graphics"
+    ],
+    "policy_device": "cpu"
+  },
+  "carla": {
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "map": "Town10HD_Opt",
+    "quality": "Low",
+    "existing_instance_reused": true,
+    "map_reloaded": false
+  },
+  "scenario": {
+    "schema_version": "1.0",
+    "name": "S16 mapped Town10 pedestrian sensor coverage",
+    "template": "pedestrian_crossing",
+    "description": "A pedestrian begins crossing from the ego vehicle's right after a delay.",
+    "map": "Town10HD_Opt",
+    "seed": 102,
+    "duration_s": 6.0,
+    "fixed_delta_seconds": 0.05,
+    "weather": {
+      "cloudiness": 0.0,
+      "precipitation": 0.0,
+      "wetness": 0.0,
+      "fog_density": 0.0,
+      "sun_altitude_deg": 70.0
+    },
+    "actors": [
+      {
+        "type": "ego_vehicle",
+        "id": "ego",
+        "blueprint": "vehicle.tesla.model3",
+        "spawn": {
+          "position": {
+            "x": -64.64484405517578,
+            "y": 24.471010208129883,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": 0.0
+          }
+        },
+        "spawn_point_index": null,
+        "relative_spawn": null,
+        "speed_mps": 2.0
+      },
+      {
+        "type": "pedestrian",
+        "id": "pedestrian",
+        "blueprint": "walker.pedestrian.0001",
+        "spawn": null,
+        "spawn_point_index": null,
+        "relative_spawn": {
+          "anchor_actor_id": "ego",
+          "offset_m": {
+            "x": 14.0,
+            "y": 4.0,
+            "z": 0.0
+          },
+          "yaw_offset_deg": -90.0
+        },
+        "speed_mps": 0.0
+      }
+    ],
+    "events": [
+      {
+        "action": "set_speed",
+        "actor_id": "pedestrian",
+        "trigger_time_s": 1.0,
+        "speed_mps": 1.4
+      }
+    ],
+    "driving_task": {
+      "route_owner": "framework",
+      "destination": {
+        "position": {
+          "x": -45.29780578613281,
+          "y": 3.084341049194336,
+          "z": 0.0
+        },
+        "rotation": {
+          "pitch_deg": 0.0,
+          "yaw_deg": -90.1612319946289,
+          "roll_deg": 0.0
+        }
+      },
+      "route": [],
+      "target_speed_mps": 3.0,
+      "completion_radius_m": 2.0,
+      "completion_height_tolerance_m": 2.0,
+      "completion_speed_mps": null,
+      "completion_hold_s": 0.0,
+      "stop_on_completion": false
+    },
+    "location": null,
+    "event": null,
+    "occlusion": false,
+    "parameters": {
+      "ego_speed_mps": 2.0,
+      "precipitation_pct": 0.0,
+      "fog_density_pct": 0.0,
+      "sun_altitude_deg": 70.0,
+      "pedestrian_speed_mps": 1.4,
+      "pedestrian_distance_m": 14.0,
+      "pedestrian_lateral_offset_m": 4.0,
+      "crossing_delay_s": 1.0
+    }
+  },
+  "attempts": {
+    "original_limit": 2,
+    "replacement_additional_limit": 2,
+    "aggregate_limit": 3,
+    "admitted_attempts": 3,
+    "completed_runs": 2,
+    "retained_failure": {
+      "simulation_id": "214dbd45-3a9a-4cf7-b26c-7b52287c45f1",
+      "status": "failed",
+      "frames": 0,
+      "error": "initialization: ActorPlacementError: Actor pedestrian: pedestrian spawn must be on a sidewalk or a validated template crossing",
+      "world_restored": true,
+      "transfuser_admitted": false
+    },
+    "actual_simulated_seconds": 12,
+    "aggregate_admitted_duration_limit_s": 18,
+    "replacement_execution_wall_s": 131.59400000000096,
+    "replacement_wall_limit_s": 600,
+    "timing_scope": "Execution wall time starts after full managed-environment integrity verification; preparation is excluded.",
+    "original_plan_sha256": "3bbf3801de4e708095d844e1f05aa4f775da9ad1f17b62390d652204358a754c",
+    "replacement_plan_sha256": "bf62378e92a0125b57ef8aeb442b5aeae11e7517ea019e4c6b897485e40628b3",
+    "geometry_preflight": {
+      "candidate_index": 0,
+      "map": "Carla/Maps/Town10HD_Opt",
+      "earlier_rejections": [],
+      "actors_spawned": 0,
+      "world_ticked": false,
+      "spawns": {
+        "ego": {
+          "position": {
+            "x": -64.64484405517578,
+            "y": 24.471010208129883,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": 0.0
+          }
+        },
+        "pedestrian": {
+          "position": {
+            "x": -50.656012198486835,
+            "y": 28.50989412392697,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -89.84080201387405,
+            "roll_deg": -0.0
+          }
+        }
+      },
+      "native_template_layout_and_actor_placement_checks": "passed"
+    }
+  },
+  "runs": [
+    {
+      "model": "aim",
+      "simulation_id": "7ec0385b-1eb0-4c01-8974-798841789189",
+      "frames": 121,
+      "decisions": 120,
+      "ego_displacement_m": 2.8753880933666647,
+      "walker_displacement_m": 6.5603550331120815,
+      "initial_speed_mps": 2.0591250366065945,
+      "route_outcome": "timed_out",
+      "termination_reason": "duration_elapsed",
+      "final_distance_to_goal_m": 26.53842206055846,
+      "policy_step_timing": {
+        "samples": 120,
+        "p95_s": 0.12125669999659294,
+        "maximum_s": 0.1315312000006088,
+        "budget_s": 2.0,
+        "budget_misses": 0,
+        "scope": "All recorded policy steps; excludes worker startup, persistence/I/O and environment verification."
+      },
+      "parameter_count": 21470722,
+      "checkpoint_sha256": "176d7a613bd476dd3be5863d42be4a1ea5d6697781c835d9e2a65e17cd89d748",
+      "source_revision": "6d1d0421598e3767ced97a113739a40a621cdc25",
+      "device": "cpu",
+      "native_sensor_source": "carla_sensors",
+      "ground_truth_actor_inputs": false,
+      "assistance": [
+        "ideal_ego_kinematics",
+        "framework_navigation"
+      ],
+      "aim_ignores_declared_lidar": true,
+      "world_restored": true,
+      "metrics": {
+        "collision_count": 0,
+        "min_clearance_m": 8.615163421429905,
+        "min_ttc_s": null,
+        "max_deceleration_mps2": 26.538421237296088,
+        "hard_braking_count": 4,
+        "severity": null,
+        "coverage": {
+          "total_frames": 121,
+          "collision_frames": 121,
+          "traffic_rule_frames": 120,
+          "braking_frames": 121,
+          "clearance_frames": 121,
+          "ttc_frames": 121,
+          "actor_pairs": 121,
+          "clearance_pairs": 121,
+          "ttc_pairs": 121,
+          "has_gaps": false
+        }
+      },
+      "resolved_spawns": {
+        "ego": {
+          "position": {
+            "x": -64.64484405517578,
+            "y": 24.471010208129883,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": 0.0
+          }
+        },
+        "pedestrian": {
+          "position": {
+            "x": -50.656012198486835,
+            "y": 28.50989412392697,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -89.84080201387405,
+            "roll_deg": -0.0
+          }
+        }
+      }
+    },
+    {
+      "model": "transfuser",
+      "simulation_id": "e673716c-bae1-4a5f-9197-9575f9897892",
+      "frames": 121,
+      "decisions": 120,
+      "ego_displacement_m": 3.031713677321528,
+      "walker_displacement_m": 6.5603550331120815,
+      "initial_speed_mps": 2.0591250366065945,
+      "route_outcome": "timed_out",
+      "termination_reason": "duration_elapsed",
+      "final_distance_to_goal_m": 26.763694137545226,
+      "policy_step_timing": {
+        "samples": 120,
+        "p95_s": 0.32820450000144774,
+        "maximum_s": 0.3805672999988019,
+        "budget_s": 2.0,
+        "budget_misses": 0,
+        "scope": "All recorded policy steps; excludes worker startup, persistence/I/O and environment verification."
+      },
+      "parameter_count": 66293634,
+      "checkpoint_sha256": "16256a96134d9f83fdea30bfaf04b26a3710896e64be11be03d8f282946f5994",
+      "source_revision": "6d1d0421598e3767ced97a113739a40a621cdc25",
+      "device": "cpu",
+      "native_sensor_source": "carla_sensors",
+      "ground_truth_actor_inputs": false,
+      "assistance": [
+        "ideal_ego_kinematics",
+        "framework_navigation"
+      ],
+      "aim_ignores_declared_lidar": false,
+      "world_restored": true,
+      "metrics": {
+        "collision_count": 0,
+        "min_clearance_m": 8.254808462167711,
+        "min_ttc_s": 3.16197419773462,
+        "max_deceleration_mps2": 26.538506248076498,
+        "hard_braking_count": 2,
+        "severity": null,
+        "coverage": {
+          "total_frames": 121,
+          "collision_frames": 121,
+          "traffic_rule_frames": 120,
+          "braking_frames": 121,
+          "clearance_frames": 121,
+          "ttc_frames": 121,
+          "actor_pairs": 121,
+          "clearance_pairs": 121,
+          "ttc_pairs": 121,
+          "has_gaps": false
+        }
+      },
+      "resolved_spawns": {
+        "ego": {
+          "position": {
+            "x": -64.64484405517578,
+            "y": 24.471010208129883,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": 0.0
+          }
+        },
+        "pedestrian": {
+          "position": {
+            "x": -50.656012198486835,
+            "y": 28.50989412392697,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -89.84080201387405,
+            "roll_deg": -0.0
+          }
+        }
+      }
+    }
+  ],
+  "saved_input_audit": {
+    "passed": true,
+    "source_commit": "b1510696591dcc3c4de49ad7e6c3cd3552b7a7f7",
+    "validation_id": "s16-pedestrian-20261205-replacement",
+    "runs": 2,
+    "raw_samples": 484,
+    "raw_bytes": 175992496,
+    "camera_samples": 242,
+    "lidar_samples": 242,
+    "lidar_points": 3739531,
+    "finite_lidar_points": 3739531,
+    "decision_sensor_references": 480,
+    "fusion_predictions": 61,
+    "fusion_held_predictions": 58,
+    "fusion_warmup_inputs": 1,
+    "scope": "Full saved raw sample hashes/lengths, native frame clocks, decision sensor references and TransFuser held-prediction origins across existing AIM/TransFuser runs. Not inference replay, native server control readback, model-internal reasoning, driving quality or human acceptance.",
+    "new_simulations_started": 0,
+    "all_original_bytes_unchanged": true,
+    "results": [
+      {
+        "simulation_id": "7ec0385b-1eb0-4c01-8974-798841789189",
+        "case_name": "S16 aim Town10 pedestrian seed102",
+        "agent_index": 0,
+        "seed": 102,
+        "raw_samples": 242,
+        "raw_bytes": 88012320,
+        "camera_samples": 121,
+        "lidar_samples": 121,
+        "lidar_points": 1870770,
+        "finite_lidar_points": 1870770,
+        "decision_sensor_references": 240,
+        "fusion_predictions": 0,
+        "fusion_held_predictions": 0,
+        "fusion_warmup_inputs": 0,
+        "sample_fingerprints_sha256": "3b06f96df0110c1db9daba283ef79117663fb1fc770e6b0b2214ac9ec75fd566",
+        "source_artifact_sha256": {
+          "recording": "ec5d1408a58740fd5a3d850f180cdc0b06e60fc7b71ae8e29cfbc369d2fb15f8",
+          "telemetry": "5b1eeee09f68b162e06d53addff32278a60c3f0f95147bb2efebbbe1ae290159",
+          "decisions": "f12a710cebf2df6c9e9dd65db34226bb2f055d00ce5222e1aa5f1a7067042ea4"
+        },
+        "all_original_bytes_unchanged": true
+      },
+      {
+        "simulation_id": "e673716c-bae1-4a5f-9197-9575f9897892",
+        "case_name": "S16 transfuser Town10 pedestrian seed102",
+        "agent_index": 1,
+        "seed": 102,
+        "raw_samples": 242,
+        "raw_bytes": 87980176,
+        "camera_samples": 121,
+        "lidar_samples": 121,
+        "lidar_points": 1868761,
+        "finite_lidar_points": 1868761,
+        "decision_sensor_references": 240,
+        "fusion_predictions": 61,
+        "fusion_held_predictions": 58,
+        "fusion_warmup_inputs": 1,
+        "sample_fingerprints_sha256": "c015d6826e63470fdcb13fabbfdbd7a8f751d5fef5857036b9d22e5b113405f1",
+        "source_artifact_sha256": {
+          "recording": "94c5fe7fbaef0d0d0fd260291aa00b997867f0d19d4a2528daa24e76cef60253",
+          "telemetry": "f01bf693aa51475db3e1246f220ba6f628bab1094e9120c5c52b75afaf8863c9",
+          "decisions": "7090acc36a49bd45a769af247f7646af7cc715eef66be697cccc8143ccd9641f"
+        },
+        "all_original_bytes_unchanged": true
+      }
+    ]
+  },
+  "native_control_readback_performed_in_this_check": false,
+  "prior_operations_preserved": {
+    "s13_plan": "6f6168a0-5e1d-46dc-bb4e-c278e7beb657",
+    "s15_suite_run": "97d512f2-8505-4e9c-a7f0-190c33bc3ff2",
+    "readmitted": false
+  },
+  "private_evidence_directory": "validation-evidence/s16-pedestrian-20261205",
+  "human_acceptance": "NOT RUN for these new engineering runs",
+  "remaining": [
+    "Broader human/hardware acceptance",
+    "Checkpoint redistribution terms",
+    "Release signing and live external integrations"
+  ]
+}

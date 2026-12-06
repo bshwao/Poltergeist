@@ -156,6 +156,31 @@ scenarios, unaided first-time Guided lab use, negative paths, performance and
 release/integration gates remain separate. Ask for each observed result before
 advancing any further manual verdict.
 
+## December 5 Test B — pedestrian crossing
+
+Instructed workspace: <http://localhost:5174/#scenarios>, using the preserved
+human acceptance profile. The reported completed run's actual ID/backend
+identity is still pending; no Test B execution is verified from template or
+status observations alone.
+
+| Manual action | Tester observation | Result and scope |
+| --- | --- | --- |
+| B1 select Pedestrian Crossing | “Yes, all four appear” for Pedestrian Speed, Pedestrian Distance, Pedestrian Lateral Offset and Crossing Delay | PASS for template field visibility only |
+| B2 enter scenario values | “Yes, all values are retained” for Town10HD_Opt, seed 102, duration 10 s; ego 8, pedestrian 1.4, distance 18, lateral offset 4, crossing delay 1; precipitation/fog 0, sun altitude 70 | PASS for reported form retention only |
+| B3 generate the recipe | “Yes, the preview matches” for map/seed/duration, ego speed 8 and pedestrian set_speed at 1 s / 1.4 m/s | PASS for the reported generated preview |
+| B4 name and validate | “Yes, Recipe validated appears” after naming HUMAN-B Pedestrian seed102 and Validate JSON | PASS for the reported validation badge |
+| B5 save a separate recipe | “Yes, the new recipe saved” after Save new recipe / Save a copy | PASS for the reported save confirmation; saved identity not yet independently located |
+| B6 synthetic baseline launch | “Yes, Run accepted appears” after the specified single launch | PASS for the reported admission message only; accepted run identity is pending |
+| B7 track the run | “Completed” after Track this run | Completed status reported; run ID and matching recorded settings are BLOCKED pending the requested ID. API reads of ports 8001 and 8011 did not locate a new HUMAN-B run. No retry or duplicate launch was requested. |
+
+An isolated engineering browser check reproduced saved-A loading, switching to
+Pedestrian Crossing, generating/validating/saving a separate B recipe and one
+synthetic launch. Its own QA run `49515428-4d07-4c83-a39c-bac484621230` completed
+with 201 frames and the correct B identity; the prior QA recipe was unchanged.
+The receipt is `validation-evidence/template-switch-20261205-result.json`.
+This does not identify or pass the tester's reported HUMAN-B execution. Its run
+ID is still required before inspecting outcomes or requesting any retry.
+
 ## Required manual coverage
 
 Use the [concrete checklist](HUMAN_TEST_CHECKLIST.md), one meaningful action at a
@@ -164,17 +189,17 @@ time. Its expected outcomes are test criteria, not observations.
 | Requirement / case | Planned evidence | Current human status |
 | --- | --- | --- |
 | A emergency braking / complete first journey | Saved recipe/revision, run ID, progress, recorded settings, controls/motion, safety coverage, JSON/CSV/HTML exports, reopen | PASS for the assisted synthetic A1–A14 journey on this PC; dated observations above retain each scope |
-| B pedestrian crossing | Event timing, proximity, controls and measured outcome | NOT RUN |
+| B pedestrian crossing | Event timing, proximity, controls and measured outcome | In progress; reported setup/admission/completion observations retained, but the completed run's identity and recorded evidence are pending |
 | C intersection conflict | Actor interactions, timing, controls and measured outcome | NOT RUN |
 | D occluded pedestrian | Synthetic plumbing separately from rendered CARLA visibility/capture evidence | NOT RUN |
 | E repeated identical conditions | Three synthetic trials, equal frozen settings/seeds, trace/metric comparison; CARLA variation assessed separately | NOT RUN |
 | F two supported configurations | Two fresh trusted starter registrations, eight trials/four matched cells, honest coverage and paired differences | NOT RUN |
 | Guided lab / galleries / suites / import / feedback | Explicit save/run/consent, durable suite revision, safe import and export | NOT RUN |
 | Discovery / search / reproduction / minimization | Reviewed frozen plan and separate approval, bounded trial accounting, genuine failure evidence or honest no-confirmation result | NOT RUN |
-| Analyst / regression review | Exact evidence links, frozen versions, compatible pairs, unavailable coverage | NOT RUN |
+| Analyst / regression review | Exact evidence links, frozen versions, compatible pairs, unavailable coverage | Partial: the native N-A/N-D/N-S and F-N observations below pass in their stated scopes; remaining workflows stay NOT RUN |
 | Invalid inputs / missing packages/models | Actionable rejection, preserved draft/identity, no controller fallback | NOT RUN |
 | Cancellation / repeat clicks / refresh | Actual active run IDs, terminal state and retained evidence, duplicate-admission observations | NOT RUN |
-| Backend loss / restart recovery | Deliberate stop/restart of owned acceptance service only, same database and reopened IDs | NOT RUN; initial incidental retry is not this test |
+| Backend loss / restart recovery | Deliberate stop/restart of owned acceptance service only, same database and reopened IDs | Partial: the saved native comparison reopened after an actual API restart (F-N4d); deliberate connection-loss/retry observations remain NOT RUN |
 | CARLA execution / connection failure | Verified matching server, idle world, recorded adapter/placement/settings, useful failure without synthetic fallback | NOT RUN |
 | S16 / S17 managed-model surfaces | Separate acceptance model profile, lifecycle, inference and real camera inputs/control; optional account gates | NOT RUN |
 | Optional OpenAI / GitHub | Configuration-dependent deliberate disclosure/provider/publication observations | NOT RUN / disabled |
@@ -362,6 +387,32 @@ all implemented feature gates have not been comprehensively accepted. Six
 realistic cases are prepared; unobserved outcomes remain NOT RUN. Broader hardware,
 independent users, installed visual acceptance, real provider accounts and public
 distribution have separate gates.
+
+### December 5 S16 native pedestrian engineering checks
+
+Two separately journaled six-second Low-graphics Town10HD_Opt checks completed
+using the existing frozen AIM and TransFuser registrations. Each retained 121
+native telemetry frames and 120 decisions, with native RGB/LiDAR inputs and
+withheld other-actor ground truth at the policy boundary. AIM explicitly ignores
+the extra declared LiDAR. The ego moved 2.875 m / 3.032 m respectively; the walker
+moved 6.560 m in each run. Both duration windows expired before arrival.
+
+The initial custom pedestrian position was correctly rejected during setup
+(`214dbd45-3a9a-4cf7-b26c-7b52287c45f1`, zero frames). Its world state and failure
+remain retained. A read-only map preflight selected and validated a configured
+crossing and framework route, then a frozen replacement admitted at most two
+additional executions: three aggregate attempts including that failure. Prior
+S13/S15 plans and results were not readmitted. A preliminary recipe-freezing
+validation error is also retained and admitted no execution.
+
+The saved-input audit verified all 484 samples (175,992,496 bytes), 3,739,531
+finite LiDAR points and 480 decision-input references. All original bytes remain
+unchanged. TransFuser's 61 fresh predictions, 58 held predictions and one warmup
+retain their exact originating sensor hashes/frames. The
+[native receipt](validation/s16-pedestrian-20261205.json) records timings,
+coverage, identities, journals and the failed attempt. This verifies engineering
+input/control coverage; it does not add a manual PASS, new native server control
+readback, hazard-avoidance result, route completion or broad driving-quality claim.
 
 For a confirmed reproducible product issue, retain exact inputs/IDs and actual
 error, apply the smallest relevant fix, run its meaningful regression checks,

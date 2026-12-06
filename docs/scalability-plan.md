@@ -499,6 +499,14 @@ misses. See its [receipt](validation/s16-transfuser-20261105.json).
 Broader camera/model/hardware testing, human acceptance and upstream checkpoint
 redistribution terms remain open. See [camera-policy inputs and limits](sensor-driving-policy.md).
 
+The [December 5 pedestrian check](validation/s16-pedestrian-20261205.json) adds
+one six-second Low Town10HD_Opt run per frozen policy. Both retain 121 frames /
+120 decisions and restore the world; all 484 raw samples and 480 decision input
+references pass the saved-input audit. The initial invalid custom placement is
+retained as a zero-frame failure. These are additional engineering input/control
+checks; human acceptance, route completion and general driving quality are not
+established by them.
+
 - Integrate supported trained camera/LiDAR driving policies through the existing
   agent worker, validating real sensor inputs and actual model vehicle control.
 - Verify dependencies, weights, licenses and hardware timing independently of

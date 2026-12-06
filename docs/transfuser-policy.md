@@ -116,6 +116,16 @@ latency or 20 Hz wall-time qualification. The observed clear-case braking and
 clearance regressions are retained and reviewed rather than presented as improved
 driving quality. Broader hardware, human and distribution gates stay open.
 
+The [December 5 mapped pedestrian check](validation/s16-pedestrian-20261205.json)
+adds a six-second Low Town10HD_Opt run: 121 RGB/LiDAR frame pairs, 120 decisions,
+61 fresh predictions, 58 held predictions and one warmup. The ego moved 3.032 m;
+the walker moved 6.560 m. Policy-step p95 was 0.3282 s, maximum 0.3806 s, with
+no two-second budget misses. Every raw sample and fresh/held prediction origin
+passed the saved-input audit. The world was restored and the duration expired
+before arrival. The retained zero-frame setup failure and replacement accounting
+are separate from the completed S13/S15 operations. These results do not close
+human, hardware, route-completion or checkpoint distribution gates.
+
 The [current private Windows package](validation/s16-packaged-fusion-20261105.json)
 also passes non-editable managed-model preparation, actual pretrained synthetic
 inference, JSON/CSV/HTML exports and reopening. All 6,338 bundle files remain

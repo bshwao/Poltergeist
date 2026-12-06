@@ -117,3 +117,14 @@ all 215 shipped application Python modules match source. Retained failed
 attempts distinguish control-delivery, environment assembly, startup and
 observer-timeout failures from the final successful run. Native visual and
 independent-machine acceptance remain open.
+
+On December 5, a further [mapped pedestrian check](validation/s16-pedestrian-20261205.json)
+ran the frozen matched-rig AIM registration for six seconds on Low Town10HD_Opt.
+It retained 121 native camera frames and 120 decisions; the separately declared
+LiDAR was explicitly ignored by AIM. The ego moved 2.875 m while the walker
+moved 6.560 m. Policy-step p95 was 0.1213 s, maximum 0.1315 s, with zero misses
+of this registration's explicit two-second budget. This is separate from the
+default managed AIM one-second budget. The window expired before arrival, and
+the world was restored. The raw-input audit verified every sample/hash and
+retained the initial rejected placement attempt. Human and driving-quality
+acceptance remain open.

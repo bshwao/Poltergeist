@@ -85,5 +85,64 @@
       }
     ]
   },
+  "merged_main_validation": {
+    "commit": "b1510696591dcc3c4de49ad7e6c3cd3552b7a7f7",
+    "run_id": 47606547980,
+    "url": "https://github.com/bshwao/Poltergeist/actions/runs/47606547980",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 145946335923,
+        "name": "dashboard",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T04:06:28Z",
+        "completed_at": "2026-12-06T04:10:30Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145946336071,
+        "name": "core (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T04:06:28Z",
+        "completed_at": "2026-12-06T04:15:23Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145946336081,
+        "name": "core (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T04:06:28Z",
+        "completed_at": "2026-12-06T04:31:09Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145946336102,
+        "name": "core (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T04:06:28Z",
+        "completed_at": "2026-12-06T04:28:57Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145946336137,
+        "name": "core (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T04:06:28Z",
+        "completed_at": "2026-12-06T04:15:42Z",
+        "active_step": null,
+        "failed_steps": []
+      }
+    ]
+  },
   "manual_application_acceptance": "Separate; the test-wait change does not establish a new application behavior or manual PASS."
 }
