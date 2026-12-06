@@ -1,0 +1,89 @@
+{
+  "schema_version": "poltergeist-windows-worker-wait-validation-v1",
+  "date": "2026-12-05",
+  "change": {
+    "file": "tests/test_registered_agent_execution.py",
+    "integration_wait_before_s": 15,
+    "integration_wait_after_s": 60,
+    "worker_load_deadline_s": 30,
+    "application_deadlines_changed": false,
+    "result_assertions_changed": false
+  },
+  "reported_failure": {
+    "run_id": 47583057580,
+    "commit": "8c8b593cdc315c7930809a1bb4be3e2b07d2231e",
+    "url": "https://github.com/bshwao/Poltergeist/actions/runs/47583057580",
+    "job": "core (windows-latest, 3.12)",
+    "test": "tests/test_decision_timeline.py::test_exact_state_input_diagnostics_controls_and_reset_survive_restart",
+    "last_state": {
+      "status": "running",
+      "result_available": false
+    }
+  },
+  "local_validation": {
+    "command": "python -m pytest -q tests/test_decision_timeline.py tests/test_registered_agent_execution.py tests/test_agent_process.py --durations=8 --junitxml=validation-evidence/ci-timing-20261205.xml",
+    "passed": 100,
+    "duration_s": 314.12,
+    "scope": "Real local worker tests, including operation timeouts, cancellation, decision evidence and restart persistence; no CARLA execution."
+  },
+  "github_validation": {
+    "tested_commit": "b21ad73f1b640490402ac9c42138cf841a68c27e",
+    "run_id": 47604247505,
+    "url": "https://github.com/bshwao/Poltergeist/actions/runs/47604247505",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 145939130929,
+        "name": "dashboard",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T03:38:01Z",
+        "completed_at": "2026-12-06T03:42:49Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145939131019,
+        "name": "core (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T03:38:01Z",
+        "completed_at": "2026-12-06T04:01:12Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145939131039,
+        "name": "core (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T03:38:01Z",
+        "completed_at": "2026-12-06T03:46:07Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145939131099,
+        "name": "core (windows-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T03:38:01Z",
+        "completed_at": "2026-12-06T03:58:32Z",
+        "active_step": null,
+        "failed_steps": []
+      },
+      {
+        "id": 145939131144,
+        "name": "core (ubuntu-latest, 3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-06T03:38:01Z",
+        "completed_at": "2026-12-06T03:45:43Z",
+        "active_step": null,
+        "failed_steps": []
+      }
+    ]
+  },
+  "manual_application_acceptance": "Separate; the test-wait change does not establish a new application behavior or manual PASS."
+}

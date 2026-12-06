@@ -111,8 +111,17 @@ in chat on November 2, 2026; assistant diagnostics have their own UTC timestamps
 | A9 run detail/status | Tester reports “Completed” after Track this run | PASS for opening the completed run |
 | A9 frozen settings | “All recorded settings match” for the requested name, seed, duration, mode and controller | PASS |
 | A10 safety metrics and coverage | Tester compared the cards against the saved result and answered “All values and coverage match”: collisions 0, minimum TTC 0.98 s, minimum clearance 1.85 m; observation counts 201/201 and no gaps | PASS for displayed metrics/coverage consistency; synthetic only |
-| A11 measured motion and decisions | Next checkpoint: inspect a saved telemetry frame and the decision timeline | NOT RUN |
-| A12–A14 behavior review through export/reopen | No observation yet | NOT RUN |
+| A11a measured-motion frame inspection — December 5 | After reopening the preserved original run, the tester answered “Yes, the frame and values match” for frame 40 at 2.000 s, speed 12 m/s and throttle/brake/steer all zero | PASS for selecting and inspecting this recorded synthetic frame |
+| A11b motion pagination — December 5 | The tester initially reported Next greyed out and supplied a screenshot showing Previous enabled. After clicking Previous, they answered “Yes, Next frames is now enabled.” They then clicked Next and answered “Yes, both match” for Frames 201–201 of 201 and frame 200 / 10.000 s. | PASS for previous/next navigation and the final-page values. Disabled Next on a page including the final frame is expected; no pagination defect was reproduced. The original screenshot is preserved as `validation-evidence/human-acceptance-20261102/user-pagination-1d75d800-20261205.png`. |
+| A11c braking decision timeline — December 5 | The tester selected Frame 65 and answered “Yes, all details match” for input 65 → result 66, proposed/applied brake 1.000 and following measured speed 11.600 m/s | PASS for this recorded synthetic braking decision and its following measured result. It does not establish the controller's perception or internal reasoning. |
+| A12a event and recorded-response interval — December 5 | In How the vehicle responded, the tester selected the lead event at 2.000 s and answered “Yes, those values match” for anchor frame 40 and Applied braking at 1.250 s after the anchor, linked to response frame 65 | PASS for these displayed recorded-event and control-response values. This is not a perception-time or causal-reasoning measurement. |
+| A12b event evidence link — December 5 | After clicking Inspect anchor frame 40, the tester answered “Yes, it selects frame 40 at 2.000 s” | PASS for navigating from the event to its exact recorded telemetry anchor |
+| A12c completed stopping episode — December 5 | The tester answered “Yes, all three match” for the single stopping episode's duration 0.100 s, distance 0.050 m and Script influence None recorded | PASS for the displayed recorded synthetic stopping episode. Together with A12a–b, the representative behavior-review checks pass. |
+| A13a HTML report — December 5 | After Download HTML report and opening the downloaded file, the tester answered “Yes, it opens and identifies that run” for readable HTML naming HUMAN-A Emergency braking seed101 | PASS for the observed download, readable file and experiment identity |
+| A13b JSON report — December 5 | After Download JSON report and opening it in Notepad, the tester answered “Yes, both match” for run ID ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c and collision_count 0 | PASS for this downloaded JSON identity and metric |
+| A13c CSV evidence — December 5 | After Download CSV evidence and opening it, the tester answered “Yes, the rows and run ID are present” for nonempty rows and the same original run ID | PASS for this readable CSV export and identity |
+| A14a reopen the run after browser refresh — December 5 | The tester refreshed, reopened HUMAN-A Emergency braking seed101 through Simulations and answered “Yes, all three match” for Completed, the original run ID and 201 telemetry frames | PASS for this run persisting through refresh and history navigation |
+| A14b reload the saved recipe — December 5 | After Scenarios → Open library → Load, the tester answered “Yes, all values are retained” for the name, seed 101 and duration 10 s | PASS for the inspected saved recipe values |
 
 Confirmed input values: Town10HD_Opt, seed 101, duration 10 s, ego/lead speeds
 12 m/s, lead distance 20 m, brake delay 2 s, lead deceleration 6 m/s²,
@@ -132,9 +141,20 @@ record, not CARLA/GPU performance or the user's perceived UI latency.
 The tester confirmed the frozen name, seed 101, duration 10 s, Synthetic test
 and baseline controller, then personally confirmed the displayed metrics and
 201/201 coverage against the saved record. This is not a real-world safety
-conclusion. Next pending checkpoint: inspect **Measured motion**, then the
-**Inputs, decisions & outcomes** timeline. Ask for the observed result before
-advancing a manual verdict.
+conclusion. On December 5, the tester also confirmed selecting recorded frame 40
+at 2.000 s with speed 12 m/s and zero controls. The tester subsequently confirmed
+returning with Previous and reaching the final
+frame with Next, then inspected braking input 65 → result 66 with matching
+proposed/applied brake and following measured speed. A11's representative motion,
+pagination and decision checks pass. The tester also confirmed the lead-event
+anchor and applied-braking interval, then followed its link to frame 40 / 2.000 s.
+The tester also confirmed the completed stopping episode's duration, distance and
+absence of recorded script influence, opened HTML/JSON/CSV exports, reopened the
+saved run after browser refresh and reloaded the saved recipe with its original
+name/seed/duration. The assisted A1–A14 first journey passes on this PC. Other
+scenarios, unaided first-time Guided lab use, negative paths, performance and
+release/integration gates remain separate. Ask for each observed result before
+advancing any further manual verdict.
 
 ## Required manual coverage
 
@@ -143,7 +163,7 @@ time. Its expected outcomes are test criteria, not observations.
 
 | Requirement / case | Planned evidence | Current human status |
 | --- | --- | --- |
-| A emergency braking / complete first journey | Saved recipe/revision, run ID, progress, recorded settings, controls/motion, safety coverage, JSON/CSV/HTML exports, reopen | In progress; saved recipe and launch receipt confirmed; run detail/evidence/export observations pending |
+| A emergency braking / complete first journey | Saved recipe/revision, run ID, progress, recorded settings, controls/motion, safety coverage, JSON/CSV/HTML exports, reopen | PASS for the assisted synthetic A1–A14 journey on this PC; dated observations above retain each scope |
 | B pedestrian crossing | Event timing, proximity, controls and measured outcome | NOT RUN |
 | C intersection conflict | Actor interactions, timing, controls and measured outcome | NOT RUN |
 | D occluded pedestrian | Synthetic plumbing separately from rendered CARLA visibility/capture evidence | NOT RUN |
@@ -282,8 +302,9 @@ evidence recorded separately. Only the explicit observations above establish
 these manual passes. The December 5 follow-up verifies the downloaded operation
 identity, exported state/policy, unavailable severity, observed contact comparison
 and this comparison reopening after the API restart. These representative
-report/export/reopen follow-ups pass on this PC. Earlier A11–A14 and broader
-connection-loss/recovery behavior remain unobserved. See the
+report/export/reopen follow-ups pass on this PC. The original synthetic Test A
+also now passes A1–A14. Broader connection-loss/recovery behavior remains
+unobserved. See the
 [restart receipt](validation/s15-restart-20261205.json).
 
 ### November 5 engineering findings under the adjusted S10–S19 plan
@@ -328,16 +349,19 @@ plans, failed attempts, source/trace fingerprints and regression receipts.
   passed all five jobs before this fix, supporting an intermittent timing issue.
   Focused process/timeline/registered-agent validation passed all 100 tests in
   314.12 seconds, including the real worker deadline and cancellation checks
-  (`validation-evidence/ci-timing-20261205.xml`). This is an engineering CI
-  finding, not a new manual application PASS or FAIL.
+  (`validation-evidence/ci-timing-20261205.xml`). The fix at `b21ad73` then passed
+  [all five GitHub jobs](https://github.com/bshwao/Poltergeist/actions/runs/47604247505),
+  including Windows/Python 3.12; see the
+  [validation receipt](validation/windows-worker-wait-20261205.json). This is an
+  engineering CI finding, not a new manual application PASS or FAIL.
 
-**Not accepted for release.** Local preparation, automated synthetic evidence
-and the first human navigation/readiness checks support continuing manual QA.
-They do not yet prove the requested complete scenario-to-export journey,
-agent comparison, recovery, real CARLA/sensor behavior, performance or all
-implemented feature gates. Six realistic cases are prepared; their unobserved
-outcomes remain NOT RUN. Broader hardware, independent users, installed visual
-acceptance, real provider accounts and public distribution have separate gates.
+**Not accepted for release.** The assisted synthetic Test A and scoped native
+comparison/report/evidence checks have explicit human observations. The remaining
+scenario cases, unaided Guided lab use, negative/recovery paths, performance and
+all implemented feature gates have not been comprehensively accepted. Six
+realistic cases are prepared; unobserved outcomes remain NOT RUN. Broader hardware,
+independent users, installed visual acceptance, real provider accounts and public
+distribution have separate gates.
 
 For a confirmed reproducible product issue, retain exact inputs/IDs and actual
 error, apply the smallest relevant fix, run its meaningful regression checks,

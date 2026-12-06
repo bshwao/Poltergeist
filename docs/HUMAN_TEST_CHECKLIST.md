@@ -41,7 +41,8 @@ successful API request alone.
 
 ### What the local browser interface offers
 
-All rows are source-identified capabilities; **human status: NOT RUN**.
+Rows identify available capabilities; scoped human results are recorded per
+checkpoint in [the human report](HUMAN_TEST_REPORT.md).
 
 | Navigation/surface | What to exercise | Dependency or limit |
 | --- | --- | --- |
@@ -62,8 +63,11 @@ account pairing, automatic model installation, signed updates or public hosting.
 
 ## First complete journey — Test A: emergency braking
 
-**Status: NOT RUN.** Goal: create, save, execute, inspect, export and reopen one
-ordinary experiment. Use this as the guided first session before the later tests.
+**Status: assisted A1–A14 journey passed on this PC.** The tester completed the
+remaining motion, behavior, HTML/JSON/CSV export and saved run/recipe reopening
+checks on December 5; each observation is in the human report. This does not pass
+the later scenarios or unaided first-time Guided lab acceptance. The procedure
+below remains the reproducible first-session checklist.
 
 | Step | Your exact action/input | Expected behavior and failure signal |
 | --- | --- | --- |
