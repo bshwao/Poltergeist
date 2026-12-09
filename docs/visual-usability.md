@@ -41,6 +41,24 @@ and the [scoped validation receipt](validation/purple-scenario-review-20261208.j
 Earlier forest-green checkpoints below are
 historical results, not the current palette.
 
+On December 9 the tester confirmed the new purple summary and its three outcome
+cards and two displayed response timings. The tester then used **Inspect
+slowdown** and confirmed frame 39 / 1.950 s, speed 7.600 m/s and deceleration
+8.000 m/s². **Inspect braking decision** was also confirmed at input 38 → result
+39, with proposed/applied brake 1.000 and following speed 7.600 m/s. These scoped
+human passes do not close revised HTML, screen-reader or native-display
+acceptance gates. Both the corrected
+branch and `main` at `ec4f084` passed all five supported workflow jobs; the two
+earlier failed dashboard runs retain the old test-navigation failure.
+
+At the tester's request, the subsequent review used an isolated browser instead
+of more click-by-click questions. Actual HTML/JSON/CSV downloads, the original
+A page boundary, B history reopening and the exact saved recipe all pass, with
+unchanged source records and no new human-profile execution. The new private
+QA installer also passes its installed dependency and isolated three-controller
+synthetic/export/reopen workflow. These are engineering results, recorded in
+the [December 9 receipt](validation/acceptance-recheck-20261209.json).
+
 ## December 8 — Inspect actual settings before launch
 
 The scenario launch action and its acceptance receipt now expose the actual

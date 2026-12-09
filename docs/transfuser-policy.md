@@ -79,6 +79,18 @@ materials do not separately declare checkpoint redistribution terms. No such
 permission is inferred from the code license or public download. Weights are
 not committed or bundled. Public checkpoint distribution review remains open.
 
+A December 9 recheck retains the exact pinned README and MIT code notice,
+official project page, and separate [dataset notice](https://s3.eu-central-1.amazonaws.com/avg-projects/transfuser/data/LICENSE.txt).
+The dataset notice states CC BY 4.0. The
+[pinned README](https://github.com/autonomousvision/transfuser/blob/6d1d0421598e3767ced97a113739a40a621cdc25/README.md#training)
+also says the updated TransFuser checkpoint was trained on a different dataset.
+Neither statement is treated as an explicit grant for the released weights.
+The current archive directory has ten entries: five model folders and five
+checkpoint files, with no license/terms/notice member. Only a 70 kB ZIP tail was
+fetched for this metadata check; no complete checkpoint was downloaded, loaded
+or executed. The [review receipt](validation/acceptance-recheck-20261209.json)
+retains source hashes and the precise unresolved distribution scope.
+
 ## Validation scope
 
 On November 5, four independent 30,000-point offline inputs matched the pinned

@@ -407,10 +407,34 @@ recovery and live CARLA human retests remain pending.
   return keyboard focus to the finding. Browser checks create no human runs.
   Test B's 201 frames and 200 transitions also pass the separate read-only
   [frame audit](validation/human-b-frame-audit-20261208.json).
-- **Human retest:** NOT RUN for the new summary, presentation or HTML. B14–B21
-  remain observations of the earlier display. Remaining B CSV/reopen and native
-  variant checks are still open. See the
+- **Human retest — December 9:** S11-P01 PASS: “Yes, the new summary appears”
+  after refreshing the saved B run and checking the purple appearance, three
+  Run outcome cards, braking at 0.9 s and slowdown at 0.95 s after the command.
+  S11-P02 PASS: “Yes, the frame and values match” after **Inspect slowdown**
+  opened Measured motion at frame 39 / 1.950 s, speed 7.600 m/s and deceleration
+  8.000 m/s². S11-P03 PASS: “Yes, all decision details match” after **Inspect
+  braking decision** opened input 38 → result 39, proposed/applied brake 1.000
+  and following speed 7.600 m/s. These observations cover those three actions
+  only. Revised HTML remains manually NOT RUN; B14–B21 retain their earlier scope.
+  Remaining B CSV/reopen and native variant checks are still open. See the
   [presentation receipt](validation/purple-scenario-review-20261208.json).
+
+The tester then requested independent verification instead of further
+click-by-click questions, including rechecking earlier uncertain observations.
+Subsequent isolated-browser/package checks are engineering evidence; they do
+not retroactively create personal PASS results for unobserved human steps.
+
+The December 9 independent browser follow-up passes both new exact-frame links,
+the actual HTML/JSON/CSV download controls, B reopening after reload and loading
+the exact saved recipe with seed 102 / duration 10 s / ego 8 m/s. Both original
+A/B API records, the saved recipe and history remain byte-identical; no new
+human-profile run or persistence write was submitted. The original A grey
+Next button is reproduced as an end-of-page condition: the frame-40 jump loads
+through the final frame. Previous then Next reaches frame 200 / 10.000 s.
+These engineering checks are in the
+[scoped receipt](validation/acceptance-recheck-20261209.json); they do not turn
+the unresolved historical save/name observation into a fixed issue or a human
+CSV/reopen PASS.
 
 ## Release assessment and remaining work
 

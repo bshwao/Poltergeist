@@ -936,3 +936,34 @@ every disclosure, selection, coverage and execution-count assertion. Its explici
 local provider-fixture rerun passes all six integration cases. This is controlled
 integration validation, not live S18/S19 acceptance. The failed CI run is retained
 in the presentation receipt.
+
+## December 9 — independent acceptance rechecks
+
+The tester confirmed the purple summary and both new exact-frame shortcuts.
+At their subsequent request, verification continued independently rather than
+through further click-by-click questions. The isolated browser passes actual
+HTML/JSON/CSV downloads, full-precision/null snapshot checks, the original A page
+boundary, B history reopening after reload and the exact saved recipe. Original
+A/B records and the recipe/history responses remain byte-identical; no new
+human-profile run or persistence write was submitted. The historical save/name
+observation remains unreproduced, not silently marked fixed.
+
+The new unsigned **Poltergeist Companion Validation PurpleReviewQA** installation
+uses build `private-097b0e167c3fa77a` in its own install/profile paths. The native
+dependency check and isolated three-controller synthetic workflow pass, including
+all three report formats and persistence reopening. Its first-time profile still
+contains only the installer owner marker. This is separate from trusted signing,
+native visual acceptance and an actual first-time tester.
+
+Ten isolated headless navigation/inspector cycles also complete without an
+application error or write. After warmup, the sampled DOM stays at one document,
+700 nodes and 180 listeners. Post-GC heap varies from 6.28 to 6.61 MB in that
+short sample, so long-session memory stability is not claimed. Timings are for
+development-server automation, not production input-to-paint or native/GPU load.
+
+The S16 source-terms recheck retains pinned official documentation, the separate
+CC BY 4.0 dataset notice and the ten-entry model-archive directory. No archive
+license member or explicit grant for the exact released weights was established.
+The checkpoint distribution gate therefore stays open. The
+[scoped receipt](validation/acceptance-recheck-20261209.json) records all results,
+probe corrections and remaining release/account/human gates.

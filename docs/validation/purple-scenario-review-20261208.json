@@ -160,7 +160,7 @@
   },
   "evidence_precision_unchanged": true,
   "controller_and_evaluator_unchanged": true,
-  "manual_retest": "NOT RUN",
+  "manual_retest": "PARTIAL: summary appearance and both exact-frame shortcuts confirmed. Revised HTML and wider display matrix remain open.",
   "retained_findings": [
     "Initial local browser journey used the prior location of Evidence Analyst; updated to open the new drawer, focused and full reruns pass.",
     "Full-page audit identified brand name mismatch and a top-bar landmark issue; both corrected without exclusions.",
@@ -247,5 +247,57 @@
     "cause": "The opt-in Analyst assistant test attempted its action inside the newly closed evidence drawer.",
     "fix": "Follow the visible Explore recorded evidence and Evidence Analyst actions before analyzing. All disclosure, selected-observation, coverage and no-new-simulation assertions are retained.",
     "local_fixture_retest": "6 passed; no live OpenAI or GitHub App call."
-  }
+  },
+  "manual_observations": [
+    {
+      "date": "2026-12-09",
+      "source_commit": "ec4f0848a3857e83b682d58f8b4feb441e9d836e",
+      "run_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+      "step": "S11-P01",
+      "question": "Refresh the saved pedestrian run. Do you see the purple design, three Run outcome cards, and a short response summary with braking at 0.9 s and slowdown at 0.95 s after the command?",
+      "answer": "Yes, the new summary appears",
+      "verdict": "PASS",
+      "scope": "Human observation of the new summary appearance and requested displayed facts only. Exact-frame shortcut and revised HTML retests remain NOT RUN."
+    },
+    {
+      "date": "2026-12-09",
+      "source_commit": "ec4f0848a3857e83b682d58f8b4feb441e9d836e",
+      "run_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+      "step": "S11-P02",
+      "action": "Inspect slowdown from the short summary",
+      "answer": "Yes, the frame and values match",
+      "verdict": "PASS",
+      "expected": {
+        "frame": 39,
+        "time_s": 1.95,
+        "speed_mps": 7.6,
+        "deceleration_mps2": 8.0
+      },
+      "scope": "Human observation of this exact-frame shortcut and displayed values only."
+    },
+    {
+      "date": "2026-12-09",
+      "source_commit": "ec4f0848a3857e83b682d58f8b4feb441e9d836e",
+      "run_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+      "step": "S11-P03",
+      "action": "Inspect braking decision from the short summary",
+      "answer": "Yes, all decision details match",
+      "verdict": "PASS",
+      "expected": {
+        "input_frame": 38,
+        "result_frame": 39,
+        "proposed_brake": 1.0,
+        "applied_brake": 1.0,
+        "following_speed_mps": 7.6
+      },
+      "scope": "Human observation of this exact-frame shortcut and displayed values only."
+    }
+  ],
+  "github_validation": {
+    "commit": "ec4f0848a3857e83b682d58f8b4feb441e9d836e",
+    "branch_run": "https://github.com/bshwao/Poltergeist/actions/runs/48232424759",
+    "main_run": "https://github.com/bshwao/Poltergeist/actions/runs/48413823386",
+    "all_five_branch_and_main_jobs_passed": true
+  },
+  "user_preference_20261209": "Continue independent verification without asking for click-by-click confirmations; do not relabel engineering checks as human observations."
 }

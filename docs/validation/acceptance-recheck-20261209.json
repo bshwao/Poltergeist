@@ -1,0 +1,480 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-09",
+  "source_commit": "ec4f0848a3857e83b682d58f8b4feb441e9d836e",
+  "scope": "Independent acceptance follow-up; engineering results do not replace human or trusted-release gates.",
+  "saved_workflow": {
+    "scope": "Independent read-only browser engineering checks, not new human PASS results.",
+    "passed": true,
+    "checks": [
+      {
+        "name": "New summary and both exact-frame shortcuts",
+        "passed": true,
+        "motion": {
+          "Frame / time": "39 / 1.950 s",
+          "Speed": "7.600 m/s",
+          "Deceleration": "8.000 m/s²",
+          "Throttle / brake / steer": "0.00 / 1.00 / 0.00",
+          "Collision / rule events": "0 / 0"
+        },
+        "decision": {
+          "Input source": "Simulator state",
+          "Ego speed": "8.000 m/s",
+          "Requested speed guidance": "8.000 m/s",
+          "Actor inputs": "1",
+          "Agent proposal": "Throttle 0.000 · brake 1.000 · steer 0.000 · reverse off · hand brake off",
+          "Applied control": "Throttle 0.000 · brake 1.000 · steer 0.000 · reverse off · hand brake off",
+          "Script interventions": "None recorded",
+          "Following measured speed": "7.600 m/s",
+          "Following collision / rule events": "0 / 0",
+          "Worker inference": "Unavailable ms",
+          "Worker round trip": "Unavailable ms",
+          "Recorded step wall time": "3.909 ms"
+        }
+      },
+      {
+        "name": "Actual HTML, JSON and CSV downloads",
+        "passed": true,
+        "retainedInterpretations": 12,
+        "unroundedSnapshot": true,
+        "nullTtcRetained": true
+      },
+      {
+        "name": "Original A grey Next button and page recovery",
+        "passed": true,
+        "reason": "Exact-frame jump at offset 40 already includes the final recorded frame; Previous then Next reaches the final one-frame page."
+      },
+      {
+        "name": "History reopen, reload and recorded settings",
+        "passed": true,
+        "seed": 102,
+        "duration": 10
+      },
+      {
+        "name": "Exact saved recipe loads unchanged",
+        "passed": true,
+        "recipe": "8d495fa1-81e3-4b6d-b737-9babff7bf36f"
+      }
+    ],
+    "writes": 0,
+    "errors": [],
+    "originalRecordsUnchanged": true,
+    "newExecutions": 0
+  },
+  "downloads": [
+    {
+      "file": "downloaded-52bedabb-2bcc-4715-bf39-ab8bac1fd87f.html",
+      "bytes": 78446,
+      "sha256": "f3ffe142de1899782a92708f7f84041eaf0a45e33fb65bdbc3d1a3d678942e44"
+    },
+    {
+      "file": "downloaded-52bedabb-2bcc-4715-bf39-ab8bac1fd87f.json",
+      "bytes": 41747,
+      "sha256": "97ec1f2e21e09ff80c8257623ed5a1cfe930fab63cab3b6bac0785aaa57ff4f8"
+    },
+    {
+      "file": "downloaded-52bedabb-2bcc-4715-bf39-ab8bac1fd87f.csv",
+      "bytes": 80558,
+      "sha256": "2eeb9a1987eaa8d08f94d3a121f1fc413bc4c848bd41511342014ce2c961f81a"
+    }
+  ],
+  "installed_private_QA": {
+    "build_id": "private-097b0e167c3fa77a",
+    "product_name": "Poltergeist Companion Validation PurpleReviewQA",
+    "native_dependency_check": true,
+    "first_time_profile_only_owner_marker": true,
+    "existing_registrations_unchanged": true,
+    "existing_registration_count": 0,
+    "signed": false,
+    "workflow_passed": true,
+    "mode": "test",
+    "duration_per_execution_s": 0.15,
+    "runs": [
+      {
+        "simulation_id": "92523a22-fdb1-480e-9b81-4de8e2332755",
+        "agent_index": 0,
+        "status": "completed",
+        "decisions": 3,
+        "report_files": [
+          {
+            "file": "92523a22-fdb1-480e-9b81-4de8e2332755-report.json",
+            "sha256": "77596c518e7a3a6f598ac297e733f6fc1d36a0be6be17da5b5db23272c8f396a",
+            "bytes": 24629
+          },
+          {
+            "file": "92523a22-fdb1-480e-9b81-4de8e2332755-report.csv",
+            "sha256": "595945963769ebefbd7667ecdc0f8f487952d4eab5733d8fdaa55ce83def5dd2",
+            "bytes": 44254
+          },
+          {
+            "file": "92523a22-fdb1-480e-9b81-4de8e2332755-report.html",
+            "sha256": "4ad1f7f1bbd976d0835e47e931dad834c1d1942dc8ffb1235dc3b98165ff67c7",
+            "bytes": 45343
+          }
+        ]
+      },
+      {
+        "simulation_id": "6d5641f4-cac2-45e3-90bf-840b1ed0e993",
+        "agent_index": 1,
+        "status": "completed",
+        "decisions": 3,
+        "report_files": [
+          {
+            "file": "6d5641f4-cac2-45e3-90bf-840b1ed0e993-report.json",
+            "sha256": "bdaf8aac070bb9d99b59225a69135871c2d71c477a0b5011d0d3a41cb58dfdcd",
+            "bytes": 223898
+          },
+          {
+            "file": "6d5641f4-cac2-45e3-90bf-840b1ed0e993-report.csv",
+            "sha256": "f03e115d52711591aa3ba29b943beaf5f0dc2f9c4b09c0f1d35df37764a5898a",
+            "bytes": 319858
+          },
+          {
+            "file": "6d5641f4-cac2-45e3-90bf-840b1ed0e993-report.html",
+            "sha256": "18857f2eb375b76ba1067d7d11a287cad850d9645e9d09d9105cabcc8a71af42",
+            "bytes": 272394
+          }
+        ]
+      },
+      {
+        "simulation_id": "33fa805a-7222-498c-b408-b7f825b11d67",
+        "agent_index": 2,
+        "status": "completed",
+        "decisions": 3,
+        "report_files": [
+          {
+            "file": "33fa805a-7222-498c-b408-b7f825b11d67-report.json",
+            "sha256": "a5c78188a33edebc5703cbadb7f3c5a89b76f700622a2e156a42d4453da8ee3b",
+            "bytes": 233567
+          },
+          {
+            "file": "33fa805a-7222-498c-b408-b7f825b11d67-report.csv",
+            "sha256": "10548f61c08e0cedd68b42f68273c183f926f75025d8e1807cc8dce25e6ca7d3",
+            "bytes": 339905
+          },
+          {
+            "file": "33fa805a-7222-498c-b408-b7f825b11d67-report.html",
+            "sha256": "e780e8844ccac03f4843a9881c35ec82af105b96e7673699c8756809b9c75416",
+            "bytes": 289055
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "registered_snapshot_comparisons",
+      "completed_children",
+      "complete_decision_traces",
+      "authoritative_agent_controls",
+      "behavior_analysis",
+      "json_csv_html_behavior_exports",
+      "persistence_reopen"
+    ],
+    "operation_wall_time_s": 10.71799999999348,
+    "normal_human_profile_used": false,
+    "trusted_install_update_rollback_accepted": false
+  },
+  "short_ui_sampling": {
+    "passed": true,
+    "scope": "Short isolated headless UI/loopback sampling on this laptop; no native CARLA, GPU load, general throughput or human acceptance claim.",
+    "apiSamples": [
+      {
+        "cycle": 1,
+        "healthMs": 5.839400000000751
+      },
+      {
+        "cycle": 2,
+        "healthMs": 4.354500000000371
+      },
+      {
+        "cycle": 3,
+        "healthMs": 5.901299999999537
+      },
+      {
+        "cycle": 4,
+        "healthMs": 4.834999999999127
+      },
+      {
+        "cycle": 5,
+        "healthMs": 3.911599999999453
+      },
+      {
+        "cycle": 6,
+        "healthMs": 5.065100000001621
+      },
+      {
+        "cycle": 7,
+        "healthMs": 3.43659999999727
+      },
+      {
+        "cycle": 8,
+        "healthMs": 3.266199999998207
+      },
+      {
+        "cycle": 9,
+        "healthMs": 7.5262000000002445
+      },
+      {
+        "cycle": 10,
+        "healthMs": 3.9030000000020664
+      }
+    ],
+    "navigationSamples": [
+      {
+        "cycle": 1,
+        "run": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+        "summaryAndExactInspectorMs": 3851.8838000000005
+      },
+      {
+        "cycle": 2,
+        "run": "ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c",
+        "summaryAndExactInspectorMs": 2461.4348
+      },
+      {
+        "cycle": 3,
+        "run": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+        "summaryAndExactInspectorMs": 2040.2540999999992
+      },
+      {
+        "cycle": 4,
+        "run": "ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c",
+        "summaryAndExactInspectorMs": 1961.2847999999994
+      },
+      {
+        "cycle": 5,
+        "run": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+        "summaryAndExactInspectorMs": 1933.2654999999995
+      },
+      {
+        "cycle": 6,
+        "run": "ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c",
+        "summaryAndExactInspectorMs": 1979.6844
+      },
+      {
+        "cycle": 7,
+        "run": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+        "summaryAndExactInspectorMs": 1995.2487
+      },
+      {
+        "cycle": 8,
+        "run": "ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c",
+        "summaryAndExactInspectorMs": 2014.736100000002
+      },
+      {
+        "cycle": 9,
+        "run": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+        "summaryAndExactInspectorMs": 1950.2981
+      },
+      {
+        "cycle": 10,
+        "run": "ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c",
+        "summaryAndExactInspectorMs": 1996.7694999999985
+      }
+    ],
+    "retainedHeapSamples": [
+      {
+        "cycle": 1,
+        "jsHeapUsedBytes": 5397408,
+        "documents": 1,
+        "nodes": 699,
+        "listeners": 180
+      },
+      {
+        "cycle": 2,
+        "jsHeapUsedBytes": 6024108,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 3,
+        "jsHeapUsedBytes": 6311800,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 4,
+        "jsHeapUsedBytes": 6279820,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 5,
+        "jsHeapUsedBytes": 6361228,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 6,
+        "jsHeapUsedBytes": 6471828,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 7,
+        "jsHeapUsedBytes": 6481820,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 8,
+        "jsHeapUsedBytes": 6453812,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 9,
+        "jsHeapUsedBytes": 6565576,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      },
+      {
+        "cycle": 10,
+        "jsHeapUsedBytes": 6610180,
+        "documents": 1,
+        "nodes": 700,
+        "listeners": 180
+      }
+    ],
+    "writes": 0,
+    "navigationMs": {
+      "minimum": 1933.2654999999995,
+      "median": 1996.7694999999985,
+      "p95": 3851.8838000000005,
+      "maximum": 3851.8838000000005
+    },
+    "healthMs": {
+      "minimum": 3.266199999998207,
+      "median": 4.834999999999127,
+      "p95": 7.5262000000002445,
+      "maximum": 7.5262000000002445
+    },
+    "postWarmupHeapBytes": {
+      "minimum": 6279820,
+      "median": 6471828,
+      "p95": 6610180,
+      "maximum": 6610180
+    },
+    "originalRunUnchanged": true,
+    "errors": []
+  },
+  "performance_limits": [
+    "Headless development-server automation sequence timings, not measured human input-to-paint or production performance.",
+    "Post-GC heap varied across ten cycles; the short sample does not prove absence of a leak or long-session stability.",
+    "DOM documents/nodes/listeners remained 1 / 700 / 180 after warmup; no native CARLA or GPU load was exercised."
+  ],
+  "checkpoint_terms": {
+    "scope": "Pinned CVPR2021 source/document and current archive-directory review; no legal permission inferred from absent text.",
+    "documents": [
+      {
+        "url": "https://raw.githubusercontent.com/autonomousvision/transfuser/6d1d0421598e3767ced97a113739a40a621cdc25/README.md",
+        "status": 200,
+        "bytes": 9990,
+        "sha256": "37773376dfca95f0f1aec3ae384d0ee59e8951b4da6664002211f2ce4f9a9751"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/autonomousvision/transfuser/6d1d0421598e3767ced97a113739a40a621cdc25/LICENSE",
+        "status": 200,
+        "bytes": 1073,
+        "sha256": "702a64a46d7289d3e8f19ee2b887ec0203983549344c9e7b8e708e5320a4d880"
+      },
+      {
+        "url": "https://s3.eu-central-1.amazonaws.com/avg-projects/transfuser/data/LICENSE.txt",
+        "status": 200,
+        "bytes": 116,
+        "sha256": "b3b9c3d060a39993ab189c0c9ad198787c8beb3b3b0bbd7db25f5f769ef3b067"
+      },
+      {
+        "url": "https://ap229997.github.io/projects/transfuser/",
+        "status": 200,
+        "bytes": 9032,
+        "sha256": "5d831ec9888e0d16549002d2b4380ff71050002f9f60da97fa22a15044f6ef3a"
+      }
+    ],
+    "archive_directory": {
+      "url": "https://s3.eu-central-1.amazonaws.com/avg-projects/transfuser/models.zip",
+      "total_bytes": 697106220,
+      "etag": "\"5aa7eda578ac94c8e797af73ae61f874-84\"",
+      "metadata_bytes_fetched": 70000,
+      "entries": [
+        {
+          "name": "aim/",
+          "uncompressed_bytes": 0
+        },
+        {
+          "name": "aim/best_model.pth",
+          "uncompressed_bytes": 85999854
+        },
+        {
+          "name": "cilrs/",
+          "uncompressed_bytes": 0
+        },
+        {
+          "name": "cilrs/best_model.pth",
+          "uncompressed_bytes": 50846923
+        },
+        {
+          "name": "geometric_fusion/",
+          "uncompressed_bytes": 0
+        },
+        {
+          "name": "geometric_fusion/best_model.pth",
+          "uncompressed_bytes": 163881945
+        },
+        {
+          "name": "late_fusion/",
+          "uncompressed_bytes": 0
+        },
+        {
+          "name": "late_fusion/best_model.pth",
+          "uncompressed_bytes": 130758095
+        },
+        {
+          "name": "transfuser/",
+          "uncompressed_bytes": 0
+        },
+        {
+          "name": "transfuser/best_model.pth",
+          "uncompressed_bytes": 265617761
+        }
+      ],
+      "license_named_entries": [],
+      "directory_bytes": 870,
+      "end_record_bytes": 22,
+      "unparsed_member_tail_bytes": 69108,
+      "complete_checkpoint_downloaded": false,
+      "checkpoint_loaded_or_executed": false
+    },
+    "disposition": "Checkpoint redistribution remains unverified unless the reviewed material expressly covers the exact released weights.",
+    "probe_note": "The 70 kB ZIP tail contains the central directory and an opaque end-of-member prefix. Only the directory records were parsed; no complete checkpoint was downloaded, loaded or executed.",
+    "dataset_license": "CC BY 4.0, stated in the separate data/LICENSE.txt. It is not treated as an express license for the external released checkpoint."
+  },
+  "current_external_gates": {
+    "publisher_pins": 0,
+    "configured_update_feed": false,
+    "local_code_signing_certificates_observed": 0,
+    "openai_enabled": false,
+    "openai_configured": false,
+    "github_app_enabled": false,
+    "github_app_configured": false,
+    "live_huggingface_account": "User previously reported none; gated access remains unverified."
+  },
+  "retained_probe_corrections": [
+    "The first browser probe blocked its own local downloaded HTML under a network-only route allowlist. The exact owned file URL was allowed; application code was unchanged.",
+    "The current scenario actor field is speed_mps; the probe was aligned with the existing schema before the successful rerun."
+  ],
+  "manual_status": "Only S11-P01, P02 and P03 are new human passes; subsequent downloads/reopen/paging checks are engineering evidence.",
+  "remaining": [
+    "Trusted signing, HTTPS feed and signed update/rollback.",
+    "Native contrast/screen-reader/display matrix and a genuine first-time unaided tester.",
+    "Remaining human scenario/negative/performance acceptance; earlier save/name issue remains unreproduced.",
+    "Actual gated HF, budget-approved live OpenAI and GitHub App/protection tests.",
+    "Explicit checkpoint redistribution permission for the exact released weights."
+  ]
+}

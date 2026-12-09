@@ -1,6 +1,6 @@
 # Private beta acceptance record
 
-Status: signed beta distribution pending. Updated November 4, 2026.
+Status: signed beta distribution pending. Updated December 9, 2026.
 
 The owner has no signing identity yet. The current acceptance pass uses the
 owner's Windows PC. Signed install, upgrade, compatible rollback and public feed
@@ -16,6 +16,16 @@ repository.
 | Packaged runtime and CARLA setup | The [S1–S3 check](validation/s1-s3-local-completion-20261102.md) verified the relocated private runtime and CARLA setup. |
 | Pairing, execution and evidence | The [public pairing check](validation/s5-vps-deployment-20261103.md) and [recording review](validation/s8-public-wan-20261104.md) passed on this PC. |
 | Signed install, upgrade and compatible rollback | Awaiting a publisher signing identity. |
+
+A separate unsigned **Poltergeist Companion Validation PurpleReviewQA** candidate
+(`private-097b0e167c3fa77a`) was installed on December 9 into its own paths and
+profile. Its installed dependency check and three-controller synthetic workflow
+pass, including JSON/CSV/HTML exports and persistence reopening. The first-time
+profile remains unused except for its installer owner marker. The
+[receipt](validation/acceptance-recheck-20261209.json) keeps this engineering
+checkpoint separate from signing, installed visual review and new-user acceptance.
+No local code-signing certificate was observed in either Windows certificate
+store at this checkpoint; publisher pins and the update-feed URL remain unset.
 
 Windows 10/11 versions, GPU/RAM, driver versions, storage and graphics settings
 must be recorded exactly. Development-laptop proofs do not establish support
