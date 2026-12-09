@@ -190,6 +190,72 @@ def test_no_response_in_complete_and_truncated_windows_is_explicit():
     assert observed.observed_until_s == pytest.approx(.3)
 
 
+@pytest.mark.parametrize("clock_scale", [1.0000000149011612, .9999999850988388])
+def test_native_clock_roundoff_keeps_the_response_window_endpoint(clock_scale):
+    samples = frames(102, native_start=42222)
+    for index, sample in enumerate(samples):
+        sample.time_s = index * .05 * clock_scale
+    # All six signals first cross their thresholds at the nominal 3 s endpoint.
+    # Controls at input 60 are measured in packet 61.
+    samples[61].control = ControlInput(brake=.8, steer=.3)
+    samples[60].ego.acceleration_mps2 = Vector3(x=-8)
+    samples[60].ego.transform.rotation.yaw_deg = 10
+    saved = result(samples, event_at=0., custom=True)
+    saved.simulation.mode = "carla"
+    analysis = analyze_behavior(saved, samples, decisions=decisions(samples))
+    for measured in analysis.events[0].responses:
+        assert measured.status == "observed"
+        assert measured.response_frame == 42282
+        assert measured.response_time_s == samples[60].time_s
+        assert measured.latency_s == samples[60].time_s
+        assert measured.observed_until_s == samples[60].time_s
+        assert measured.window_complete
+
+
+def test_native_clock_roundoff_does_not_bridge_a_missing_endpoint():
+    samples = frames(82)
+    for index, sample in enumerate(samples):
+        sample.time_s = index * .05000000074505806
+    samples.pop(60)
+    analysis = analyze_behavior(result(samples, event_at=0.), samples)
+    for channel in ("measured_deceleration", "measured_heading_change"):
+        measured = response(analysis, channel)
+        assert measured.status == "not_observed"
+        assert not measured.window_complete
+        assert measured.reason == "observation_window_truncated"
+        assert measured.observed_until_s < 3.
+
+
+@pytest.mark.parametrize("nominal_dt,native_dt,endpoint", [
+    (.04, .03999999910593033, 1500), (.05, .05000000074505806, 1200),
+])
+def test_native_clock_roundoff_at_the_maximum_response_window(nominal_dt, native_dt, endpoint):
+    samples = frames(endpoint + 2)
+    for index, sample in enumerate(samples):
+        sample.time_s = index * native_dt
+    saved = result(samples, event_at=0.)
+    saved.simulation.scenario.fixed_delta_seconds = nominal_dt
+    analysis = analyze_behavior(saved, samples, settings={"response_window_s": 60.})
+    measured = response(analysis, "measured_deceleration")
+    assert measured.status == "not_observed"
+    assert measured.window_complete
+    assert measured.observed_until_s == samples[endpoint].time_s
+
+
+def test_response_time_tolerance_cannot_include_later_submicrosecond_samples():
+    samples = frames(5)
+    for index, sample in enumerate(samples):
+        sample.time_s = index * 1e-7
+    samples[3].control = ControlInput(brake=.8)
+    saved = result(samples, event_at=0.)
+    saved.simulation.scenario.fixed_delta_seconds = 1e-7
+    analysis = analyze_behavior(saved, samples, settings={"response_window_s": 1e-7})
+    measured = response(analysis, "applied_braking")
+    assert measured.status == "not_observed"
+    assert measured.window_complete
+    assert measured.observed_until_s == 1e-7
+
+
 @pytest.mark.parametrize("missing", ["frame_gap", "time_gap", "missing_velocity", "missing_heading"])
 def test_missing_data_before_response_prevents_false_response_latency(missing):
     samples = frames()

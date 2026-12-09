@@ -967,3 +967,43 @@ license member or explicit grant for the exact released weights was established.
 The checkpoint distribution gate therefore stays open. The
 [scoped receipt](validation/acceptance-recheck-20261209.json) records all results,
 probe corrections and remaining release/account/human gates.
+
+## December 9 — native scene coverage and response-window correction
+
+`codex/native-response-window-fix` records three new bounded S16 native checks:
+AIM and TransFuser on an occluded pedestrian scene, then TransFuser at an
+intersection. The initial supplied-route setup failure remains retained. The
+follow-up uses only the three remaining admissions of the original four-attempt
+ceiling: 30 simulated seconds completed and 356.109 aggregate execution wall
+seconds, within the 600-second execution limit. Full managed-environment hash
+verification precedes that execution clock. Earlier S13/S15 operations and
+their budgets were not readmitted.
+
+The saved-input audit checks 1,206 samples (437,645,312 bytes), 9,262,832 finite
+LiDAR points and 1,200 decision-input references. Independent Analyst review
+checks nine exact-frame references and 18 missing/contradictory-evidence probes
+in private copies. Twelve browser viewport/theme checks pass. All three routes
+time out after small ego movement; no navigation, avoidance or ranking claim
+is made. The startup deceleration peaks precede the hazard commands. Full
+records, provenance, performance observations and limitations are in the
+[native receipt](validation/s16-cross-scenes-20261209.json).
+
+Reviewing those pages exposed an analysis boundary bug: native timestep
+roundoff excluded the nominal response-window endpoint and falsely marked all
+18 channels incomplete. The small tolerance fix retains actual times and
+witnesses, preserves genuine missing-evidence warnings and passes 89 focused
+checks, including six new boundary cases. Reanalysis and JSON exports use the
+same unchanged saved runs. The browser recheck removes the false response
+warnings and retains the actual 200/201 traffic-rule coverage warning. See the
+[fix receipt](validation/native-response-window-fix-20261209.json). This source
+change requires fresh managed-environment preparation/registration before future
+inference; historical environments and immutable registrations were preserved.
+
+An additional isolated browser rename/validate/Save a copy/reload check passes
+with seed 102, duration 10 s and ego speed 8, preserving its source recipe and
+all prior executions. The earlier reported save/name failure remains
+unreproduced rather than marked fixed. A main-API restart briefly failed under
+a script-path import context; the repository-root launcher restored the same
+database and healthy service. No user data was replaced. These are engineering
+checks; remaining human, signing, checkpoint-distribution and live-account gates
+remain open.

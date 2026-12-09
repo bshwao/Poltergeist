@@ -1,0 +1,347 @@
+{
+  "schema_version": "poltergeist-native-response-window-roundoff-fix-v1",
+  "passed": true,
+  "source_base_commit": "219260bbb086c0eb69aee8f0ed66c787a2e13f0b",
+  "module_sha256": "5bfd0e6ef94122721b0006cf0f68c208e0d5e4090852b304a74f6f42845b8b19",
+  "scope": "Derived behavior-analysis response window boundaries on three unchanged saved native traces. No simulator, policy, original metrics, witnesses or recorded times were changed.",
+  "native_runs": 3,
+  "repaired_complete_channels": 18,
+  "new_simulations": 0,
+  "results": [
+    {
+      "simulation_id": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+      "channels": [
+        {
+          "channel": "proposed_braking",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 42243,
+          "latency_s": 0.05000000074505806,
+          "status": "observed"
+        },
+        {
+          "channel": "applied_braking",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 42243,
+          "latency_s": 0.05000000074505806,
+          "status": "observed"
+        },
+        {
+          "channel": "proposed_steering_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 42249,
+          "latency_s": 0.3500000052154064,
+          "status": "observed"
+        },
+        {
+          "channel": "applied_steering_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 42249,
+          "latency_s": 0.3500000052154064,
+          "status": "observed"
+        },
+        {
+          "channel": "measured_deceleration",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        },
+        {
+          "channel": "measured_heading_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        }
+      ],
+      "record_sha256": "aebb0278b5a9dab58afb0aa1e38ae7a8c532bb3b35c9c6cceec05491718cf83e",
+      "original_record_unchanged": true,
+      "response_witnesses_and_latencies_unchanged": true,
+      "json_export_matches_analysis": true
+    },
+    {
+      "simulation_id": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+      "channels": [
+        {
+          "channel": "proposed_braking",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 51964,
+          "latency_s": null,
+          "status": "already_active"
+        },
+        {
+          "channel": "applied_braking",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 51964,
+          "latency_s": null,
+          "status": "already_active"
+        },
+        {
+          "channel": "proposed_steering_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 51964,
+          "latency_s": 0.0,
+          "status": "observed"
+        },
+        {
+          "channel": "applied_steering_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": 51964,
+          "latency_s": 0.0,
+          "status": "observed"
+        },
+        {
+          "channel": "measured_deceleration",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        },
+        {
+          "channel": "measured_heading_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 4.000000059604645,
+          "window_end_s": 4.000000014901161,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        }
+      ],
+      "record_sha256": "c53c1f59b654f77e1631aa336ef632b43e90de3b83f12f8810a61042826c5f18",
+      "original_record_unchanged": true,
+      "response_witnesses_and_latencies_unchanged": true,
+      "json_export_matches_analysis": true
+    },
+    {
+      "simulation_id": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+      "channels": [
+        {
+          "channel": "proposed_braking",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 3.500000052154064,
+          "window_end_s": 3.5000000074505806,
+          "response_frame": 61678,
+          "latency_s": 0.5000000074505806,
+          "status": "observed"
+        },
+        {
+          "channel": "applied_braking",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 3.500000052154064,
+          "window_end_s": 3.5000000074505806,
+          "response_frame": 61678,
+          "latency_s": 0.5000000074505806,
+          "status": "observed"
+        },
+        {
+          "channel": "proposed_steering_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 3.500000052154064,
+          "window_end_s": 3.5000000074505806,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        },
+        {
+          "channel": "applied_steering_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 3.500000052154064,
+          "window_end_s": 3.5000000074505806,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        },
+        {
+          "channel": "measured_deceleration",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 3.500000052154064,
+          "window_end_s": 3.5000000074505806,
+          "response_frame": 61670,
+          "latency_s": 0.10000000149011612,
+          "status": "observed"
+        },
+        {
+          "channel": "measured_heading_change",
+          "before_complete": false,
+          "after_complete": true,
+          "observed_until_s": 3.500000052154064,
+          "window_end_s": 3.5000000074505806,
+          "response_frame": null,
+          "latency_s": null,
+          "status": "not_observed"
+        }
+      ],
+      "record_sha256": "b9744df30e37608a85fe11693fc3280e8d11dea7ff5b1cf9ef9308ced1103c8d",
+      "original_record_unchanged": true,
+      "response_witnesses_and_latencies_unchanged": true,
+      "json_export_matches_analysis": true
+    }
+  ],
+  "tolerance": "At least one microsecond or one float32 relative epsilon across the review window, whichever is larger; capped at 0.001 of both the nominal sample interval and review window. Stored times are preserved.",
+  "unaffected_limits": [
+    "Missing samples and missing signals remain incomplete.",
+    "Distinct samples after a submicrosecond window remain excluded.",
+    "Native traffic-rule coverage remains 200/201; safety severity remains null.",
+    "No perception time, decision causality, driving quality or human acceptance is inferred."
+  ],
+  "tests": {
+    "before_fix": {
+      "tests": 4,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9d4f80d7d4fa0bc543ee9e2efbf213c9813686c2a902a5736d3a8de706134a97"
+    },
+    "final": {
+      "tests": 89,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "24fba4df7c1401c0300e3679dab07b647706838381f844881b06444e0346dfa6"
+    },
+    "cases": [
+      "Both signs of native timestep rounding, across all six response channels.",
+      "A missing endpoint remains incomplete.",
+      "Maximum 60 s windows with native 0.04/0.05 timestep representations.",
+      "Distinct samples outside a submicrosecond window remain excluded."
+    ]
+  },
+  "browser": {
+    "passed": true,
+    "scope": "Independent read-only browser confirmation of the response-window fix, not human acceptance.",
+    "writes": 0,
+    "errors": [],
+    "checks": [
+      {
+        "run": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+        "width": 1440,
+        "theme": "dark",
+        "falseResponseWarningAbsent": true,
+        "actualSafetyCoverageWarningPreserved": true,
+        "screenshot": "occluded_pedestrian-aim-1440.png"
+      },
+      {
+        "run": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+        "width": 390,
+        "theme": "light",
+        "falseResponseWarningAbsent": true,
+        "actualSafetyCoverageWarningPreserved": true,
+        "screenshot": "occluded_pedestrian-aim-390.png"
+      },
+      {
+        "run": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+        "width": 1440,
+        "theme": "dark",
+        "falseResponseWarningAbsent": true,
+        "actualSafetyCoverageWarningPreserved": true,
+        "screenshot": "occluded_pedestrian-transfuser-1440.png"
+      },
+      {
+        "run": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+        "width": 390,
+        "theme": "light",
+        "falseResponseWarningAbsent": true,
+        "actualSafetyCoverageWarningPreserved": true,
+        "screenshot": "occluded_pedestrian-transfuser-390.png"
+      },
+      {
+        "run": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+        "width": 1440,
+        "theme": "dark",
+        "falseResponseWarningAbsent": true,
+        "actualSafetyCoverageWarningPreserved": true,
+        "screenshot": "intersection-transfuser-1440.png"
+      },
+      {
+        "run": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+        "width": 390,
+        "theme": "light",
+        "falseResponseWarningAbsent": true,
+        "actualSafetyCoverageWarningPreserved": true,
+        "screenshot": "intersection-transfuser-390.png"
+      }
+    ],
+    "originalRecordsUnchanged": true,
+    "humanDashboardAvailable": true
+  },
+  "additional_save_copy_engineering_recheck": {
+    "scope": "Independent browser check in engineering storage; no human PASS is inferred.",
+    "passed": true,
+    "writes": [
+      {
+        "method": "POST",
+        "path": "/scenarios/generate"
+      },
+      {
+        "method": "POST",
+        "path": "/scenarios/validate"
+      },
+      {
+        "method": "POST",
+        "path": "/scenarios"
+      },
+      {
+        "method": "POST",
+        "path": "/scenarios/validate"
+      },
+      {
+        "method": "POST",
+        "path": "/scenarios"
+      }
+    ],
+    "errors": [],
+    "sourceName": "QA save-copy pedestrian 20261209",
+    "copyName": "QA save-copy pedestrian 20261209 verified",
+    "sourceId": "1efc6f6e-d4d0-4733-8650-3aa1ad5252d9",
+    "copyId": "aa695d98-12f1-4551-b99a-910fab095ec1",
+    "originalRecipeUnchanged": true,
+    "copyPersistedAndReopened": true,
+    "humanRunUnchanged": true,
+    "existingEngineeringRunsUnchanged": true,
+    "newExecutions": 0,
+    "conclusion": "Rename, validate, save a copy and reload succeed in the current UI. The earlier reported failure was not reproduced; its original cause is unknown."
+  },
+  "retained_probe_corrections": [
+    "The initial missing-endpoint test tried to construct a decision crossing a dropped frame; the decision contract correctly rejected that fixture. The corrected probe tests measured channels without fabricating an applied decision.",
+    "The first post-fix browser pass completed six native visual checks, then failed while the main API was briefly down during its restart. The repository-root launcher restored the same API/database, and a separate complete rerun passed. No application data was replaced."
+  ]
+}

@@ -148,3 +148,17 @@ package path, not signed distribution or manual UI/screen-reader acceptance.
 
 See [managed AI](managed-ai.md), the [camera policy](sensor-driving-policy.md)
 and the [roadmap](scalability-plan.md) for lifecycle and remaining release gates.
+
+The [December 9 scene checks](validation/s16-cross-scenes-20261209.json) add
+ten-second Low/offscreen native occluded-pedestrian and intersection recordings.
+Each TransFuser run retains 201 RGB/LiDAR pairs, 200 decisions, 101 fresh
+predictions, 98 held predictions and one warmup. The full saved-input and
+origin audit passes. Both route windows expire after small ego displacement;
+the early deceleration peaks precede their hazard commands, so these checks
+establish sensor/control coverage rather than successful hazard handling.
+The separately retained supplied-route setup failure, four-attempt accounting
+and original historical registrations remain visible. Subsequent
+[response-window analysis correction](validation/native-response-window-fix-20261209.json)
+uses these unchanged recordings without more CARLA executions. Its runtime
+source change needs fresh environment preparation/registration for future
+inference; it does not rewrite any frozen historical model snapshot.

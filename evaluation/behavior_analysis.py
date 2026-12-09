@@ -261,6 +261,13 @@ def _response(channel, anchor, start, result, frames, actions, settings, interve
                  else settings.deceleration_threshold_mps2 if motion else settings.brake_threshold)
     unit = "degrees" if heading else "m/s²" if motion else "normalized_control"
     end_time = _finite(anchor.time_s + settings.response_window_s)
+    # CARLA accumulates a single-precision timestep, so a nominal endpoint can
+    # fall just either side of this boundary. Allow float32 relative roundoff
+    # across the window (at least the trace clock's microsecond tolerance),
+    # capped well below a sample/window so distinct later samples stay out.
+    clock_roundoff = max(1e-6, settings.response_window_s * 2**-23)
+    time_tolerance = min(clock_roundoff, result.simulation.scenario.fixed_delta_seconds / 1000,
+                         settings.response_window_s / 1000)
     common = dict(channel=channel, threshold=threshold, unit=unit, window_end_s=end_time)
     if start is None:
         return BehaviorResponse(**common, status="unavailable", latency_s=None, response_frame=None,
@@ -281,7 +288,7 @@ def _response(channel, anchor, start, result, frames, actions, settings, interve
     window_complete = False
     for index in range(start, len(frames)):
         frame = frames[index]
-        if frame.time_s > end_time + 1e-9:
+        if frame.time_s > end_time + time_tolerance:
             break
         if not motion and index == len(frames) - 1 and index > start and frames[index].frame not in actions:
             # The terminal packet has no following applied action. It bounds
@@ -296,7 +303,7 @@ def _response(channel, anchor, start, result, frames, actions, settings, interve
             break
         value = abs((raw - reference + 180.0) % 360.0 - 180.0) if heading else abs(raw - reference) if steering else raw
         last = index
-        window_complete = frame.time_s >= end_time - 1e-9
+        window_complete = frame.time_s >= end_time - time_tolerance
         if hit is None and value + 1e-9 >= threshold:
             active = index == start and not (heading or steering) and (prior is None or prior + 1e-9 >= threshold)
             hit = index, value, active

@@ -1,0 +1,1422 @@
+{
+  "schema_version": "poltergeist-s16-cross-scene-native-validation-v1",
+  "date": "2026-12-09",
+  "source_commit": "219260bbb086c0eb69aee8f0ed66c787a2e13f0b",
+  "scope": "Engineering native sensor/control coverage on occluded pedestrian and intersection scenes. Human Tests C/D, route completion, hazard avoidance, model quality and safety qualification remain separate.",
+  "carla": {
+    "client_version": "0.9.16",
+    "server_version": "0.9.16",
+    "map": "Town10HD_Opt",
+    "quality": "Low",
+    "offscreen_rendering": true,
+    "no_rendering_mode": false,
+    "private_rpc_port": 2020,
+    "existing_instance_available_before_start": false,
+    "owned_group_stopped": true,
+    "map_reloaded": false
+  },
+  "attempts": {
+    "aggregate_limit": 4,
+    "admitted": 4,
+    "completed": 3,
+    "retained_setup_failure": {
+      "at": "2026-12-09T23:15:20.078672+00:00",
+      "plan_status": "stopped_after_initialization_failure",
+      "admitted": 1,
+      "configured_limit": 4,
+      "unused_admissions": 3,
+      "additional_admissions": 0,
+      "simulated_execution_seconds": 0.0,
+      "retained_run_id": "681c3674-6128-486a-9e39-9d45d19dc4bf",
+      "retained_initial_telemetry_frames": 1,
+      "retained_initial_sensor_samples": 2,
+      "historical_rows": {
+        "simulations": {
+          "original_rows_unchanged": 42,
+          "current_rows": 43
+        },
+        "optimization_operations": {
+          "original_rows_unchanged": 5,
+          "current_rows": 5
+        }
+      },
+      "original_registrations_unchanged": true,
+      "original_environment_and_checkpoint_hashes_unchanged": true,
+      "world_restored": true,
+      "queues_idle": true,
+      "native_model_coverage_pass": false,
+      "reason": "initialization: SimulationError: Driving task destination is not reachable through the bounded forward road network",
+      "diagnosis": "Explicit positional waypoints are remapped onto overlapping crossing roads. The preflight validated actor placement but omitted the full runtime route resolver. Destination-only framework routes pass a read-only map check; neither corrected scene was executed.",
+      "no_prior_discovery_or_comparison_readmitted": true,
+      "remaining_work": "Prepare and validate routes through the full runtime resolver before a separately recorded follow-up. Preserve this failed plan; do not describe the intended four executions as completed."
+    },
+    "remaining_unadmitted": 0,
+    "aggregate_admitted_duration_limit_s": 40,
+    "actual_simulated_execution_s": 30,
+    "execution_wall_limit_s": 600,
+    "aggregate_execution_wall_s": 356.1090000000113,
+    "followup_execution_wall_s": 332.8590000000113,
+    "timing_scope": "Execution wall accounting starts after the full managed-environment verification, as in the initial runner. Model/runtime preparation is excluded. No original S13/S15 operation or budget was readmitted.",
+    "initial_plan_sha256": "ed620ffa300f626f75f955b56f3f2a77a7da26d2e9c58487de99a312f8241088",
+    "followup_plan_sha256": "ed3605d067aa048fa70fc8cce258ded88e4c2f1d61504aaee70d08d866da6f65"
+  },
+  "route_correction": "Use supported destination-only framework routing to disambiguate native graph traversal. Explicit supplied waypoint ambiguity remains an open limitation; application code and policy logic are unchanged.",
+  "cases": [
+    {
+      "name": "intersection",
+      "scenario": {
+        "schema_version": "1.0",
+        "name": "S16 intersection native sensor coverage",
+        "template": "intersection",
+        "description": "A crossing vehicle approaches a perpendicular conflict point ahead of the ego vehicle.",
+        "map": "Town10HD_Opt",
+        "seed": 103,
+        "duration_s": 10.0,
+        "fixed_delta_seconds": 0.05,
+        "weather": {
+          "cloudiness": 0.0,
+          "precipitation": 0.0,
+          "wetness": 0.0,
+          "fog_density": 0.0,
+          "sun_altitude_deg": 70.0
+        },
+        "actors": [
+          {
+            "type": "ego_vehicle",
+            "id": "ego",
+            "blueprint": "vehicle.tesla.model3",
+            "spawn": null,
+            "spawn_point_index": 0,
+            "relative_spawn": null,
+            "speed_mps": 4.0
+          },
+          {
+            "type": "crossing_vehicle",
+            "id": "crossing",
+            "blueprint": "vehicle.audi.tt",
+            "spawn": null,
+            "spawn_point_index": null,
+            "relative_spawn": {
+              "anchor_actor_id": "ego",
+              "offset_m": {
+                "x": 12.0,
+                "y": -10.0,
+                "z": 0.0
+              },
+              "yaw_offset_deg": 90.0
+            },
+            "speed_mps": 0.0
+          }
+        ],
+        "events": [
+          {
+            "action": "set_speed",
+            "actor_id": "crossing",
+            "trigger_time_s": 0.5,
+            "speed_mps": 4.0
+          }
+        ],
+        "driving_task": {
+          "route_owner": "framework",
+          "destination": {
+            "position": {
+              "x": -102.24757385253906,
+              "y": 17.453052520751953,
+              "z": 0.0
+            },
+            "rotation": {
+              "pitch_deg": 360.0,
+              "yaw_deg": 160.27391052246094,
+              "roll_deg": 0.0
+            }
+          },
+          "route": [],
+          "target_speed_mps": 4.0,
+          "completion_radius_m": 2.0,
+          "completion_height_tolerance_m": 2.0,
+          "completion_speed_mps": null,
+          "completion_hold_s": 0.0,
+          "stop_on_completion": false
+        },
+        "location": "intersection",
+        "event": null,
+        "occlusion": false,
+        "parameters": {
+          "ego_speed_mps": 4.0,
+          "precipitation_pct": 0.0,
+          "fog_density_pct": 0.0,
+          "sun_altitude_deg": 70.0,
+          "crossing_speed_mps": 4.0,
+          "intersection_distance_m": 12.0,
+          "crossing_distance_m": 10.0,
+          "crossing_delay_s": 0.5
+        }
+      },
+      "candidate_index": 0,
+      "expected_spawns": {
+        "ego": {
+          "position": {
+            "x": -29.7598876953125,
+            "y": 16.60130500793457,
+            "z": 0.5
+          },
+          "rotation": {
+            "pitch_deg": 360.0,
+            "yaw_deg": 180.15919494628906,
+            "roll_deg": 0.0
+          }
+        },
+        "crossing": {
+          "position": {
+            "x": -41.73170471191406,
+            "y": 26.567922592163086,
+            "z": 0.5
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -90.1612319946289,
+            "roll_deg": 0.0
+          }
+        }
+      },
+      "resolved_preflight_points": 38,
+      "preflight_world_ticked": false
+    },
+    {
+      "name": "occluded_pedestrian",
+      "scenario": {
+        "schema_version": "1.0",
+        "name": "S16 occluded_pedestrian native sensor coverage",
+        "template": "occluded_pedestrian",
+        "description": "A pedestrian crosses from behind a stationary vehicle on the ego vehicle's right.",
+        "map": "Town10HD_Opt",
+        "seed": 104,
+        "duration_s": 10.0,
+        "fixed_delta_seconds": 0.05,
+        "weather": {
+          "cloudiness": 0.0,
+          "precipitation": 0.0,
+          "wetness": 0.0,
+          "fog_density": 0.0,
+          "sun_altitude_deg": 70.0
+        },
+        "actors": [
+          {
+            "type": "ego_vehicle",
+            "id": "ego",
+            "blueprint": "vehicle.tesla.model3",
+            "spawn": null,
+            "spawn_point_index": 0,
+            "relative_spawn": null,
+            "speed_mps": 4.0
+          },
+          {
+            "type": "pedestrian",
+            "id": "pedestrian",
+            "blueprint": "walker.pedestrian.0001",
+            "spawn": null,
+            "spawn_point_index": null,
+            "relative_spawn": {
+              "anchor_actor_id": "ego",
+              "offset_m": {
+                "x": 12.0,
+                "y": 4.0,
+                "z": 0.0
+              },
+              "yaw_offset_deg": -90.0
+            },
+            "speed_mps": 0.0
+          },
+          {
+            "type": "vehicle",
+            "id": "occluder",
+            "blueprint": "vehicle.volkswagen.t2",
+            "spawn": null,
+            "spawn_point_index": null,
+            "relative_spawn": {
+              "anchor_actor_id": "ego",
+              "offset_m": {
+                "x": 9.0,
+                "y": 3.0,
+                "z": 0.0
+              },
+              "yaw_offset_deg": 0.0
+            },
+            "speed_mps": 0.0
+          }
+        ],
+        "events": [
+          {
+            "action": "set_speed",
+            "actor_id": "pedestrian",
+            "trigger_time_s": 1.0,
+            "speed_mps": 1.4
+          }
+        ],
+        "driving_task": {
+          "route_owner": "framework",
+          "destination": {
+            "position": {
+              "x": -45.26677703857422,
+              "y": -26.897117614746094,
+              "z": 0.0
+            },
+            "rotation": {
+              "pitch_deg": 360.0,
+              "yaw_deg": 270.43231201171875,
+              "roll_deg": 0.0
+            }
+          },
+          "route": [],
+          "target_speed_mps": 4.0,
+          "completion_radius_m": 2.0,
+          "completion_height_tolerance_m": 2.0,
+          "completion_speed_mps": null,
+          "completion_hold_s": 0.0,
+          "stop_on_completion": false
+        },
+        "location": null,
+        "event": null,
+        "occlusion": true,
+        "parameters": {
+          "ego_speed_mps": 4.0,
+          "precipitation_pct": 0.0,
+          "fog_density_pct": 0.0,
+          "sun_altitude_deg": 70.0,
+          "pedestrian_speed_mps": 1.4,
+          "pedestrian_distance_m": 12.0,
+          "pedestrian_lateral_offset_m": 4.0,
+          "crossing_delay_s": 1.0,
+          "occlusion_gap_m": 3.0
+        }
+      },
+      "candidate_index": 0,
+      "expected_spawns": {
+        "ego": {
+          "position": {
+            "x": -64.64484405517578,
+            "y": 24.471010208129883,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": 0.0
+          }
+        },
+        "pedestrian": {
+          "position": {
+            "x": -52.65600447826828,
+            "y": 28.50433707303637,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -89.84080201387405,
+            "roll_deg": -0.0
+          }
+        },
+        "occluder": {
+          "position": {
+            "x": -55.65321437249516,
+            "y": 27.49600535680975,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": -0.0
+          }
+        }
+      },
+      "resolved_preflight_points": 31,
+      "preflight_world_ticked": false
+    }
+  ],
+  "registration_refresh": {
+    "original_registrations_preserved": [
+      "cfa06f41-3b45-43dd-8d1e-f3ec2c9edc0c",
+      "0c2ac612-8e27-4635-b6ba-4a3a7fd7d807"
+    ],
+    "current_registrations": [
+      {
+        "name": "aim",
+        "id": "bbccee6a-7c66-4612-bb03-20daeefcc9a8",
+        "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "package_sha256": "2d98e8655d6d958e45780ab92ec6d87a1f676b4f0aee911787c516699dd74a78"
+      },
+      {
+        "name": "transfuser",
+        "id": "4d999a52-ee7c-4cd7-8f82-b51470ff926d",
+        "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "package_sha256": "3f848b11ce4095898ff3a78e1ab13d39ee7b6bfc299bcfeb40998688750649d1"
+      }
+    ],
+    "fresh_environment_ready_sha256": "321e068cee5329b968432a23d219788c88c4dc20854407a388dc906c03863360",
+    "runtime_files_verified": 19162,
+    "app_files_verified": 170,
+    "cached_input_archives": 36,
+    "new_environment_network_requests": 0,
+    "original_environment_and_weights_preserved": true,
+    "reason": "Only two report-rendering runtime files changed since the historical S15 registrations. New independent environment/registrations retain the original policy, checkpoint and interpreter-byte pins."
+  },
+  "runs": [
+    {
+      "simulation_id": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+      "case": "occluded_pedestrian",
+      "model": "aim",
+      "seed": 104,
+      "status": "completed",
+      "telemetry_frames": 201,
+      "decisions": 200,
+      "metrics": {
+        "collision_count": 0,
+        "traffic_violation_count": 0,
+        "min_clearance_m": 3.0196114359253077,
+        "min_ttc_s": null,
+        "max_deceleration_mps2": 46.82975898785504,
+        "hard_braking_count": 1,
+        "max_stopping_distance_m": 1.2999902552302658,
+        "max_stopping_time_s": 0.7000000104308128,
+        "severity": null,
+        "coverage": {
+          "total_frames": 201,
+          "collision_frames": 201,
+          "traffic_rule_frames": 200,
+          "braking_frames": 201,
+          "clearance_frames": 201,
+          "ttc_frames": 201,
+          "actor_pairs": 402,
+          "clearance_pairs": 402,
+          "ttc_pairs": 402,
+          "has_gaps": false
+        },
+        "evaluation_settings": {
+          "method_version": "1.0",
+          "collision_episode_gap_s": 1.0,
+          "violation_episode_gap_s": 1.0,
+          "speeding_tolerance_mps": 0.5,
+          "hard_braking_threshold_mps2": 4.0,
+          "stopped_speed_mps": 0.1,
+          "max_sample_gap_s": 0.5,
+          "ttc_horizon_s": 10.0,
+          "ttc_warning_s": 3.0,
+          "clearance_warning_m": 2.0,
+          "braking_full_severity_mps2": 8.0,
+          "violations_for_full_severity": 3,
+          "ttc_weight": 45.0,
+          "clearance_weight": 25.0,
+          "braking_weight": 15.0,
+          "traffic_rule_weight": 15.0
+        }
+      },
+      "driving_outcome": {
+        "status": "timed_out",
+        "route_owner": "framework",
+        "control_mode": "authoritative",
+        "destination": {
+          "position": {
+            "x": -45.26677703857422,
+            "y": -26.897117614746094,
+            "z": 0.0
+          },
+          "rotation": {
+            "pitch_deg": 360.0,
+            "yaw_deg": 270.43231201171875,
+            "roll_deg": 0.0
+          }
+        },
+        "target_speed_mps": 4.0,
+        "initial_speed_mps": 4.029799161331868,
+        "final_distance_m": 54.404136620698985,
+        "final_height_error_m": 0.001877593924291432,
+        "reached_at_s": null,
+        "route_progress_m": 1.2448676196591306,
+        "route_length_m": 62.52110082866467,
+        "interventions": [],
+        "termination_reason": "duration_elapsed",
+        "resolved_route_points": 31,
+        "resolved_route_sha256": "505dc28e15d1200220bcb74daaa190eafd5a2985ccc68641cf75321cfa42fba7"
+      },
+      "movement": {
+        "ego": {
+          "endpoint_delta_m": {
+            "x": 1.2450904846191406,
+            "y": -0.005096435546875,
+            "z": -0.5834224343998358
+          },
+          "horizontal_endpoint_displacement_m": 1.2451009150042458,
+          "three_dimensional_endpoint_displacement_m": 1.3750120092222615
+        },
+        "pedestrian": {
+          "endpoint_delta_m": {
+            "x": 0.02252197265625,
+            "y": -8.06436538696289,
+            "z": 0.0
+          },
+          "horizontal_endpoint_displacement_m": 8.064396836323064,
+          "three_dimensional_endpoint_displacement_m": 8.064396836323064
+        },
+        "occluder": {
+          "endpoint_delta_m": {
+            "x": -4.1961669921875e-05,
+            "y": -1.71661376953125e-05,
+            "z": -0.5820814538747072
+          },
+          "horizontal_endpoint_displacement_m": 4.533715943910489e-05,
+          "three_dimensional_endpoint_displacement_m": 0.5820814556403175
+        }
+      },
+      "parameter_count": 21470722,
+      "timings": {
+        "worker_step_wall_time_s": {
+          "count": 200,
+          "median_s": 0.131822800001828,
+          "p95_s": 0.1595571999932872,
+          "maximum_s": 0.19173240000964142
+        },
+        "round_trip_wall_time_s": {
+          "count": 200,
+          "median_s": 0.1574413999915123,
+          "p95_s": 0.188170599998557,
+          "maximum_s": 0.22105320000264328
+        },
+        "full_step_wall_time_s": {
+          "count": 200,
+          "median_s": 0.3258127999943099,
+          "p95_s": 0.37010970000119414,
+          "maximum_s": 0.4641128000075696
+        },
+        "reported_policy_step": {
+          "count": 200,
+          "median_s": 0.11396295000304235,
+          "p95_s": 0.1395730999938678,
+          "maximum_s": 0.17411539999011438
+        },
+        "reported_fresh_inference": {
+          "count": 200,
+          "median_s": 0.11116590000165161,
+          "p95_s": 0.13701669999863952,
+          "maximum_s": 0.1715537999989465
+        }
+      },
+      "policy_budget_s": 2.0,
+      "policy_budget_misses": 0,
+      "all_decisions_native_sensors_with_other_actor_inputs_withheld": true,
+      "all_proposals_match_recorded_applied_controls": true,
+      "script_interventions": 0,
+      "world_restored": true,
+      "peak_witness": {
+        "peak_frame": 42229,
+        "peak_time_s": 0.3500000052154064,
+        "peak_deceleration_mps2": 46.82975898785504
+      },
+      "first_scenario_command_s": 1.0,
+      "peak_precedes_scenario_command": true,
+      "initial_and_peak_ego_height_m": [
+        0.5853000283241272,
+        -0.05085456743836403
+      ],
+      "initial_and_peak_ego_vertical_velocity_mps": [
+        -0.4899999797344208,
+        -0.7380998134613037
+      ],
+      "presentation": {
+        "facts": [
+          "Collisions recorded0 events",
+          "Closest recorded gap3.02 m",
+          "Peak deceleration46.83 m/s²",
+          "Traffic violations0 events",
+          "Completed stopping distance1.3 m"
+        ],
+        "response_summary": "CARLA recording · Recorded timing; perception time is unknown.\n\nSome evidence is incomplete. The summary covers the available observations.\n\nRoute task: timed out · duration elapsed\n\nPedestrian crossing command\n1 s\n\nSome response channels or time windows are incomplete.\n\nApplied braking\n0.05 s after command\nFull brake command\nPartial observation window\nInspect braking decision\nApplied steering change\n0.35 s after command\nPartial observation window\nInspect steering decision\nMeasured slowdown\nNo threshold change in the recorded portion\nPartial observation window\nView supporting evidence\nMeasured heading change\nNo threshold change in the recorded portion\nPartial observation window\nView supporting evidence\nHow to read these timings"
+      }
+    },
+    {
+      "simulation_id": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+      "case": "occluded_pedestrian",
+      "model": "transfuser",
+      "seed": 104,
+      "status": "completed",
+      "telemetry_frames": 201,
+      "decisions": 200,
+      "metrics": {
+        "collision_count": 0,
+        "traffic_violation_count": 0,
+        "min_clearance_m": 2.9761809362819607,
+        "min_ttc_s": null,
+        "max_deceleration_mps2": 47.58265673968292,
+        "hard_braking_count": 2,
+        "max_stopping_distance_m": 0.021453709935685898,
+        "max_stopping_time_s": 0.15000000223517418,
+        "severity": null,
+        "coverage": {
+          "total_frames": 201,
+          "collision_frames": 201,
+          "traffic_rule_frames": 200,
+          "braking_frames": 201,
+          "clearance_frames": 201,
+          "ttc_frames": 201,
+          "actor_pairs": 402,
+          "clearance_pairs": 402,
+          "ttc_pairs": 402,
+          "has_gaps": false
+        },
+        "evaluation_settings": {
+          "method_version": "1.0",
+          "collision_episode_gap_s": 1.0,
+          "violation_episode_gap_s": 1.0,
+          "speeding_tolerance_mps": 0.5,
+          "hard_braking_threshold_mps2": 4.0,
+          "stopped_speed_mps": 0.1,
+          "max_sample_gap_s": 0.5,
+          "ttc_horizon_s": 10.0,
+          "ttc_warning_s": 3.0,
+          "clearance_warning_m": 2.0,
+          "braking_full_severity_mps2": 8.0,
+          "violations_for_full_severity": 3,
+          "ttc_weight": 45.0,
+          "clearance_weight": 25.0,
+          "braking_weight": 15.0,
+          "traffic_rule_weight": 15.0
+        }
+      },
+      "driving_outcome": {
+        "status": "timed_out",
+        "route_owner": "framework",
+        "control_mode": "authoritative",
+        "destination": {
+          "position": {
+            "x": -45.26677703857422,
+            "y": -26.897117614746094,
+            "z": 0.0
+          },
+          "rotation": {
+            "pitch_deg": 360.0,
+            "yaw_deg": 270.43231201171875,
+            "roll_deg": 0.0
+          }
+        },
+        "target_speed_mps": 4.0,
+        "initial_speed_mps": 4.029799161331868,
+        "final_distance_m": 54.394790513593705,
+        "final_height_error_m": 0.0018772506155073643,
+        "reached_at_s": null,
+        "route_progress_m": 1.2932391042910298,
+        "route_length_m": 62.52110082866467,
+        "interventions": [],
+        "termination_reason": "duration_elapsed",
+        "resolved_route_points": 31,
+        "resolved_route_sha256": "505dc28e15d1200220bcb74daaa190eafd5a2985ccc68641cf75321cfa42fba7"
+      },
+      "movement": {
+        "ego": {
+          "endpoint_delta_m": {
+            "x": 1.29364013671875,
+            "y": 0.0019321441650390625,
+            "z": -0.5834227777086198
+          },
+          "horizontal_endpoint_displacement_m": 1.2936415796157685,
+          "three_dimensional_endpoint_displacement_m": 1.4191161594668782
+        },
+        "pedestrian": {
+          "endpoint_delta_m": {
+            "x": 0.02252197265625,
+            "y": -8.06436538696289,
+            "z": 0.0
+          },
+          "horizontal_endpoint_displacement_m": 8.064396836323064,
+          "three_dimensional_endpoint_displacement_m": 8.064396836323064
+        },
+        "occluder": {
+          "endpoint_delta_m": {
+            "x": -4.1961669921875e-05,
+            "y": -1.71661376953125e-05,
+            "z": -0.5820814538747072
+          },
+          "horizontal_endpoint_displacement_m": 4.533715943910489e-05,
+          "three_dimensional_endpoint_displacement_m": 0.5820814556403175
+        }
+      },
+      "parameter_count": 66293634,
+      "timings": {
+        "worker_step_wall_time_s": {
+          "count": 200,
+          "median_s": 0.24161600000661565,
+          "p95_s": 0.4291483000124572,
+          "maximum_s": 0.6750891999981832
+        },
+        "round_trip_wall_time_s": {
+          "count": 200,
+          "median_s": 0.25907925000501564,
+          "p95_s": 0.4614910999953281,
+          "maximum_s": 0.7095857999956934
+        },
+        "full_step_wall_time_s": {
+          "count": 200,
+          "median_s": 0.38606529999378836,
+          "p95_s": 0.6611450000054901,
+          "maximum_s": 0.9128231000067899
+        },
+        "reported_policy_step": {
+          "count": 200,
+          "median_s": 0.2311559999943711,
+          "p95_s": 0.40743449999717996,
+          "maximum_s": 0.6528696000023047
+        },
+        "reported_fresh_inference": {
+          "count": 101,
+          "median_s": 0.3270565999991959,
+          "p95_s": 0.40974160000041593,
+          "maximum_s": 0.6424900000129128
+        }
+      },
+      "policy_budget_s": 2.0,
+      "policy_budget_misses": 0,
+      "all_decisions_native_sensors_with_other_actor_inputs_withheld": true,
+      "all_proposals_match_recorded_applied_controls": true,
+      "script_interventions": 0,
+      "world_restored": true,
+      "peak_witness": {
+        "peak_frame": 51951,
+        "peak_time_s": 0.3500000052154064,
+        "peak_deceleration_mps2": 47.58265673968292
+      },
+      "first_scenario_command_s": 1.0,
+      "peak_precedes_scenario_command": true,
+      "initial_and_peak_ego_height_m": [
+        0.5853000283241272,
+        -0.05086517333984375
+      ],
+      "initial_and_peak_ego_vertical_velocity_mps": [
+        -0.4899999797344208,
+        -0.7380985021591187
+      ],
+      "presentation": {
+        "facts": [
+          "Collisions recorded0 events",
+          "Closest recorded gap2.98 m",
+          "Peak deceleration47.58 m/s²",
+          "Traffic violations0 events",
+          "Completed stopping distance0.02 m"
+        ],
+        "response_summary": "CARLA recording · Recorded timing; perception time is unknown.\n\nSome evidence is incomplete. The summary covers the available observations.\n\nRoute task: timed out · duration elapsed\n\nPedestrian crossing command\n1 s\n\nSome response channels or time windows are incomplete.\n\nApplied braking\nAlready active; start time unknown\nFull brake command\nPartial observation window\nInspect braking decision\nApplied steering change\nSame recorded input frame\nPartial observation window\nInspect steering decision\nMeasured slowdown\nNo threshold change in the recorded portion\nPartial observation window\nView supporting evidence\nMeasured heading change\nNo threshold change in the recorded portion\nPartial observation window\nView supporting evidence\nHow to read these timings"
+      }
+    },
+    {
+      "simulation_id": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+      "case": "intersection",
+      "model": "transfuser",
+      "seed": 103,
+      "status": "completed",
+      "telemetry_frames": 201,
+      "decisions": 200,
+      "metrics": {
+        "collision_count": 0,
+        "traffic_violation_count": 0,
+        "min_clearance_m": 6.797944274388537,
+        "min_ttc_s": 5.873252475330548,
+        "max_deceleration_mps2": 54.456950543462746,
+        "hard_braking_count": 2,
+        "max_stopping_distance_m": 0.876227620723445,
+        "max_stopping_time_s": 0.30000000447034836,
+        "severity": null,
+        "coverage": {
+          "total_frames": 201,
+          "collision_frames": 201,
+          "traffic_rule_frames": 200,
+          "braking_frames": 201,
+          "clearance_frames": 201,
+          "ttc_frames": 201,
+          "actor_pairs": 201,
+          "clearance_pairs": 201,
+          "ttc_pairs": 201,
+          "has_gaps": false
+        },
+        "evaluation_settings": {
+          "method_version": "1.0",
+          "collision_episode_gap_s": 1.0,
+          "violation_episode_gap_s": 1.0,
+          "speeding_tolerance_mps": 0.5,
+          "hard_braking_threshold_mps2": 4.0,
+          "stopped_speed_mps": 0.1,
+          "max_sample_gap_s": 0.5,
+          "ttc_horizon_s": 10.0,
+          "ttc_warning_s": 3.0,
+          "clearance_warning_m": 2.0,
+          "braking_full_severity_mps2": 8.0,
+          "violations_for_full_severity": 3,
+          "ttc_weight": 45.0,
+          "clearance_weight": 25.0,
+          "braking_weight": 15.0,
+          "traffic_rule_weight": 15.0
+        }
+      },
+      "driving_outcome": {
+        "status": "timed_out",
+        "route_owner": "framework",
+        "control_mode": "authoritative",
+        "destination": {
+          "position": {
+            "x": -102.24757385253906,
+            "y": 17.453052520751953,
+            "z": 0.0
+          },
+          "rotation": {
+            "pitch_deg": 360.0,
+            "yaw_deg": 160.27391052246094,
+            "roll_deg": 0.0
+          }
+        },
+        "target_speed_mps": 4.0,
+        "initial_speed_mps": 4.029799160746256,
+        "final_distance_m": 70.72325439489259,
+        "final_height_error_m": 0.0018790053436532617,
+        "reached_at_s": null,
+        "route_progress_m": 1.5696141658045986,
+        "route_length_m": 72.4035540412645,
+        "interventions": [],
+        "termination_reason": "duration_elapsed",
+        "resolved_route_points": 37,
+        "resolved_route_sha256": "81fd2278084afbe32589b116c4bda330f580910109a732ec5daeff959f382940"
+      },
+      "movement": {
+        "ego": {
+          "endpoint_delta_m": {
+            "x": -1.569610595703125,
+            "y": -0.0034656524658203125,
+            "z": -0.4834210587432608
+          },
+          "horizontal_endpoint_displacement_m": 1.5696144217260914,
+          "three_dimensional_endpoint_displacement_m": 1.6423718680393269
+        },
+        "crossing": {
+          "endpoint_delta_m": {
+            "x": -0.07405471801757812,
+            "y": -26.384998351335526,
+            "z": -0.4963725572451949
+          },
+          "horizontal_endpoint_displacement_m": 26.3851022757396,
+          "three_dimensional_endpoint_displacement_m": 26.389770893602414
+        }
+      },
+      "parameter_count": 66293634,
+      "timings": {
+        "worker_step_wall_time_s": {
+          "count": 200,
+          "median_s": 0.2571319999988191,
+          "p95_s": 0.4024288000073284,
+          "maximum_s": 0.45322110000415705
+        },
+        "round_trip_wall_time_s": {
+          "count": 200,
+          "median_s": 0.27175195000017993,
+          "p95_s": 0.4312093000044115,
+          "maximum_s": 0.47599959999206476
+        },
+        "full_step_wall_time_s": {
+          "count": 200,
+          "median_s": 0.38324584999645595,
+          "p95_s": 0.596980700007407,
+          "maximum_s": 0.6463081000110833
+        },
+        "reported_policy_step": {
+          "count": 200,
+          "median_s": 0.2466309499941417,
+          "p95_s": 0.38603429999784566,
+          "maximum_s": 0.43921579999732785
+        },
+        "reported_fresh_inference": {
+          "count": 101,
+          "median_s": 0.32505220000166446,
+          "p95_s": 0.397337400005199,
+          "maximum_s": 0.43167109999922104
+        }
+      },
+      "policy_budget_s": 2.0,
+      "policy_budget_misses": 0,
+      "all_decisions_native_sensors_with_other_actor_inputs_withheld": true,
+      "all_proposals_match_recorded_applied_controls": true,
+      "script_interventions": 0,
+      "world_restored": true,
+      "peak_witness": {
+        "peak_frame": 61664,
+        "peak_time_s": 0.30000000447034836,
+        "peak_deceleration_mps2": 54.456950543462746
+      },
+      "first_scenario_command_s": 0.5,
+      "peak_precedes_scenario_command": true,
+      "initial_and_peak_ego_height_m": [
+        0.48530006408691406,
+        -0.02656661905348301
+      ],
+      "initial_and_peak_ego_vertical_velocity_mps": [
+        -0.4899999797344208,
+        -0.9997323155403137
+      ],
+      "presentation": {
+        "facts": [
+          "Collisions recorded0 events",
+          "Closest recorded gap6.8 m",
+          "Peak deceleration54.46 m/s²",
+          "Minimum recorded TTC5.87 s",
+          "Traffic violations0 events",
+          "Completed stopping distance0.88 m"
+        ],
+        "response_summary": "CARLA recording · Recorded timing; perception time is unknown.\n\nSome evidence is incomplete. The summary covers the available observations.\n\nRoute task: timed out · duration elapsed\n\ncrossing speed command\n0.5 s\n\nSome response channels or time windows are incomplete.\n\nApplied braking\n0.5 s after command\nFull brake command\nPartial observation window\nInspect braking decision\nMeasured slowdown\n0.1 s after command\nPartial observation window\nInspect slowdown\nHow to read these timings"
+      }
+    }
+  ],
+  "saved_input_audit": {
+    "passed": true,
+    "source_commit": "219260bbb086c0eb69aee8f0ed66c787a2e13f0b",
+    "validation_id": "s16-cross-scenes-20261209-execution-v3",
+    "runs": 3,
+    "raw_samples": 1206,
+    "raw_bytes": 437645312,
+    "camera_samples": 603,
+    "lidar_samples": 603,
+    "lidar_points": 9262832,
+    "finite_lidar_points": 9262832,
+    "decision_sensor_references": 1200,
+    "fusion_predictions": 202,
+    "fusion_held_predictions": 196,
+    "fusion_warmup_inputs": 2,
+    "scope": "Full saved raw sample hashes/lengths, native frame clocks, decision sensor references and TransFuser held-prediction origins across existing AIM/TransFuser runs. Not inference replay, native server control readback, model-internal reasoning, driving quality or human acceptance.",
+    "new_simulations_started": 0,
+    "all_original_bytes_unchanged": true,
+    "results": [
+      {
+        "simulation_id": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+        "case_name": "S16 aim occluded_pedestrian seed104",
+        "agent_index": 0,
+        "seed": 104,
+        "raw_samples": 402,
+        "raw_bytes": 146217568,
+        "camera_samples": 201,
+        "lidar_samples": 201,
+        "lidar_points": 3108598,
+        "finite_lidar_points": 3108598,
+        "decision_sensor_references": 400,
+        "fusion_predictions": 0,
+        "fusion_held_predictions": 0,
+        "fusion_warmup_inputs": 0,
+        "sample_fingerprints_sha256": "ca53303f35b14badd3bce5610d2ffbb8c000f03ac727127aeee43ebc567bb8d9",
+        "source_artifact_sha256": {
+          "recording": "691dd67153ba29f7a307b89072d558c036f3dadd204ffcade133f15c36780486",
+          "telemetry": "d5e8ff41f9634dea38d00a25a949e1ca1f01141ac89b26a0c6c6c0832bbb5082",
+          "decisions": "b58d5a7bf7ff71a9b9cc5d9f00b58c9c4e38e66b6084376aa20fbe0b03f4e26e"
+        },
+        "all_original_bytes_unchanged": true
+      },
+      {
+        "simulation_id": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+        "case_name": "S16 transfuser occluded_pedestrian seed104",
+        "agent_index": 1,
+        "seed": 104,
+        "raw_samples": 402,
+        "raw_bytes": 146213728,
+        "camera_samples": 201,
+        "lidar_samples": 201,
+        "lidar_points": 3108358,
+        "finite_lidar_points": 3108358,
+        "decision_sensor_references": 400,
+        "fusion_predictions": 101,
+        "fusion_held_predictions": 98,
+        "fusion_warmup_inputs": 1,
+        "sample_fingerprints_sha256": "ff155cba449842e0a7587d79538a7e434e2ac1484c597e89b7f338ee26042dac",
+        "source_artifact_sha256": {
+          "recording": "01649e23bd17f1b9cd8e41cb15199fecbd278c4693c217e2580829815068d3de",
+          "telemetry": "0e6c42e7e505630c52f1eb3e54850b3670852bd5c8d90c541a7a48f4e9f240bf",
+          "decisions": "cfca12c2a6ef1157f97ceca1386caedb796f05723c2cd04a19aed1f6481783e9"
+        },
+        "all_original_bytes_unchanged": true
+      },
+      {
+        "simulation_id": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+        "case_name": "S16 transfuser intersection seed103",
+        "agent_index": 1,
+        "seed": 103,
+        "raw_samples": 402,
+        "raw_bytes": 145214016,
+        "camera_samples": 201,
+        "lidar_samples": 201,
+        "lidar_points": 3045876,
+        "finite_lidar_points": 3045876,
+        "decision_sensor_references": 400,
+        "fusion_predictions": 101,
+        "fusion_held_predictions": 98,
+        "fusion_warmup_inputs": 1,
+        "sample_fingerprints_sha256": "f05e3161269cd508564d10770e00857b89082c794cf072c47c20d9e75ac0e0f7",
+        "source_artifact_sha256": {
+          "recording": "a1564a99b5fc91f243e207fd62f998992d5064635e59295b05282d859e78b8cf",
+          "telemetry": "8b4e0a7eed384856f9ded773d4ee444537c33dd5aa327686c62c69abac8595ac",
+          "decisions": "b27dd2f60a42f7973dd3c9974be611d9da8dff4a414fd7590051b0db10b0ffa5"
+        },
+        "all_original_bytes_unchanged": true
+      }
+    ]
+  },
+  "analyst_audit": {
+    "passed": true,
+    "source_commit": "219260bbb086c0eb69aee8f0ed66c787a2e13f0b",
+    "suite_run": "s16-cross-scenes-20261209-execution-v3",
+    "scope": "Read-only Analyst report/JSON export checks on three saved native S16 scene runs, independently projected peak witnesses and missing/contradictory evidence in private copies. Not human acceptance or decision/recording integrity validation.",
+    "runs": 3,
+    "frames": 603,
+    "exact_telemetry_references": 9,
+    "private_copy_probes": 18,
+    "all_source_artifact_hashes_unchanged": true,
+    "source_artifacts_checked": 9,
+    "run_history_unchanged": true,
+    "new_simulations_started": 0,
+    "reports_remain_partial": true,
+    "missing_severity_remains_null": true,
+    "observed_contact_severity_preserved": true,
+    "results": [
+      {
+        "simulation_id": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+        "case": "occluded_pedestrian",
+        "case_name": "S16 aim occluded_pedestrian seed104",
+        "agent_index": 0,
+        "seed": 104,
+        "source_digest": "b7604239c1b591e6d8cf598ef9f2ace436472b60ea594794f778e231838bd4f5",
+        "telemetry_digest": "d5e8ff41f9634dea38d00a25a949e1ca1f01141ac89b26a0c6c6c0832bbb5082",
+        "report_sha256": "3933e8e20393e5a10277de11eac6a6e79ba18f25b288f9fe6ae6123a606415ba",
+        "native_state": "partial",
+        "frames": 201,
+        "exact_telemetry_references": 3,
+        "peak_frame": 42229,
+        "peak_time_s": 0.3500000052154064,
+        "peak_deceleration_mps2": 46.82975898785504,
+        "collision_episodes": 0,
+        "contact_frames": 0.0,
+        "stored_severity": null,
+        "download_matches_review": true,
+        "repeat_review_matches": true,
+        "private_copy_probes": [
+          {
+            "case": "missing",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "corrupt",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "truncated",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "dropped_frame",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "contradictory_peak",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "fabricated_severity",
+            "state": "unavailable",
+            "observations": 0
+          }
+        ]
+      },
+      {
+        "simulation_id": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+        "case": "occluded_pedestrian",
+        "case_name": "S16 transfuser occluded_pedestrian seed104",
+        "agent_index": 1,
+        "seed": 104,
+        "source_digest": "278c69980764326de2c6a718c9f1bf712934d40eaae7841010bb0b96d5e5c7e3",
+        "telemetry_digest": "0e6c42e7e505630c52f1eb3e54850b3670852bd5c8d90c541a7a48f4e9f240bf",
+        "report_sha256": "817f49055babea2ee349a5799798c482bea2edd9e527d2b26edb785e76514f04",
+        "native_state": "partial",
+        "frames": 201,
+        "exact_telemetry_references": 3,
+        "peak_frame": 51951,
+        "peak_time_s": 0.3500000052154064,
+        "peak_deceleration_mps2": 47.58265673968292,
+        "collision_episodes": 0,
+        "contact_frames": 0.0,
+        "stored_severity": null,
+        "download_matches_review": true,
+        "repeat_review_matches": true,
+        "private_copy_probes": [
+          {
+            "case": "missing",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "corrupt",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "truncated",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "dropped_frame",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "contradictory_peak",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "fabricated_severity",
+            "state": "unavailable",
+            "observations": 0
+          }
+        ]
+      },
+      {
+        "simulation_id": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+        "case": "intersection",
+        "case_name": "S16 transfuser intersection seed103",
+        "agent_index": 1,
+        "seed": 103,
+        "source_digest": "1eec753dcf5019725af3fef5e438e8edd70e74e46657780672489a4d9be3088a",
+        "telemetry_digest": "8b4e0a7eed384856f9ded773d4ee444537c33dd5aa327686c62c69abac8595ac",
+        "report_sha256": "a6dd99b277ee47408c2851bcaea09872a06ca2df10671a32942c7de5be3cd5cc",
+        "native_state": "partial",
+        "frames": 201,
+        "exact_telemetry_references": 3,
+        "peak_frame": 61664,
+        "peak_time_s": 0.30000000447034836,
+        "peak_deceleration_mps2": 54.456950543462746,
+        "collision_episodes": 0,
+        "contact_frames": 0.0,
+        "stored_severity": null,
+        "download_matches_review": true,
+        "repeat_review_matches": true,
+        "private_copy_probes": [
+          {
+            "case": "missing",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "corrupt",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "truncated",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "dropped_frame",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "contradictory_peak",
+            "state": "unavailable",
+            "observations": 0
+          },
+          {
+            "case": "fabricated_severity",
+            "state": "unavailable",
+            "observations": 0
+          }
+        ]
+      }
+    ]
+  },
+  "browser_audit": {
+    "passed": true,
+    "scope": "Read-only engineering review of three saved native runs; no human acceptance verdict.",
+    "writes": 0,
+    "errors": [],
+    "originalRunsUnchanged": true,
+    "newExecutions": 0
+  },
+  "browser_viewport_checks": [
+    {
+      "run": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+      "width": 1440,
+      "theme": "light",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+      "width": 390,
+      "theme": "light",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+      "width": 1440,
+      "theme": "dark",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "46460e8d-192c-4bbc-8a9e-368ab5f42c9a",
+      "width": 390,
+      "theme": "dark",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+      "width": 1440,
+      "theme": "light",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+      "width": 390,
+      "theme": "light",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+      "width": 1440,
+      "theme": "dark",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "d3e40529-cc67-4ae5-b227-9b36c8e8c74e",
+      "width": 390,
+      "theme": "dark",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+      "width": 1440,
+      "theme": "light",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+      "width": 390,
+      "theme": "light",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+      "width": 1440,
+      "theme": "dark",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    },
+    {
+      "run": "9aba7d1b-befe-4ca9-9fbb-b3489ce5ef4f",
+      "width": 390,
+      "theme": "dark",
+      "accessibility_violations": 0,
+      "horizontal_overflow": false
+    }
+  ],
+  "performance_observations": {
+    "scope": "Engineering observations during live CARLA verification, with monitoring overhead. Discrete CPU/RAM and device-wide GPU readings; no claim of unobserved continuous peaks, leak freedom, process-attributed GPU use, production latency or human acceptance.",
+    "samples": 63,
+    "first_at": "2026-12-09T23:26:39.3993188Z",
+    "last_at": "2026-12-09T23:32:15.3835381Z",
+    "process_observations": {
+      "owned_carla": {
+        "observed_pids": [
+          26884
+        ],
+        "working_set_bytes": {
+          "samples": 63,
+          "minimum": 489705472,
+          "median": 561836032,
+          "p95_nearest_rank": 2345570304,
+          "maximum": 2413969408
+        },
+        "private_bytes": {
+          "samples": 63,
+          "minimum": 9623146496,
+          "median": 9730387968,
+          "p95_nearest_rank": 9779986432,
+          "maximum": 9814130688
+        },
+        "cpu_core_percent_since_previous_sample": {
+          "samples": 62,
+          "minimum": 115.44048723156821,
+          "median": 131.83980306828988,
+          "p95_nearest_rank": 227.19659666007928,
+          "maximum": 421.60548369613036
+        },
+        "machine_capacity_percent": {
+          "samples": 62,
+          "minimum": 7.215030451973013,
+          "median": 8.239987691768118,
+          "p95_nearest_rank": 14.199787291254955,
+          "maximum": 26.350342731008148
+        }
+      },
+      "managed_model_worker": {
+        "observed_pids": [
+          3520,
+          5944,
+          28780
+        ],
+        "working_set_bytes": {
+          "samples": 50,
+          "minimum": 256987136,
+          "median": 616638464.0,
+          "p95_nearest_rank": 619532288,
+          "maximum": 958185472
+        },
+        "private_bytes": {
+          "samples": 50,
+          "minimum": 305741824,
+          "median": 1249775616.0,
+          "p95_nearest_rank": 1251397632,
+          "maximum": 1652277248
+        },
+        "cpu_core_percent_since_previous_sample": {
+          "samples": 47,
+          "minimum": 97.36244154935137,
+          "median": 121.34812912903344,
+          "p95_nearest_rank": 136.24895877469334,
+          "maximum": 138.7465962231255
+        },
+        "machine_capacity_percent": {
+          "samples": 47,
+          "minimum": 6.085152596834461,
+          "median": 7.58425807056459,
+          "p95_nearest_rank": 8.515559923418333,
+          "maximum": 8.671662263945343
+        }
+      }
+    },
+    "loopback_health_observations": {
+      "8001": {
+        "health_request_wall_ms": {
+          "samples": 63,
+          "minimum": 15.049100000000001,
+          "median": 24.7633,
+          "p95_nearest_rank": 41.4212,
+          "maximum": 46.3892
+        },
+        "responses": 63,
+        "success_http_200": 63,
+        "errors": []
+      },
+      "8011": {
+        "health_request_wall_ms": {
+          "samples": 63,
+          "minimum": 15.7116,
+          "median": 28.003500000000003,
+          "p95_nearest_rank": 63.098200000000006,
+          "maximum": 287.9458
+        },
+        "responses": 63,
+        "success_http_200": 63,
+        "errors": []
+      }
+    },
+    "device_wide_gpu_observations": {
+      "NVIDIA GeForce RTX 5060 Laptop GPU": {
+        "utilization_percent": {
+          "samples": 63,
+          "minimum": 0.0,
+          "median": 13.0,
+          "p95_nearest_rank": 47.0,
+          "maximum": 49.0
+        },
+        "memory_used_mib": {
+          "samples": 63,
+          "minimum": 6911.0,
+          "median": 6979.0,
+          "p95_nearest_rank": 6989.0,
+          "maximum": 6989.0
+        },
+        "memory_total_mib": {
+          "samples": 63,
+          "minimum": 8151.0,
+          "median": 8151.0,
+          "p95_nearest_rank": 8151.0,
+          "maximum": 8151.0
+        },
+        "temperature_c": {
+          "samples": 63,
+          "minimum": 49.0,
+          "median": 54.0,
+          "p95_nearest_rank": 67.0,
+          "maximum": 67.0
+        }
+      }
+    },
+    "sample_errors": [],
+    "new_simulations": 0,
+    "not_established": [
+      "Continuous process or VRAM peaks",
+      "GPU use attributable to one process",
+      "Absence of memory leaks",
+      "Real-time simulator qualification",
+      "Production browser input-to-paint latency",
+      "Human acceptance"
+    ]
+  },
+  "preservation": {
+    "at": "2026-12-09T23:32:53.078592+00:00",
+    "passed": true,
+    "historical_rows": {
+      "simulations": {
+        "prior_rows_unchanged": 43,
+        "current_rows": 46
+      },
+      "optimization_operations": {
+        "prior_rows_unchanged": 5,
+        "current_rows": 5
+      }
+    },
+    "original_registrations_unchanged": true,
+    "original_environment_and_checkpoint_hashes_unchanged": true,
+    "new_ready_hash_unchanged": true,
+    "human_b_record_unchanged": true,
+    "queues_idle": true,
+    "world_restored": true,
+    "owned_game_stop_requested": true,
+    "prior_s13_s15_readmitted": false,
+    "scope": "Preservation and cleanup checks only; no human acceptance or broad model-quality claim."
+  },
+  "retained_probe_corrections": [
+    "A helper-creation shell quoting error made no file and admitted no run; the helper was created separately afterward.",
+    "The camera-decoding probe initially used the core environment, which has no Pillow. Decoding succeeded with the already verified managed interpreter; no dependency or original sample was changed.",
+    "The browser probe initially assumed three outcome cards from the earlier synthetic case. These native records legitimately add traffic/stopping facts and an available TTC where recorded; the separate corrected probe passed all 12 viewport/theme cases. Application code was unchanged."
+  ],
+  "limitations": [
+    "All three ego route tasks timed out after small displacement; no successful navigation or hazard-avoidance result is established.",
+    "Peak deceleration in these recordings occurs before the first configured hazard command, while the initial ego height/vertical velocity are changing. It must not be presented as a measured response to that later command; the cause of the transient is not established by this audit.",
+    "Native server control readback was not instrumented in these three checks; prior separate native-control evidence remains distinct.",
+    "Traffic-rule coverage is 200/201 and heuristic severity is null. Observed zero contacts do not establish safety.",
+    "AIM explicitly ignores the additional declared LiDAR. TransFuser uses genuine trained RGB/LiDAR inference on CPU with a known upstream CARLA version mismatch.",
+    "Traffic-light phases and all exogenous simulator state were not frozen; this is not a statistical regression comparison.",
+    "Explicit supplied waypoint remapping at overlapping roads remains a reproducible limitation; destination-only routing is used for these completed checks.",
+    "Exact checkpoint redistribution permission, trusted releases, remaining human/hardware acceptance and live S17-S19 accounts remain unverified."
+  ],
+  "human_acceptance": "NOT RUN for these new engineering runs",
+  "private_evidence_directory": "validation-evidence/s16-cross-scenes-20261209",
+  "subsequent_response_window_fix": {
+    "receipt": "native-response-window-fix-20261209.json",
+    "original_native_execution_source_unchanged": true,
+    "new_simulations": 0,
+    "note": "The recorded browser summaries above describe the source used for execution, before the separately verified analysis correction. Reanalysis removes the false response-window warnings; original safety coverage remains partial. Historical environment/registration fingerprints are retained rather than silently refreshed."
+  }
+}

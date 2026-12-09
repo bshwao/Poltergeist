@@ -563,3 +563,48 @@ For a confirmed reproducible product issue, retain exact inputs/IDs and actual
 error, apply the smallest relevant fix, run its meaningful regression checks,
 then request the tester's affected action again. Only the tester's report can
 close its manual retest.
+
+### December 9 native scene and response-window engineering checks
+
+These are independent engineering observations. Human Tests C/D and their
+manual retests remain NOT RUN; no new personal PASS is inferred.
+
+- **E08 — Medium: supplied route points are ambiguous at overlapping roads.**
+  The new AIM intersection attempt `681c3674-6128-486a-9e39-9d45d19dc4bf`
+  failed during initialization with “Driving task destination is not reachable
+  through the bounded forward road network.” One initial telemetry frame and
+  two sensor samples were retained; simulated execution duration was zero.
+  Read-only map inspection reproduces a supplied point being mapped onto the
+  perpendicular crossing road. Actor-placement preflight had omitted the full
+  route resolver. The follow-up uses supported destination-only framework
+  routing, verified through that resolver before admission. The original
+  supplied-waypoint limitation remains OPEN; selecting a connected lane using
+  the route's topology/heading needs a separate reliable fix and validation.
+- **E09 — Medium: complete native response windows appeared truncated.**
+  All 18 response channels across the three saved follow-up runs reported an
+  incomplete window despite continuous telemetry and complete decision coverage.
+  CARLA's accumulated timestep placed the nominal end a few tens of nanoseconds
+  beyond a `1e-9` boundary check. Analysis now tolerates single-precision clock
+  roundoff, capped well below both the sample interval and review window. All
+  18 channels now correctly report complete observation windows, with unchanged
+  response witnesses, latencies, source records and stored safety metrics.
+  Six new regression cases cover both rounding directions, missing endpoints,
+  maximum-length windows and distinct submicrosecond samples; 89 focused
+  analysis/API/report checks pass. Retest used the same saved traces and started
+  no simulation. The browser confirms removal of the false response warnings
+  while preserving the real partial-safety-coverage warning. Human retest:
+  NOT RUN. See the [fix receipt](validation/native-response-window-fix-20261209.json).
+
+The retained four-attempt accounting comprises the setup failure plus two
+occluded-pedestrian runs (AIM and TransFuser) and one TransFuser intersection
+run. The three completed ten-second windows contain 603 telemetry frames,
+600 decisions and 1,206 native RGB/LiDAR samples. Every sample and all 1,200
+decision-input references pass the saved-input audit. All three route tasks
+time out after small ego displacement. Peak deceleration occurs before the
+configured hazard command, during changing initial height/vertical velocity;
+its cause is not established and it is not described as a hazard response.
+These records establish input/control coverage, not successful navigation,
+avoidance or broad safety. Original operations, registrations, assets and the
+human B record remain preserved. The owned Low/offscreen server was stopped
+after clean world restoration. See the
+[native scene receipt](validation/s16-cross-scenes-20261209.json).
