@@ -928,3 +928,11 @@ frames and 200 decisions. Those observations apply to the earlier display;
 new-summary retesting, CSV/reopen/native variants and the remaining S10–S19
 gates remain open. See [H06](HUMAN_TEST_REPORT.md#h06--repetitive-result-information-and-visual-overload)
 and the [presentation receipt](validation/purple-scenario-review-20261208.json).
+
+GitHub's opt-in assistant journey then exposed one remaining old navigation
+assumption: it clicked Analyze while the new evidence drawer was closed. The
+test now follows Explore recorded evidence and Evidence Analyst first, retaining
+every disclosure, selection, coverage and execution-count assertion. Its explicit
+local provider-fixture rerun passes all six integration cases. This is controlled
+integration validation, not live S18/S19 acceptance. The failed CI run is retained
+in the presentation receipt.

@@ -65,6 +65,8 @@ test("analysis sends only selected observations and returns the verified coverag
   const index = analysis.observations.findIndex((item: any) => item.references.some((ref: any) => ref.frame !== null));
   const selected = index >= 0 ? index : 0;
   await page.goto(`/#simulations/${identity}`);
+  await page.locator("summary").filter({ hasText: /^Explore recorded evidence$/ }).click();
+  await page.locator("summary").filter({ hasText: /^Evidence Analyst$/ }).click();
   await page.getByRole("button", { name: "Analyze recorded evidence", exact: true }).click();
   const panel = page.getByRole("region", { name: "Optional OpenAI assistance" });
   await panel.getByRole("button", { name: "Open language assistance" }).click();
