@@ -640,6 +640,8 @@ dl.launch-recipe-facts { display: grid; grid-template-columns: repeat(4, minmax(
 .review-disclosure .run-history { margin-bottom: 0; }
 .run-history .data-table { min-width: 0; }
 .run-history .data-table th, .run-history .data-table td { min-width: 0; overflow-wrap: anywhere; }
+.run-history .agent-identity { min-width: 0; }
+.run-history .status-badge { white-space: nowrap; overflow-wrap: normal; }
 .history-execution { display: grid; justify-items: start; gap: 8px; }
 .history-run-details { margin-top: 10px; font-size: 12px; font-weight: 400; }
 .history-run-details > summary { cursor: pointer; color: var(--muted); }

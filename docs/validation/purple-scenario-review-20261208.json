@@ -165,7 +165,8 @@
     "Full-page audit identified brand name mismatch and a top-bar landmark issue; both corrected without exclusions.",
     "Export probe initially used the wrong CSV column name; corrected to the existing json_pointer schema.",
     "Offline audit probe initially used the wrong browser context helper; corrected before successful full-page audits.",
-    "Package probe initially included intentionally omitted coordinator server helpers; corrected to the documented companion package boundary."
+    "Package probe initially included intentionally omitted coordinator server helpers; corrected to the documented companion package boundary.",
+    "Final phone image review found wrapped status labels; removed the controller minimum width and kept status text on one line. Read-only light/dark 320, 390 and 768 checks pass with no table/document overflow or accessibility violations."
   ],
   "limitations": [
     "Automated accessibility is not screen-reader or native Windows display acceptance.",
@@ -181,5 +182,61 @@
     "validation_only": true,
     "validation_tag": "PurpleReviewQA",
     "installed_ui_retested": false
+  },
+  "compact_history_review": {
+    "passed": true,
+    "checks": [
+      {
+        "theme": "light",
+        "width": 320,
+        "accessibilityViolations": 0,
+        "documentOverflow": false,
+        "historyOverflow": false,
+        "statusWrap": false
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "accessibilityViolations": 0,
+        "documentOverflow": false,
+        "historyOverflow": false,
+        "statusWrap": false
+      },
+      {
+        "theme": "light",
+        "width": 768,
+        "accessibilityViolations": 0,
+        "documentOverflow": false,
+        "historyOverflow": false,
+        "statusWrap": false
+      },
+      {
+        "theme": "dark",
+        "width": 320,
+        "accessibilityViolations": 0,
+        "documentOverflow": false,
+        "historyOverflow": false,
+        "statusWrap": false
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "accessibilityViolations": 0,
+        "documentOverflow": false,
+        "historyOverflow": false,
+        "statusWrap": false
+      },
+      {
+        "theme": "dark",
+        "width": 768,
+        "accessibilityViolations": 0,
+        "documentOverflow": false,
+        "historyOverflow": false,
+        "statusWrap": false
+      }
+    ],
+    "runIdReachable": true,
+    "writes": 0,
+    "scope": "Read-only compact history engineering review."
   }
 }
