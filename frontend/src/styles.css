@@ -357,6 +357,11 @@ code, pre, .json-editor { font-family: "Cascadia Code", "SFMono-Regular", Consol
 .launch-receipt dt { font-size: 12px; margin-bottom: 6px; }
 .launch-receipt dd { font-size: 12px; margin: 0; overflow-wrap: anywhere; }
 .launch-receipt dd code { font-size: 12px; }
+.launch-recipe-summary { padding: 0 24px; margin-bottom: 20px; }
+.launch-recipe-summary > p { margin: 0 0 14px; font-size: 12px; overflow-wrap: anywhere; }
+dl.launch-recipe-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.launch-recipe-facts dt { font-size: 12px; margin-bottom: 6px; }
+.launch-recipe-facts dd { font-size: 12px; margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .library-toolbar, .saved-item-heading { flex-direction: column; align-items: flex-start; }
@@ -368,6 +373,8 @@ code, pre, .json-editor { font-family: "Cascadia Code", "SFMono-Regular", Consol
   .mode-grid { grid-template-columns: 1fr; }
   .settings-grid { padding: 18px; grid-template-columns: 1fr; }
   .launch-receipt dl { grid-template-columns: 1fr; gap: 14px; }
+  .launch-recipe-summary { padding-inline: 18px; }
+  dl.launch-recipe-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .launch-panel .form-actions .muted { margin-left: 0; }
 }
 

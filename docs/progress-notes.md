@@ -878,3 +878,24 @@ run-detail link. The original acceptance receipt keeps the submitted identity
 and settings. This addresses the reported lack of dashboard updates while
 using the existing serial polling and revision checks. All 404 frontend tests
 and the production build pass. The human retest is pending.
+
+## December 8 — inspect the actual launch settings
+
+The scenario launch action and acceptance receipt now show the actual map,
+seed, duration and initial ego speed. The receipt retains its frozen run values
+after a new draft is edited. This addresses the ambiguity observed when Test B
+was named seed102 but initially ran with defaults. All 405 frontend tests and
+the production build pass; scoped light/dark layout and accessibility checks
+cover four widths. Human retesting remains open.
+
+The corrected human Test B, `52bedabb-2bcc-4715-bf39-ab8bac1fd87f`, has the
+planned seed 102, duration 10 s and initial ego speed 8 m/s. The tester's
+screenshot confirms admission and live completion; API reads confirm the exact
+saved recipe and 201 frames. The earlier default run and another matching
+completed run are preserved. Detailed human settings/event/outcome review is
+pending. An isolated rename-and-copy check could not reproduce the reported
+save/name problem, which remains unresolved rather than assumed fixed.
+
+The stopped local services were reopened against the same preserved databases.
+The corrected B record is byte-identical to its December 6 receipt. S10 signing,
+broader S11/S12/manual acceptance and live S17–S19 account gates remain open.

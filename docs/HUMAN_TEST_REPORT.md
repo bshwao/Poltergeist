@@ -156,12 +156,15 @@ scenarios, unaided first-time Guided lab use, negative paths, performance and
 release/integration gates remain separate. Ask for each observed result before
 advancing any further manual verdict.
 
-## December 5 Test B — pedestrian crossing
+## December 5–6 Test B — pedestrian crossing
 
 Instructed workspace: <http://localhost:5174/#scenarios>, using the preserved
-human acceptance profile. The reported completed run's actual ID/backend
-identity is still pending; no Test B execution is verified from template or
-status observations alone.
+human acceptance profile. The initial history check showed only Test A. A later
+user screenshot identified a completed pedestrian run using seed 0, rather than
+the planned seed 102. Its recorded defaults and identity are retained separately
+below. A corrected seed-102 / 10-second / 8 m/s recipe and completed synthetic
+run are now independently identified. Detailed human outcome review remains
+open. Earlier acknowledgments do not substitute for its recorded settings.
 
 | Manual action | Tester observation | Result and scope |
 | --- | --- | --- |
@@ -169,17 +172,50 @@ status observations alone.
 | B2 enter scenario values | “Yes, all values are retained” for Town10HD_Opt, seed 102, duration 10 s; ego 8, pedestrian 1.4, distance 18, lateral offset 4, crossing delay 1; precipitation/fog 0, sun altitude 70 | PASS for reported form retention only |
 | B3 generate the recipe | “Yes, the preview matches” for map/seed/duration, ego speed 8 and pedestrian set_speed at 1 s / 1.4 m/s | PASS for the reported generated preview |
 | B4 name and validate | “Yes, Recipe validated appears” after naming HUMAN-B Pedestrian seed102 and Validate JSON | PASS for the reported validation badge |
-| B5 save a separate recipe | “Yes, the new recipe saved” after Save new recipe / Save a copy | PASS for the reported save confirmation; saved identity not yet independently located |
-| B6 synthetic baseline launch | “Yes, Run accepted appears” after the specified single launch | PASS for the reported admission message only; accepted run identity is pending |
-| B7 track the run | “Completed” after Track this run | Completed status reported; run ID and matching recorded settings are BLOCKED pending the requested ID. API reads of ports 8001 and 8011 did not locate a new HUMAN-B run. No retry or duplicate launch was requested. |
+| B5 save a separate recipe | “Yes, the new recipe saved” after Save new recipe / Save a copy | Earlier confirmation report retained; the initial library check found no stored B recipe. The corrected save is established separately at B12. |
+| B6 synthetic baseline launch | “Yes, Run accepted appears” after the specified single launch | Earlier admission-message report retained; it did not establish a matching seed-102 run. |
+| B7 track the run | “Completed” after Track this run | The first user history image showed Test A (`ae0d8087-8b5f-41d4-a85e-26e4ea0ee26c`), matching the initial API history. The subsequent B default variant is recorded separately below. |
+| B8 identify the default variant — December 6 | The user supplied a history image showing HUMAN-B Pedestrian seed102, run `c29cdab7-dfbf-44b5-a093-80b353685d1e`, Synthetic test, Built-in baseline, completed, and Seed 0 | PASS for those visible identity/status fields. The API independently confirms seed 0, duration 30 s, ego speed 12 m/s and 601 frames. This is retained evidence of an actual default-parameter run, not acceptance of the planned 102 / 10 / 8 case. |
+| B9 correct the form — December 6 | “102, 10, 8” after editing Random seed, Experiment duration and Ego Speed | PASS for reported field values; frozen values independently verified at B12–B13 |
+| B10 regenerate the corrected recipe | “Yes, the generated recipe shows 102, 10, and 8” | PASS for the reported generated values |
+| B11 validate the corrected recipe | “Yes, Recipe validated appears” after the requested rename/validation | PASS for the validation badge only; the requested name ending in “verified” is not established by this answer |
+| B12 save the corrected recipe | Screenshot shows HUMAN-B Pedestrian seed102, revision 1, saved ID `8d495fa1-81e3-4b6d-b737-9babff7bf36f` and a success message. Separately the user answered “Saving fails or no confirmation appears” to the question requiring the “verified” suffix. | PASS for the visible save under the original name. API confirms all planned inputs, including seed 102, duration 10 s, ego 8 m/s and pedestrian event at 1 s / 1.4 m/s. The reported save/name problem remains unresolved; do not infer either its cause or a successful rename. Further saves were not requested. |
+| B13 launch the corrected recipe | “Yes, a new Run accepted appears”; screenshot identifies `52bedabb-2bcc-4715-bf39-ab8bac1fd87f`, Synthetic test, Built-in baseline and live status completed / 100% | PASS for visible admission and live completion. API independently confirms the exact saved scenario, 201 frames and completed status. Detailed human settings/event/outcome checks remain open. |
+
+The pictured corrected run is the manual review target:
+`52bedabb-2bcc-4715-bf39-ab8bac1fd87f`. The API also contains matching completed
+run `494f7eae-3b3e-443b-99f3-2520b2350d5f`, created about 12 seconds earlier.
+Both are preserved. The screenshots and answers do not establish whether the
+two admissions resulted from separate clicks or another cause; duplicate-click
+acceptance is not claimed. No additional launch was requested after identifying
+the pictured run. Its API metrics are collisions 0, minimum clearance
+0.4724232 m, minimum TTC unavailable, peak deceleration 8 m/s² and one hard
+braking episode, with 201/201 covered frames and no gaps. These are independent
+record checks, not yet human observations of those metrics.
 
 An isolated engineering browser check reproduced saved-A loading, switching to
 Pedestrian Crossing, generating/validating/saving a separate B recipe and one
 synthetic launch. Its own QA run `49515428-4d07-4c83-a39c-bac484621230` completed
 with 201 frames and the correct B identity; the prior QA recipe was unchanged.
 The receipt is `validation-evidence/template-switch-20261205-result.json`.
-This does not identify or pass the tester's reported HUMAN-B execution. Its run
-ID is still required before inspecting outcomes or requesting any retry.
+This QA run does not substitute for the tester's planned HUMAN-B execution.
+The initial user history screenshot is preserved as
+`validation-evidence/human-acceptance-20261102/user-test-b-history-f83e6652-20261205.png`.
+The later seed-0 image and full API record are preserved as
+`user-test-b-c29cdab7-a944a5a8-20261206.png` and
+`human-b-c29cdab7-20261206.json` in the same directory. Corrected save/admission
+screenshots, both matching run records, the behavior analysis and exact saved
+recipe are retained with hashes in `human-b-record-receipt-20261206.json` in
+that directory. No recipe, run or original evidence was removed.
+
+The isolated rename/validate/Save a copy check also succeeded, preserving its
+source recipe exactly (`validation-evidence/renamed-copy-20261206-result.json`).
+It created one engineering recipe and no execution. This does not resolve or
+override the user's save/name observation. On December 8, the stopped local
+services were reopened against their existing databases. The pictured B run's
+complete API response remained byte-identical to the December 6 receipt; it
+still reports completed with 201 frames. No new human verdict follows from
+that service recovery.
 
 ## Required manual coverage
 
@@ -189,7 +225,7 @@ time. Its expected outcomes are test criteria, not observations.
 | Requirement / case | Planned evidence | Current human status |
 | --- | --- | --- |
 | A emergency braking / complete first journey | Saved recipe/revision, run ID, progress, recorded settings, controls/motion, safety coverage, JSON/CSV/HTML exports, reopen | PASS for the assisted synthetic A1–A14 journey on this PC; dated observations above retain each scope |
-| B pedestrian crossing | Event timing, proximity, controls and measured outcome | In progress; reported setup/admission/completion observations retained, but the completed run's identity and recorded evidence are pending |
+| B pedestrian crossing | Event timing, proximity, controls and measured outcome | In progress; corrected seed-102 / 10-second / 8 m/s run identified, with screenshot-confirmed completion. Human recorded-settings/event/outcome checks remain open; the earlier seed-0 variant is preserved. |
 | C intersection conflict | Actor interactions, timing, controls and measured outcome | NOT RUN |
 | D occluded pedestrian | Synthetic plumbing separately from rendered CARLA visibility/capture evidence | NOT RUN |
 | E repeated identical conditions | Three synthetic trials, equal frozen settings/seeds, trace/metric comparison; CARLA variation assessed separately | NOT RUN |
@@ -288,8 +324,39 @@ status on the same page, displays execution errors, identifies stale status
 after a connection failure and offers a refresh action. The implementation
 reuses the existing run-status polling and cancellation of reads when hidden.
 All 404 frontend tests and the production build passed. The two new regression
-cases cover a running-to-failed transition and a failed status refresh. Manual
-retest remains pending.
+cases cover a running-to-failed transition and a failed status refresh. The
+December 6 B screenshot confirms the updated single-run panel shows completed /
+100% for that synthetic run. The native failed-suite display, failed-read
+recovery and live CARLA human retests remain pending.
+
+### H05 — Recipe names can obscure the actual experiment settings
+
+- **Severity:** Medium usability finding; the execution engine did not change
+  the recorded recipe. The tester's exact actions leading to the default run
+  are not established.
+- **Environment/evidence:** The original human B run
+  `c29cdab7-dfbf-44b5-a093-80b353685d1e` is named HUMAN-B Pedestrian seed102 but
+  records seed 0, duration 30 s and initial ego speed 12 m/s. The subsequent
+  corrected run is retained separately. Neither name alone proves its inputs.
+- **Engineering reproduction:** Validate a recipe whose name includes seed102
+  while its actual seed/duration/ego speed remain 0 / 30 / 12. Before the fix,
+  the launch area and acceptance receipt did not expose those three values.
+- **Expected:** Users can inspect actual settings beside the launch action and
+  compare them with the accepted run, including after editing another recipe.
+- **Fix:** Read-only map, random seed, duration and initial ego speed now appear
+  above Launch simulation and in the acceptance receipt. The initial speed
+  comes from the ego actor, and accepted facts use the returned frozen run
+  rather than the current draft. An invalid draft hides its launch summary.
+- **Engineering retest:** All 405 frontend tests and the production build pass.
+  The new case covers a misleading name, an inconsistent parameter label,
+  corrected values, zero initial speed and invalidation. The existing delayed
+  acceptance case now verifies that old accepted facts survive newer edits.
+  Four widths in each of two themes have no horizontal overflow or automated
+  accessibility violations in the changed summary/receipt regions. Receipt
+  presentation uses an intercepted saved-record fixture, with no execution.
+  See [scoped validation](validation/launch-settings-20261208.json).
+- **Human retest:** Pending. These engineering checks do not accept the whole
+  S11 display/screen-reader matrix or replace the remaining human B review.
 
 ## Release assessment and remaining work
 

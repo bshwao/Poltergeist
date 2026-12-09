@@ -16,6 +16,16 @@ type Failure = { message: string; uncertain: boolean; issues: { path: string; me
 const canonicalSnapshot = (value: unknown) => JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 
+function LaunchRecipeFacts({ scenario, label }: { scenario: Scenario; label: string }) {
+  const ego = scenario.actors.find(actor => actor.type === "ego_vehicle");
+  return <dl className="launch-recipe-facts" aria-label={label}>
+    <div><dt>Map</dt><dd>{scenario.map}</dd></div>
+    <div><dt>Random seed</dt><dd>{scenario.seed}</dd></div>
+    <div><dt>Duration</dt><dd>{scenario.duration_s} s</dd></div>
+    <div><dt>Initial ego speed</dt><dd>{ego ? `${ego.speed_mps} m/s` : "Not specified"}</dd></div>
+  </dl>;
+}
+
 function LaunchRunStatus({ id, active }: { id: string; active: boolean }) {
   const state = useSimulation(id, active);
   const latest = state.progress ?? state.record?.simulation;
@@ -309,6 +319,10 @@ export function LaunchPanel({ scenario, disabledReason, active = true, registryR
           </details>
         </fieldset>
         {showErrors && Object.keys(errors).length > 0 && !reason && !agentBlocked && <div className="notice error-notice" role="alert" tabIndex={-1} ref={failureSummary}>Check the highlighted launch settings before submitting.</div>}
+        {scenario && <div className="launch-recipe-summary">
+          <p><strong>Recipe to launch: {scenario.name}</strong></p>
+          <LaunchRecipeFacts scenario={scenario} label="Current recipe settings" />
+        </div>}
         <div className="form-actions"><button className="button primary" type="submit" disabled={!active || Boolean(reason) || agentBlocked || submitting}>{submitting ? "Submitting run…" : "Launch simulation"}<span aria-hidden="true">↗</span></button><span className="muted">Runs use one queue shared by this API.</span></div>
       </form>
 
@@ -320,7 +334,9 @@ export function LaunchPanel({ scenario, disabledReason, active = true, registryR
 
       <div aria-live="polite" aria-atomic="true">
         {failure && <div className="notice error-notice" role="alert"><strong>{failure.uncertain ? "Run acceptance is uncertain" : "Run was not accepted"}</strong><p>{failure.message}</p>{failure.issues.length > 0 && <ul>{failure.issues.map((issue, index) => <li key={index}><code>{issue.path || "launch"}</code>: {issue.message}</li>)}</ul>}{failure.uncertain && <p>Check <a href="#simulations">run history</a> before retrying. The server may have accepted this run even though its response was lost.</p>}</div>}
-        {receipt && <div className="launch-receipt notice"><strong>Run accepted{priorRecipe ? " for a prior recipe" : ""}</strong><p>{receipt.name} · {receipt.mode === "carla" ? "CARLA" : "Synthetic test"}</p><AgentIdentity simulation={receipt.record.simulation} /><dl><div><dt>Run ID</dt><dd><code>{receipt.record.simulation.id}</code></dd></div><div><dt>Controller registration</dt><dd>{receipt.agentId ? <code>{receipt.agentId}</code> : "Baseline controller"}</dd></div><div><dt>Status at acceptance</dt><dd>{receipt.record.simulation.status}</dd></div><div><dt>Queue position at acceptance</dt><dd>{receipt.record.job?.queue_position ?? "Not available"}</dd></div></dl><p className="field-hint">The API accepted this run. This receipt does not track its subsequent progress or outcome.</p><a className="button secondary" href={simulationLink(receipt.record.simulation.id)}>Track this run</a></div>}
+        {receipt && <div className="launch-receipt notice"><strong>Run accepted{priorRecipe ? " for a prior recipe" : ""}</strong><p>{receipt.name} · {receipt.mode === "carla" ? "CARLA" : "Synthetic test"}</p><AgentIdentity simulation={receipt.record.simulation} />
+          <LaunchRecipeFacts scenario={receipt.record.simulation.scenario} label="Accepted recipe settings" />
+          <dl><div><dt>Run ID</dt><dd><code>{receipt.record.simulation.id}</code></dd></div><div><dt>Controller registration</dt><dd>{receipt.agentId ? <code>{receipt.agentId}</code> : "Baseline controller"}</dd></div><div><dt>Status at acceptance</dt><dd>{receipt.record.simulation.status}</dd></div><div><dt>Queue position at acceptance</dt><dd>{receipt.record.job?.queue_position ?? "Not available"}</dd></div></dl><p className="field-hint">The API accepted this run. This receipt does not track its subsequent progress or outcome.</p><a className="button secondary" href={simulationLink(receipt.record.simulation.id)}>Track this run</a></div>}
       </div>
       {receipt && <LaunchRunStatus key={receipt.record.simulation.id} id={receipt.record.simulation.id} active={active} />}
     </section>

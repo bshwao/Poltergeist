@@ -175,7 +175,11 @@ separate from unsaved page edits; saving is always an explicit action.
    full-severity braking must exceed the hard-braking threshold. The four severity
    weights must total 100%. Field errors explain the required bounds. Editing
    execution/evaluation settings does not invalidate the recipe's JSON validation.
-6. Select **Launch simulation**. The request freezes a copy of the validated
+6. Check **Recipe to launch** immediately above the launch button: its map,
+   random seed, duration and initial ego speed come from the validated recipe.
+   A recipe's name can contain different numbers. Select **Launch simulation**.
+   The acceptance receipt shows the accepted run's same four fields and retains
+   them if you edit another recipe. The request freezes a copy of the validated
    recipe, selected registration and settings. Loading or editing a different
    recipe afterwards cannot change that submission. A launch uses inline JSON rather than its saved
    scenario ID, so a concurrent server edit cannot change the submitted recipe.

@@ -5,6 +5,23 @@ Started October 29, 2026 from GitHub `main` at
 `codex/s11-visual-usability`. S11 is in progress; this first checkpoint does not
 close the roadmap's first-run or supported-display acceptance gate.
 
+## December 8 — Inspect actual settings before launch
+
+The scenario launch action and its acceptance receipt now expose the actual
+map, random seed, duration and initial ego speed. This follows a human
+pedestrian run whose name contained seed102 while its recorded settings were
+0 / 30 seconds / 12 m/s. Accepted facts stay bound to that run after a newer
+draft is edited; unvalidated drafts do not show a current launch summary.
+
+All 405 frontend tests and the production build pass. Isolated browser checks
+cover widths 1440, 1024, 768 and 390 in both system color schemes, with no
+horizontal overflow or automated accessibility violations in the two changed
+regions. Receipt rendering uses a saved-record fixture, without a new
+execution. These scoped checks do not replace complete-page, screen-reader,
+Windows scaling or human acceptance. The [validation receipt](validation/launch-settings-20261208.json)
+and [human finding H05](HUMAN_TEST_REPORT.md#h05--recipe-names-can-obscure-the-actual-experiment-settings)
+retain those boundaries; human retesting is pending.
+
 ## S11.1 — Shared design and accessible workspace foundation
 
 The local and connected dashboards share a light forest-green palette, system

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "scope": "Actual recipe facts before launch and in the acceptance receipt",
+  "source_base_commit": "02de0e51e964317a99412bd44603e85b5ce7e5e8",
+  "frontend_tests": { "passed": 405, "failed": 0 },
+  "production_build": "passed",
+  "engineering_regressions": [
+    "Recipe name does not override the actual seed, duration or actor speed",
+    "Ego actor speed takes precedence over an inconsistent parameter label",
+    "Corrected facts update and zero initial speed stays visible",
+    "An unvalidated draft hides its launch facts",
+    "Late acceptance retains the accepted run facts after newer draft edits"
+  ],
+  "layout_checks": {
+    "widths_css_px": [1440, 1024, 768, 390],
+    "system_color_schemes": ["light", "dark"],
+    "regions": ["Current recipe settings", "Accepted recipe settings"],
+    "horizontal_overflow": false,
+    "automated_accessibility_violations_in_changed_regions": 0,
+    "receipt_presentation": "Intercepted response fixture from saved engineering run 49515428-4d07-4c83-a39c-bac484621230; no new admitted run",
+    "actual_executions": 0,
+    "persisted_writes": 0,
+    "private_receipts": [
+      "validation-evidence/launch-settings-20261208/layout-result.json",
+      "validation-evidence/launch-settings-20261208/receipt-layout-result.json"
+    ]
+  },
+  "human_test_b": {
+    "run_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+    "saved_recipe_id": "8d495fa1-81e3-4b6d-b737-9babff7bf36f",
+    "seed": 102,
+    "duration_s": 10,
+    "initial_ego_speed_mps": 8,
+    "telemetry_frames": 201,
+    "record_bytes_unchanged_after_service_resume": true,
+    "record_sha256": "8f1a6a8d7548a2bd5e5e644e92580da5767c46c23efbd87c94a669c2152bc23f",
+    "manual_scope": "Screenshot confirms admission and live completed status; detailed human result review is pending"
+  },
+  "rename_copy_check": {
+    "date": "2026-12-06",
+    "isolated_engineering_result": "passed",
+    "original_recipe_unchanged": true,
+    "new_recipes": 1,
+    "actual_executions": 0,
+    "human_save_name_issue": "Not reproduced; unresolved"
+  },
+  "manual_launch_facts_retest": "pending",
+  "full_s11_acceptance": "incomplete"
+}

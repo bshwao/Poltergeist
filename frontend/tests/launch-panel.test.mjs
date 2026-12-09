@@ -59,6 +59,10 @@ function setup(t, props = {}, mocks = {}) {
 async function submit(view) {
   await act(async () => { await view.root.findByType("form").props.onSubmit({ preventDefault() {} }); });
 }
+function recipeFacts(root, label) {
+  return Object.fromEntries(root.findByProps({ "aria-label": label }).findAllByType("div")
+    .map(node => [text(node.findByType("dt")), text(node.findByType("dd"))]));
+}
 function choose(view, mode) {
   act(() => button(view.root, mode === "test" ? "Synthetic test" : "CARLA").props.onClick());
 }
@@ -82,6 +86,22 @@ test("queue inspection is manual and never starts on mount", async t => {
   assert.equal(checks, 1);
   assert.match(text(view.root), /API accepting submissions · 0 waiting · No active run/);
   assert.match(text(view.root), /does not confirm that CARLA is connected/);
+});
+
+test("launch facts use the validated recipe even when its name and parameter labels disagree", t => {
+  const scenario = { ...structuredClone(recipe), name: "Pedestrian seed102", seed: 0, duration_s: 30,
+    parameters: { ego_speed_mps: 8 }, actors: [{ id: "ego", type: "ego_vehicle", speed_mps: 12 }] };
+  const view = setup(t, { scenario });
+  assert.deepEqual(recipeFacts(view.root, "Current recipe settings"), {
+    Map: "Town03", "Random seed": "0", Duration: "30 s", "Initial ego speed": "12 m/s",
+  });
+  act(() => view.update(React.createElement(LaunchPanel, { scenario: { ...scenario, seed: 102, duration_s: 10,
+    actors: [{ ...scenario.actors[0], speed_mps: 0 }] }, disabledReason: null })));
+  assert.deepEqual(recipeFacts(view.root, "Current recipe settings"), {
+    Map: "Town03", "Random seed": "102", Duration: "10 s", "Initial ego speed": "0 m/s",
+  });
+  act(() => view.update(React.createElement(LaunchPanel, { scenario: null, disabledReason: "Validate the changed recipe" })));
+  assert.equal(view.root.findAllByProps({ "aria-label": "Current recipe settings" }).length, 0);
 });
 
 test("launch requires an explicit mode choice and does not POST until it is selected", async t => {
@@ -225,7 +245,8 @@ test("a late acceptance remains visible after the recipe changes and retains the
   api.launchSimulation = async request => { input = request; return pending.promise; };
   act(() => { launchPromise = view.root.findByType("form").props.onSubmit({ preventDefault() {} }); });
   assert.equal(button(view.root, "Submitting run").props.disabled, true);
-  const nextRecipe = { ...structuredClone(recipe), name: "Changed recipe", seed: 100 };
+  const nextRecipe = { ...structuredClone(recipe), name: "Changed recipe", seed: 100, duration_s: 10,
+    actors: [{ ...recipe.actors[0], speed_mps: 8 }] };
   act(() => view.update(React.createElement(LaunchPanel, { scenario: nextRecipe, disabledReason: null })));
   await act(async () => { pending.resolve(accepted()); await launchPromise; });
   assert.equal(input.scenario.name, recipe.name);
@@ -234,6 +255,12 @@ test("a late acceptance remains visible after the recipe changes and retains the
   assert.match(text(receipt), /Run accepted for a prior recipe/);
   assert.match(text(receipt), /Intersection test/);
   assert.match(text(receipt), /894d8ac8/);
+  assert.deepEqual(recipeFacts(view.root, "Accepted recipe settings"), {
+    Map: "Town03", "Random seed": "4", Duration: "1 s", "Initial ego speed": "5 m/s",
+  });
+  assert.deepEqual(recipeFacts(view.root, "Current recipe settings"), {
+    Map: "Town03", "Random seed": "100", Duration: "10 s", "Initial ego speed": "8 m/s",
+  });
 });
 
 test("queue full is rejected while lost responses and server failures warn before retry", async t => {
