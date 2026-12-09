@@ -1,0 +1,740 @@
+{
+  "scenario": {
+    "schema_version": "1.0",
+    "name": "HUMAN-B Pedestrian seed102",
+    "template": "pedestrian_crossing",
+    "description": "A pedestrian begins crossing from the ego vehicle's right after a delay.",
+    "map": "Town10HD_Opt",
+    "seed": 102,
+    "duration_s": 10.0,
+    "fixed_delta_seconds": 0.05,
+    "weather": {
+      "cloudiness": 0.0,
+      "precipitation": 0.0,
+      "wetness": 0.0,
+      "fog_density": 0.0,
+      "sun_altitude_deg": 70.0
+    },
+    "actors": [
+      {
+        "type": "ego_vehicle",
+        "id": "ego",
+        "blueprint": "vehicle.tesla.model3",
+        "spawn": null,
+        "spawn_point_index": 0,
+        "relative_spawn": null,
+        "speed_mps": 8.0
+      },
+      {
+        "type": "pedestrian",
+        "id": "pedestrian",
+        "blueprint": "walker.pedestrian.0001",
+        "spawn": null,
+        "spawn_point_index": null,
+        "relative_spawn": {
+          "anchor_actor_id": "ego",
+          "offset_m": {
+            "x": 18.0,
+            "y": 4.0,
+            "z": 0.0
+          },
+          "yaw_offset_deg": -90.0
+        },
+        "speed_mps": 0.0
+      }
+    ],
+    "events": [
+      {
+        "action": "set_speed",
+        "actor_id": "pedestrian",
+        "trigger_time_s": 1.0,
+        "speed_mps": 1.4
+      }
+    ],
+    "driving_task": null,
+    "location": null,
+    "event": null,
+    "occlusion": false,
+    "parameters": {
+      "ego_speed_mps": 8.0,
+      "precipitation_pct": 0.0,
+      "fog_density_pct": 0.0,
+      "sun_altitude_deg": 70.0,
+      "pedestrian_speed_mps": 1.4,
+      "pedestrian_distance_m": 18.0,
+      "pedestrian_lateral_offset_m": 4.0,
+      "crossing_delay_s": 1.0
+    }
+  },
+  "analysis": {
+    "schema_version": "1.0",
+    "simulation_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+    "mode": "test",
+    "execution_status": "completed",
+    "agent": "baseline",
+    "agent_snapshot": null,
+    "agent_inputs": {
+      "observation_mode": "simulator_state",
+      "source": "synthetic_state",
+      "ego_state_source": "simulator_state",
+      "sensors": [],
+      "ground_truth_actor_inputs": true,
+      "assistance": []
+    },
+    "control_mode": "scripted",
+    "settings": {
+      "method_version": "1.0",
+      "response_window_s": 3.0,
+      "brake_threshold": 0.1,
+      "steering_change_threshold": 0.15,
+      "deceleration_threshold_mps2": 0.5,
+      "heading_change_deg": 5.0,
+      "hazard_ttc_s": 3.0,
+      "hazard_clearance_m": 2.0,
+      "max_sample_gap_s": 0.5,
+      "route_height_tolerance_m": 2.0,
+      "max_response_events": 200,
+      "max_stopping_episodes": 200
+    },
+    "coverage": {
+      "telemetry_frames": 201,
+      "telemetry_gaps": 0,
+      "pose_frames": 201,
+      "velocity_frames": 201,
+      "measured_duration_s": 10.0,
+      "decision_coverage": "complete",
+      "applied_decisions": 200,
+      "unresolved_inputs": 0,
+      "script_intervention_frames": 0,
+      "changed_control_frames": 0,
+      "hazard_clearance_pairs": 201,
+      "hazard_ttc_pairs": 201,
+      "total_response_events": 2,
+      "response_events_truncated": false
+    },
+    "stored_safety_metrics": {
+      "collision_count": 0,
+      "traffic_violation_count": 0,
+      "min_clearance_m": 0.4724232005588251,
+      "min_ttc_s": null,
+      "max_deceleration_mps2": 8.000000000000007,
+      "hard_braking_count": 1,
+      "max_stopping_distance_m": null,
+      "max_stopping_time_s": null,
+      "severity": 34.09470999301469,
+      "coverage": {
+        "total_frames": 201,
+        "collision_frames": 201,
+        "traffic_rule_frames": 201,
+        "braking_frames": 201,
+        "clearance_frames": 201,
+        "ttc_frames": 201,
+        "actor_pairs": 201,
+        "clearance_pairs": 201,
+        "ttc_pairs": 201,
+        "has_gaps": false
+      },
+      "evaluation_settings": {
+        "method_version": "1.0",
+        "collision_episode_gap_s": 1.0,
+        "violation_episode_gap_s": 1.0,
+        "speeding_tolerance_mps": 0.5,
+        "hard_braking_threshold_mps2": 4.0,
+        "stopped_speed_mps": 0.1,
+        "max_sample_gap_s": 0.5,
+        "ttc_horizon_s": 10.0,
+        "ttc_warning_s": 3.0,
+        "clearance_warning_m": 2.0,
+        "braking_full_severity_mps2": 8.0,
+        "violations_for_full_severity": 3,
+        "ttc_weight": 45.0,
+        "clearance_weight": 25.0,
+        "braking_weight": 15.0,
+        "traffic_rule_weight": 15.0
+      }
+    },
+    "safety_evidence": [
+      {
+        "source": "stored_safety_metrics",
+        "first_frame": 0,
+        "last_frame": 200,
+        "first_time_s": 0.0,
+        "last_time_s": 10.0
+      }
+    ],
+    "driving_outcome": null,
+    "task_evidence": [],
+    "braking": {
+      "settings": {
+        "method_version": "1.0",
+        "collision_episode_gap_s": 1.0,
+        "violation_episode_gap_s": 1.0,
+        "speeding_tolerance_mps": 0.5,
+        "hard_braking_threshold_mps2": 4.0,
+        "stopped_speed_mps": 0.1,
+        "max_sample_gap_s": 0.5,
+        "ttc_horizon_s": 10.0,
+        "ttc_warning_s": 3.0,
+        "clearance_warning_m": 2.0,
+        "braking_full_severity_mps2": 8.0,
+        "violations_for_full_severity": 3,
+        "ttc_weight": 45.0,
+        "clearance_weight": 25.0,
+        "braking_weight": 15.0,
+        "traffic_rule_weight": 15.0
+      },
+      "settings_source": "recorded_evaluation",
+      "max_deceleration": {
+        "value": 8.000000000000007,
+        "unit": "m/s\u00c2\u00b2",
+        "coverage": "complete",
+        "observed_samples": 201,
+        "eligible_samples": 201,
+        "reason": null,
+        "evidence": [
+          {
+            "source": "telemetry",
+            "first_frame": 39,
+            "last_frame": 39,
+            "first_time_s": 1.9500000000000002,
+            "last_time_s": 1.9500000000000002
+          }
+        ]
+      },
+      "hard_braking_count": {
+        "value": 1.0,
+        "unit": "episodes",
+        "coverage": "complete",
+        "observed_samples": 201,
+        "eligible_samples": 201,
+        "reason": null,
+        "evidence": [
+          {
+            "source": "telemetry",
+            "first_frame": 0,
+            "last_frame": 200,
+            "first_time_s": 0.0,
+            "last_time_s": 10.0
+          }
+        ]
+      },
+      "stopping_episodes": [],
+      "total_stopping_episodes": 0,
+      "episodes_truncated": false
+    },
+    "route": {
+      "route_owner": null,
+      "reference_source": null,
+      "max_deviation": {
+        "value": null,
+        "unit": "m",
+        "coverage": "unavailable",
+        "observed_samples": 0,
+        "eligible_samples": 201,
+        "reason": "no_driving_task",
+        "evidence": []
+      },
+      "mean_deviation": {
+        "value": null,
+        "unit": "m",
+        "coverage": "unavailable",
+        "observed_samples": 0,
+        "eligible_samples": 201,
+        "reason": "no_driving_task",
+        "evidence": [
+          {
+            "source": "telemetry",
+            "first_frame": 0,
+            "last_frame": 200,
+            "first_time_s": 0.0,
+            "last_time_s": 10.0
+          }
+        ]
+      },
+      "recorded_progress": {
+        "value": null,
+        "unit": "m",
+        "coverage": "unavailable",
+        "observed_samples": 0,
+        "eligible_samples": 1,
+        "reason": "no_driving_task",
+        "evidence": [
+          {
+            "source": "driving_outcome",
+            "first_frame": 0,
+            "last_frame": 200,
+            "first_time_s": 0.0,
+            "last_time_s": 10.0
+          }
+        ]
+      },
+      "recorded_length": {
+        "value": null,
+        "unit": "m",
+        "coverage": "unavailable",
+        "observed_samples": 0,
+        "eligible_samples": 1,
+        "reason": "no_driving_task",
+        "evidence": [
+          {
+            "source": "driving_outcome",
+            "first_frame": 0,
+            "last_frame": 200,
+            "first_time_s": 0.0,
+            "last_time_s": 10.0
+          }
+        ]
+      },
+      "recorded_completion_fraction": {
+        "value": null,
+        "unit": "fraction",
+        "coverage": "unavailable",
+        "observed_samples": 0,
+        "eligible_samples": 1,
+        "reason": "no_driving_task",
+        "evidence": [
+          {
+            "source": "driving_outcome",
+            "first_frame": 0,
+            "last_frame": 200,
+            "first_time_s": 0.0,
+            "last_time_s": 10.0
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "anchor": {
+          "id": "event:0",
+          "kind": "scenario_event",
+          "source": "scenario_script",
+          "actor_id": "pedestrian",
+          "time_s": 1.0,
+          "frame": 20,
+          "event_index": 0,
+          "event_action": "set_speed",
+          "scheduled_time_s": 1.0,
+          "ego_event": false,
+          "onset": "scheduled_command",
+          "ttc_s": null,
+          "clearance_m": null,
+          "reason": null
+        },
+        "responses": [
+          {
+            "channel": "proposed_braking",
+            "status": "observed",
+            "latency_s": 0.9000000000000001,
+            "response_frame": 38,
+            "response_time_s": 1.9000000000000001,
+            "value": 1.0,
+            "threshold": 0.1,
+            "unit": "normalized_control",
+            "reference_frame": 19,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.0,
+            "window_end_s": 4.0,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 19,
+                "last_frame": 39,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 1.9500000000000002
+              },
+              {
+                "source": "decisions",
+                "first_frame": 19,
+                "last_frame": 38,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 1.9000000000000001
+              }
+            ]
+          },
+          {
+            "channel": "applied_braking",
+            "status": "observed",
+            "latency_s": 0.9000000000000001,
+            "response_frame": 38,
+            "response_time_s": 1.9000000000000001,
+            "value": 1.0,
+            "threshold": 0.1,
+            "unit": "normalized_control",
+            "reference_frame": 19,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.0,
+            "window_end_s": 4.0,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 19,
+                "last_frame": 39,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 1.9500000000000002
+              },
+              {
+                "source": "decisions",
+                "first_frame": 19,
+                "last_frame": 38,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 1.9000000000000001
+              }
+            ]
+          },
+          {
+            "channel": "proposed_steering_change",
+            "status": "not_observed",
+            "latency_s": null,
+            "response_frame": null,
+            "response_time_s": null,
+            "value": null,
+            "threshold": 0.15,
+            "unit": "normalized_control",
+            "reference_frame": 19,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.0,
+            "window_end_s": 4.0,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 19,
+                "last_frame": 81,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 4.05
+              },
+              {
+                "source": "decisions",
+                "first_frame": 19,
+                "last_frame": 80,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 4.0
+              }
+            ]
+          },
+          {
+            "channel": "applied_steering_change",
+            "status": "not_observed",
+            "latency_s": null,
+            "response_frame": null,
+            "response_time_s": null,
+            "value": null,
+            "threshold": 0.15,
+            "unit": "normalized_control",
+            "reference_frame": 19,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.0,
+            "window_end_s": 4.0,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 19,
+                "last_frame": 81,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 4.05
+              },
+              {
+                "source": "decisions",
+                "first_frame": 19,
+                "last_frame": 80,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 4.0
+              }
+            ]
+          },
+          {
+            "channel": "measured_deceleration",
+            "status": "observed",
+            "latency_s": 0.9500000000000002,
+            "response_frame": 39,
+            "response_time_s": 1.9500000000000002,
+            "value": 8.000000000000007,
+            "threshold": 0.5,
+            "unit": "m/s\u00c2\u00b2",
+            "reference_frame": 19,
+            "reference_value": 0.0,
+            "attribution": "measured_motion",
+            "observed_until_s": 4.0,
+            "window_end_s": 4.0,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 19,
+                "last_frame": 39,
+                "first_time_s": 0.9500000000000001,
+                "last_time_s": 1.9500000000000002
+              }
+            ]
+          },
+          {
+            "channel": "measured_heading_change",
+            "status": "not_observed",
+            "latency_s": null,
+            "response_frame": null,
+            "response_time_s": null,
+            "value": null,
+            "threshold": 5.0,
+            "unit": "degrees",
+            "reference_frame": 20,
+            "reference_value": 0.0,
+            "attribution": "measured_motion",
+            "observed_until_s": 4.0,
+            "window_end_s": 4.0,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 20,
+                "last_frame": 80,
+                "first_time_s": 1.0,
+                "last_time_s": 4.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": {
+          "id": "hazard:38:pedestrian",
+          "kind": "measured_hazard",
+          "source": "evaluator_ground_truth",
+          "actor_id": "pedestrian",
+          "time_s": 1.9000000000000001,
+          "frame": 38,
+          "event_index": null,
+          "event_action": null,
+          "scheduled_time_s": null,
+          "ego_event": false,
+          "onset": "threshold_crossing",
+          "ttc_s": null,
+          "clearance_m": 1.8906201216649643,
+          "reason": null
+        },
+        "responses": [
+          {
+            "channel": "proposed_braking",
+            "status": "observed",
+            "latency_s": 0.0,
+            "response_frame": 38,
+            "response_time_s": 1.9000000000000001,
+            "value": 1.0,
+            "threshold": 0.1,
+            "unit": "normalized_control",
+            "reference_frame": 37,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.9,
+            "window_end_s": 4.9,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 37,
+                "last_frame": 39,
+                "first_time_s": 1.85,
+                "last_time_s": 1.9500000000000002
+              },
+              {
+                "source": "decisions",
+                "first_frame": 37,
+                "last_frame": 38,
+                "first_time_s": 1.85,
+                "last_time_s": 1.9000000000000001
+              }
+            ]
+          },
+          {
+            "channel": "applied_braking",
+            "status": "observed",
+            "latency_s": 0.0,
+            "response_frame": 38,
+            "response_time_s": 1.9000000000000001,
+            "value": 1.0,
+            "threshold": 0.1,
+            "unit": "normalized_control",
+            "reference_frame": 37,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.9,
+            "window_end_s": 4.9,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 37,
+                "last_frame": 39,
+                "first_time_s": 1.85,
+                "last_time_s": 1.9500000000000002
+              },
+              {
+                "source": "decisions",
+                "first_frame": 37,
+                "last_frame": 38,
+                "first_time_s": 1.85,
+                "last_time_s": 1.9000000000000001
+              }
+            ]
+          },
+          {
+            "channel": "proposed_steering_change",
+            "status": "not_observed",
+            "latency_s": null,
+            "response_frame": null,
+            "response_time_s": null,
+            "value": null,
+            "threshold": 0.15,
+            "unit": "normalized_control",
+            "reference_frame": 37,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.9,
+            "window_end_s": 4.9,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 37,
+                "last_frame": 99,
+                "first_time_s": 1.85,
+                "last_time_s": 4.95
+              },
+              {
+                "source": "decisions",
+                "first_frame": 37,
+                "last_frame": 98,
+                "first_time_s": 1.85,
+                "last_time_s": 4.9
+              }
+            ]
+          },
+          {
+            "channel": "applied_steering_change",
+            "status": "not_observed",
+            "latency_s": null,
+            "response_frame": null,
+            "response_time_s": null,
+            "value": null,
+            "threshold": 0.15,
+            "unit": "normalized_control",
+            "reference_frame": 37,
+            "reference_value": 0.0,
+            "attribution": "baseline_controller",
+            "observed_until_s": 4.9,
+            "window_end_s": 4.9,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 37,
+                "last_frame": 99,
+                "first_time_s": 1.85,
+                "last_time_s": 4.95
+              },
+              {
+                "source": "decisions",
+                "first_frame": 37,
+                "last_frame": 98,
+                "first_time_s": 1.85,
+                "last_time_s": 4.9
+              }
+            ]
+          },
+          {
+            "channel": "measured_deceleration",
+            "status": "observed",
+            "latency_s": 0.050000000000000044,
+            "response_frame": 39,
+            "response_time_s": 1.9500000000000002,
+            "value": 8.000000000000007,
+            "threshold": 0.5,
+            "unit": "m/s\u00c2\u00b2",
+            "reference_frame": 37,
+            "reference_value": 0.0,
+            "attribution": "measured_motion",
+            "observed_until_s": 4.9,
+            "window_end_s": 4.9,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 37,
+                "last_frame": 39,
+                "first_time_s": 1.85,
+                "last_time_s": 1.9500000000000002
+              }
+            ]
+          },
+          {
+            "channel": "measured_heading_change",
+            "status": "not_observed",
+            "latency_s": null,
+            "response_frame": null,
+            "response_time_s": null,
+            "value": null,
+            "threshold": 5.0,
+            "unit": "degrees",
+            "reference_frame": 38,
+            "reference_value": 0.0,
+            "attribution": "measured_motion",
+            "observed_until_s": 4.9,
+            "window_end_s": 4.9,
+            "window_complete": true,
+            "reason": null,
+            "evidence": [
+              {
+                "source": "telemetry",
+                "first_frame": 38,
+                "last_frame": 98,
+                "first_time_s": 1.9000000000000001,
+                "last_time_s": 4.9
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "interpretation_notes": [
+      "Synthetic fixture measurements are not CARLA or real-driving evidence.",
+      "Response intervals start at a scheduled command's aligned input frame or a measured hazard frame, not known agent perception.",
+      "Already-active signals have no onset latency. Missing signals and unobserved windows are not zero response time.",
+      "Hazard anchors use evaluator ground truth and do not establish that an agent received or perceived that information.",
+      "Control proposals, applied controls and measured motion are distinct; motion alone does not establish agent intent or causality.",
+      "Steering changes use a preceding control when available, otherwise the anchor control; heading changes use the anchor heading.",
+      "Route deviation is planar distance to the recorded finite route with height gating, not lane compliance; progress is the saved task monitor value.",
+      "Stored safety metrics/settings are unchanged. Agent-reported diagnostics remain separate in the decision timeline."
+    ]
+  },
+  "expected": {
+    "primary_event_count": 1,
+    "response_labels": [
+      "Applied braking",
+      "Measured slowdown"
+    ],
+    "response_timings": [
+      "0.9 s after command",
+      "0.95 s after command"
+    ],
+    "closest_gap_display": "0.47",
+    "peak_deceleration_display": "8"
+  }
+}

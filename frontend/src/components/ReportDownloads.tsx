@@ -52,11 +52,14 @@ export function ReportDownloads({ simulationId, active = true }: { simulationId:
   const cancel = () => { request.current?.abort(); request.current = null; if (timer.current !== null) clearTimeout(timer.current); timer.current = null; setState({ id: simulationId, busy: false, message: "Report download cancelled." }); };
   return <section className="panel report-downloads" aria-labelledby={`${id}-heading`}>
     <div className="panel-header"><div><p className="eyebrow">TAKE THE EVIDENCE WITH YOU</p><h2 id={`${id}-heading`}>Export this run</h2></div></div>
-    <div className="form-section"><p>Reports include the recorded recipe, agent/version identity, input provenance, safety metrics, settings and failure reports. Unknown observations stay unknown.</p>
+    <div className="form-section"><p>Download the summary or the complete recorded evidence.</p>
+      <details className="export-options"><summary>Export options and contents</summary>
+      <p className="field-hint">Reports include the recorded recipe, agent/version identity, input provenance, safety metrics, settings and failure reports. Unknown observations stay unknown.</p>
       <label className="checkbox-field"><input type="checkbox" checked={telemetry} disabled={busy || !active} onChange={event => setTelemetry(event.target.checked)} />Include finalized telemetry in the JSON report</label>
       <label className="checkbox-field"><input type="checkbox" checked={behavior} disabled={busy || !active} onChange={event => setBehavior(event.target.checked)} />Include behavior analysis and recorded agent diagnostics</label>
       <p className="field-hint">Behavior exports use the same default thresholds and findings as the review panel. Agent diagnostics are separately labelled statements; the earliest records are retained up to 200 entries or 1 MiB of compact record JSON, with omitted counts shown.</p>
       <p className="field-hint">CSV preserves every retained field as JSON Pointer rows. HTML is readable offline and printable. Full telemetry can make JSON downloads large; raw sensor captures remain separate artifacts. Disable behavior analysis to download result metadata when its required evidence is unavailable.</p>
+      </details>
       <div className="report-download-actions">{(["json", "csv", "html"] as const).map(format => <a key={format} className="button secondary small" aria-disabled={busy || !active} tabIndex={busy || !active ? -1 : 0} href={api.reportUrl(simulationId, format, format === "json" && telemetry, behavior)} download onClick={event => {
         if (busy || !active) { event.preventDefault(); return; }
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -22,7 +22,7 @@ function setup(t, Component, props, options) {
   t.after(() => act(() => view.unmount())); return view;
 }
 function result(mode = "test", artifacts = []) { return {
-  simulation: { id: ID, mode, status: "completed" }, artifacts, measured_duration_s: 1, telemetry_frames: 3, runtime: null,
+  simulation: { id: ID, mode, status: "completed", scenario: { name: "Recorded result", template: null, actors: [], events: [] } }, artifacts, measured_duration_s: 1, telemetry_frames: 3, runtime: null,
   metrics: { severity: null, collision_count: 0, min_ttc_s: null, min_clearance_m: 0, max_deceleration_mps2: null, hard_braking_count: 0, traffic_violation_count: null, max_stopping_time_s: null, max_stopping_distance_m: null, evaluation_settings: null,
     coverage: { actor_pairs: 2, total_frames: 3, collision_frames: 3, ttc_frames: 0, ttc_pairs: 0, clearance_frames: 2, clearance_pairs: 2, braking_frames: 1, traffic_rule_frames: 0, has_gaps: false } },
 }; }
@@ -101,7 +101,8 @@ test("safety cards preserve zero and unknown, mode, coverage, and provenance", t
 test("cancelled and gapped results explicitly label partial observations", t => {
   const data = result("carla"); data.simulation.status = "cancelled"; data.metrics.coverage.has_gaps = true;
   const view = setup(t, SafetyMetrics, { result: data });
-  assert.match(text(view.root), /CARLA · cancelled/); assert.match(text(view.root), /Partial run or observation gaps/);
+  assert.match(text(view.root), /CARLA · cancelled/); assert.match(text(view.root), /Partial evidence/);
+  assert.match(text(view.root), /Some measurements have incomplete coverage/);
 });
 test("telemetry fetch is bounded and next page uses offset200 without fetching whole trace", async t => {
   const calls = []; api.getTelemetry = async (id, pagination) => { calls.push([id, pagination]); return page(pagination.offset); };

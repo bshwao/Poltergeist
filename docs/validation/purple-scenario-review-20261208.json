@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "branch": "codex/purple-scenario-review",
+  "source_base": "7294c5d29aa5b83a7e8ef69fce6b0a795edcc214",
+  "scope": "Purple dashboard and concise recorded-result presentation; engineering checks, not human acceptance.",
+  "research": [
+    {
+      "source": "Foxglove panels",
+      "url": "https://docs.foxglove.dev/docs/visualization/panels",
+      "applied": "Grouped views and contextual details"
+    },
+    {
+      "source": "Rerun selection",
+      "url": "https://rerun.io/docs/viewer/ui/selection",
+      "applied": "Selection-linked evidence with preserved context"
+    }
+  ],
+  "validation": {
+    "frontend_tests": 416,
+    "report_tests": 109,
+    "local_browser_passed": 62,
+    "local_browser_opt_in_skipped": 2,
+    "hosted_browser_passed": 3,
+    "local_build": true,
+    "hosted_build": true,
+    "generated_contracts": true
+  },
+  "saved_result_review": {
+    "passed": true,
+    "runId": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+    "primaryEvents": 1,
+    "primaryResponseRows": 2,
+    "initialVisibleTables": 0,
+    "telemetryAndDecisionReadsDeferred": true,
+    "exactFrameNavigation": [
+      39,
+      38
+    ],
+    "keyboardReturnRestoresSource": true,
+    "historyColumns": 4,
+    "writes": 0,
+    "newExecutions": 0,
+    "originalRecordUnchanged": true,
+    "checks": [
+      {
+        "theme": "light",
+        "width": 1440,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-light-1440.png"
+      },
+      {
+        "theme": "light",
+        "width": 1024,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-light-1024.png"
+      },
+      {
+        "theme": "light",
+        "width": 768,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-light-768.png"
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-light-390.png"
+      },
+      {
+        "theme": "dark",
+        "width": 1440,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-dark-1440.png"
+      },
+      {
+        "theme": "dark",
+        "width": 1024,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-dark-1024.png"
+      },
+      {
+        "theme": "dark",
+        "width": 768,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-dark-768.png"
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "violations": 0,
+        "horizontalOverflow": false,
+        "image": "summary-dark-390.png"
+      }
+    ],
+    "scope": "Read-only isolated browser engineering review; no human acceptance verdict."
+  },
+  "export_review": {
+    "passed": true,
+    "run_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+    "original_run_sha256": "8f1a6a8d7548a2bd5e5e644e92580da5767c46c23efbd87c94a669c2152bc23f",
+    "unchanged_record": true,
+    "telemetry_reexecuted": false,
+    "formats": [
+      "json",
+      "html",
+      "csv"
+    ],
+    "html_snapshot_matches_json_record_and_analysis": true,
+    "exact_interpretations_retained": 12,
+    "null_ttc_retained": true,
+    "csv_rows": 917,
+    "report_sha256": {
+      "json": "15ec25bd001fa40a57e95d930edadbebbf2a4ba233daa8fc7c9b3e3d607e4b4f",
+      "html": "1b6a9880552e610a96975baafec850cae316e7b804905a14ebc2ac69e30bca1c",
+      "csv": "1952501822f5dd5d9c5232b0ce12b6596cc4b5b35305a6601bcada6870911660"
+    },
+    "scope": "Read-only export engineering check; human HTML/JSON observations before redesign are recorded separately."
+  },
+  "offline_html": {
+    "passed": true,
+    "checks": [
+      {
+        "width": 1440,
+        "violations": 0,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "violations": 0,
+        "horizontalOverflow": false
+      }
+    ],
+    "openedDetailedInterpretations": 12,
+    "expandedAccessibilityViolations": 0,
+    "scope": "Offline HTML engineering review, not human acceptance."
+  },
+  "private_package": {
+    "passed": true,
+    "manifest_files_checked": 6338,
+    "first_party_modules_match_source": 235,
+    "standalone_runtime": true,
+    "intentional_server_omissions": [
+      "coordinator",
+      "scripts/verify_coordinator.py"
+    ],
+    "report_summary_rendered": true,
+    "original_interpretations": 12,
+    "report_sha256": "b6372f27bddf7d08715c14d6c5b18e22d0571af9ebeda55a1f40d07c3cf988d1",
+    "bundle_manifest_sha256": "097b0e167c3fa77addcf1b32778bc4f4a9cf7f120e3bfe4de175d35f4b5af0ff",
+    "scope": "New private unsigned package only; no installed UI or trusted-release acceptance."
+  },
+  "evidence_precision_unchanged": true,
+  "controller_and_evaluator_unchanged": true,
+  "manual_retest": "NOT RUN",
+  "retained_findings": [
+    "Initial local browser journey used the prior location of Evidence Analyst; updated to open the new drawer, focused and full reruns pass.",
+    "Full-page audit identified brand name mismatch and a top-bar landmark issue; both corrected without exclusions.",
+    "Export probe initially used the wrong CSV column name; corrected to the existing json_pointer schema.",
+    "Offline audit probe initially used the wrong browser context helper; corrected before successful full-page audits.",
+    "Package probe initially included intentionally omitted coordinator server helpers; corrected to the documented companion package boundary."
+  ],
+  "limitations": [
+    "Automated accessibility is not screen-reader or native Windows display acceptance.",
+    "Synthetic observations are not CARLA driving or safety evidence.",
+    "Existing B14-B21 human observations precede this display change.",
+    "Trusted signing/feed, independent testers, remaining scenarios and live S17-S19 integrations remain open."
+  ],
+  "private_installer": {
+    "build_id": "private-097b0e167c3fa77a",
+    "bytes": 58973404,
+    "installer_sha256": "3b1b1f55cbc5c0846413b7db99bdff1c26a44428a44077afcda57cd0ac1fc55e",
+    "signed": false,
+    "validation_only": true,
+    "validation_tag": "PurpleReviewQA",
+    "installed_ui_retested": false
+  }
+}

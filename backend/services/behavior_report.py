@@ -2,6 +2,7 @@
 
 from html import escape
 import json
+import math
 
 
 DIAGNOSTIC_RECORD_LIMIT = 200
@@ -115,6 +116,138 @@ def _measure(value):
     return f"{value['value'] * 100:.1f}%" if value["unit"] == "fraction" else f"{value['value']:.3f} {_text(value['unit'])}"
 
 
+def display_number(value):
+    """Round presentation only; preserve zero, missing values and tiny magnitudes."""
+    if value is None or not math.isfinite(value):
+        return "Not measured"
+    if value != 0 and abs(value) < .01:
+        return "<0.01" if value > 0 else ">−0.01"
+    return f"{value:,.2f}".rstrip("0").rstrip(".")
+
+
+def outcome_html(report):
+    result = report["record"]["result"]
+    metrics = result["metrics"]
+    scenario = report["record"]["simulation"]["scenario"]
+    facts = [("Collisions recorded", metrics["collision_count"] if metrics["coverage"]["collision_frames"] > 0 or (metrics["collision_count"] or 0) > 0 else None, "events")]
+    if metrics["min_clearance_m"] is not None or len(scenario["actors"]) > 1:
+        facts.append(("Closest recorded gap", metrics["min_clearance_m"], "m"))
+    if scenario.get("template") in {"sudden_braking", "pedestrian_crossing", "occluded_pedestrian", "intersection"} or (metrics["max_deceleration_mps2"] or 0) > .5 or (metrics["collision_count"] or 0) > 0:
+        facts.append(("Peak deceleration", metrics["max_deceleration_mps2"], "m/s²"))
+    if metrics["min_ttc_s"] is not None:
+        facts.append(("Minimum recorded TTC", metrics["min_ttc_s"], "s"))
+    if (metrics["traffic_violation_count"] or 0) > 0 or scenario.get("template") == "intersection" or scenario.get("driving_task"):
+        facts.append(("Traffic violations", metrics["traffic_violation_count"], "events"))
+    if metrics["max_stopping_distance_m"] is not None:
+        facts.append(("Completed stopping distance", metrics["max_stopping_distance_m"], "m"))
+    cards = []
+    for label, value, unit in facts:
+        unit_html = f" <small>{_text(unit)}</small>" if value is not None else ""
+        cards.append(f"<div><dt>{_text(label)}</dt><dd>{_text(display_number(value))}{unit_html}</dd></div>")
+    return "<dl class='outcome-summary'>" + "".join(cards) + "</dl>"
+
+
+def _event_title(event, scenario):
+    anchor = event["anchor"]
+    if anchor["kind"] == "measured_hazard":
+        return "Recorded TTC threshold" if anchor["ttc_s"] is not None else "Recorded gap threshold" if anchor["clearance_m"] is not None else "Recorded interaction threshold"
+    actor = next((actor for actor in scenario["actors"] if actor["id"] == anchor["actor_id"]), None)
+    subject = "Ego vehicle" if anchor["ego_event"] else "Pedestrian" if actor and actor["type"] == "pedestrian" else "Vehicle" if actor and actor["type"] == "vehicle" else anchor["actor_id"]
+    if anchor["event_action"] == "brake":
+        return subject + " braking command"
+    if anchor["event_action"] != "set_speed":
+        return subject + " scenario command"
+    index = anchor["event_index"]
+    command = scenario["events"][index] if index is not None and index < len(scenario["events"]) else None
+    if actor and actor["type"] == "pedestrian" and actor["id"] == "pedestrian" and scenario.get("template") in {"pedestrian_crossing", "occluded_pedestrian"} and command and command["action"] == "set_speed" and command["speed_mps"] > 0:
+        return "Pedestrian crossing command"
+    return subject + (" stop command" if command and command["action"] == "set_speed" and command["speed_mps"] == 0 else " speed command")
+
+
+def _response_timing(response, anchor):
+    status = response["status"]
+    if status == "already_active":
+        return "Already active; start time unknown"
+    if status == "unavailable":
+        return "Not measurable from the saved evidence"
+    if status == "not_observed":
+        return "No threshold change in the full review window" if response["window_complete"] else "No threshold change in the recorded portion"
+    if response["latency_s"] == 0:
+        return "Same recorded frame" if response["channel"].startswith("measured_") else "Same recorded input frame"
+    reference = "command" if anchor["kind"] == "scenario_event" else "threshold"
+    return f"{display_number(response['latency_s'])} s after {reference}"
+
+
+def _same_recorded_responses(command, event):
+    return all(any(other["channel"] == response["channel"] and all(other[key] == response[key] for key in ("status", "response_frame", "value", "attribution", "window_complete"))
+        for other in command["responses"]) for response in event["responses"])
+
+
+def _summary_html(report):
+    analysis = report["behavior_analysis"]
+    scenario = report["record"]["simulation"]["scenario"]
+    scripted = [event for event in analysis["events"] if event["anchor"]["kind"] == "scenario_event"]
+    events = [event for event in analysis["events"] if event["anchor"]["kind"] == "scenario_event" or not any(
+        command["anchor"]["actor_id"] == event["anchor"]["actor_id"] and command["anchor"]["time_s"] <= event["anchor"]["time_s"] <= command["anchor"]["time_s"] + analysis["settings"]["response_window_s"] and _same_recorded_responses(command, event) for command in scripted)]
+    labels = {"applied_braking": "Applied braking", "measured_deceleration": "Measured slowdown", "applied_steering_change": "Applied steering change", "measured_heading_change": "Measured heading change", "proposed_braking": "Proposed braking", "proposed_steering_change": "Proposed steering change"}
+    snapshot = analysis["agent_snapshot"]
+    controller = f"{snapshot['manifest']['name']} · v{snapshot['manifest']['version']}" if snapshot else "Built-in baseline" if analysis["agent"] == "baseline" else "Controller identity not recorded"
+    parts = [f"<section id='response-summary'><h2>How the vehicle responded</h2><p>{_text(controller)} · {'Synthetic trace' if analysis['mode'] == 'test' else 'CARLA recording'}</p><p>Timing compares recorded commands, controls and motion. These intervals do not measure perception.</p>"]
+    if analysis["execution_status"] != "completed" or analysis["coverage"]["telemetry_gaps"] or analysis["coverage"]["decision_coverage"] != "complete" or any(not r["window_complete"] or r["status"] == "unavailable" for event in analysis["events"] for r in event["responses"]):
+        parts.append("<p class='warning'>Some evidence is incomplete. The summary covers the available observations.</p>")
+    if analysis["coverage"]["script_intervention_frames"]:
+        parts.append(f"<p class='warning'>Scripted assistance is recorded in {analysis['coverage']['script_intervention_frames']} frames.</p>")
+    if analysis["coverage"]["response_events_truncated"]:
+        parts.append("<p class='warning'>The event list was capped. Some event anchors are outside this review.</p>")
+    if analysis["driving_outcome"]:
+        outcome = analysis["driving_outcome"]
+        parts.append(f"<p><strong>Route task:</strong> {_text(outcome['status'].replace('_', ' '))} · {_text(outcome['termination_reason'].replace('_', ' '))}</p>")
+    for event in events[:3]:
+        anchor = event["anchor"]
+        parts.append(f"<article class='response-summary-event'><h3>{_text(_event_title(event, scenario))}</h3><p>At {_text(display_number(anchor['time_s']))} s</p>")
+        if anchor["ego_event"]:
+            parts.append("<p>Scripted ego action</p>")
+        if anchor["kind"] == "measured_hazard":
+            parts.append(f"<p>Evaluator measurement · {_text(anchor['actor_id'])}. This does not establish that the agent perceived it.</p>")
+        partial = any(not r["window_complete"] or r["status"] == "unavailable" for r in event["responses"])
+        if partial:
+            parts.append("<p class='warning'>Some response channels or time windows are incomplete.</p>")
+        responses = []
+        for response in event["responses"]:
+            active = response["status"] in {"observed", "already_active"}
+            if response["channel"].startswith("proposed_"):
+                applied = next((r for r in event["responses"] if r["channel"] == response["channel"].replace("proposed_", "applied_")), None)
+                if not applied or not (active or applied["status"] in {"observed", "already_active"}) or all(response[key] == applied[key] for key in ("status", "value", "latency_s", "attribution")):
+                    continue
+            elif not active:
+                related = "applied_braking" if response["channel"] == "measured_deceleration" else "applied_steering_change" if response["channel"] == "measured_heading_change" else response["channel"].replace("applied_", "proposed_")
+                if not any(r["channel"] == related and r["status"] in {"observed", "already_active"} for r in event["responses"]):
+                    continue
+            responses.append(response)
+        if not responses:
+            parts.append("<p>" + ("A complete response could not be established from the available evidence." if partial else "No braking, steering or measured-motion change reached the review thresholds in this window.") + "</p>")
+        else:
+            parts.append("<dl class='response-summary-list'>")
+            for response in responses:
+                timing = _response_timing(response, anchor)
+                parts.append(f"<div><dt>{_text(labels[response['channel']])}</dt><dd>{_text(timing)}")
+                if response["attribution"] == "script_influenced":
+                    parts.append("<small> · Includes scripted assistance</small>")
+                if response["channel"].endswith("braking") and response["value"] is not None:
+                    amount = "Full" if response["value"] == 1 else display_number(response["value"] * 100) + "%"
+                    kind = "proposal" if response["channel"].startswith("proposed_") else "command"
+                    parts.append(f"<small> · {_text(amount)} brake {kind}</small>")
+                if not response["window_complete"]:
+                    parts.append("<small> · Partial observation window</small>")
+                parts.append("</dd></div>")
+            parts.append("</dl>")
+        parts.append("</article>")
+    if not events:
+        parts.append("<p>No event response can be summarized from this recording.</p>")
+    parts.append("<p>Summary values are rounded. Other timing references, channel results and exact frames are in the full details below.</p></section>")
+    return "".join(parts)
+
+
 def behavior_html(report):
     """All retained findings are readable offline, keyboard accessible and escaped."""
     a = report["behavior_analysis"]
@@ -129,7 +262,7 @@ def behavior_html(report):
         ("Recorded route completion", a["route"]["recorded_completion_fraction"])]
     rows = [[_text(label), _measure(m), _text(f"{m['coverage']}: {m['observed_samples']} / {m['eligible_samples']} eligible samples"),
              _text(m["reason"] or "—"), _evidence(m["evidence"])] for label, m in measures]
-    parts = [f"<section id='behavior'><h2>Measured behavior</h2><p>{_text(name)}<br>Input source: {_text(source)} · control authority: {_text(a['control_mode'] or 'Not recorded')} · analysis version {_text(a['schema_version'])}</p>",
+    parts = [_summary_html(report), "<details id='behavior-details'><summary>All measured behavior and exact frames</summary>", f"<section id='behavior'><h2>Measured behavior</h2><p>{_text(name)}<br>Input source: {_text(source)} · control authority: {_text(a['control_mode'] or 'Not recorded')} · analysis version {_text(a['schema_version'])}</p>",
         "<p>Task completion, execution status and safety are separate outcomes. Evaluator ground truth does not establish what an agent perceived. Unknown values are never replaced by zero.</p>",
         _table(["Measurement", "Value", "Coverage", "Limit", "Supporting frames"], rows, "Measured braking and route behavior")]
     outcome = a["driving_outcome"]
@@ -167,5 +300,5 @@ def behavior_html(report):
         parts.append(f"<h3 id='agent-diagnostics-f{record['frame']}'>Input frame {record['frame']} · {record['time_s']:.3f} s</h3><pre>{_json(record)}</pre>")
     parts.append("</section><section id='qualified-interpretations'><h2>Qualified interpretations</h2><p>Descriptions of recorded measurements; no internal reasoning, perception time or causality is inferred.</p><ol>")
     parts.extend(f"<li><strong>{_text(item['event_id'])}</strong> · {_text(item['anchor_source'])} · {_text(ATTRIBUTION_LABELS[item['attribution']])}: {_text(item['statement'])}<p>{_evidence(item['evidence'])}</p></li>" for item in report["qualified_interpretations"])
-    parts.append("</ol></section>")
+    parts.append("</ol></section></details>")
     return "".join(parts)

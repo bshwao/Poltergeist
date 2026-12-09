@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { api, ApiError } from "../services/api";
-import type { BehaviorAnalysis, BehaviorMeasure, BehaviorResponse, BehaviorSettings, EvidenceSpan } from "../types/generated";
+import type { BehaviorAnalysis, BehaviorMeasure, BehaviorResponse, BehaviorSettings, EvidenceSpan, Scenario } from "../types/generated";
 import { AgentIdentity } from "./AgentIdentity";
+import { BehaviorSummary } from "./BehaviorSummary";
 
 export type InspectEvidence = (source: "decisions" | "telemetry", frame: number) => void;
 const readable = (text: string) => text.replace(/_/g, " ");
@@ -54,10 +55,11 @@ function Response({ response: r, inspect, decisions }: { response: BehaviorRespo
       <Evidence spans={r.evidence} inspect={inspect} decisions={decisions} /></td></tr>;
 }
 
-function Findings({ analysis: a, inspect }: { analysis: BehaviorAnalysis; inspect: InspectEvidence }) {
+function Findings({ analysis: a, inspect, scenario }: { analysis: BehaviorAnalysis; inspect: InspectEvidence; scenario?: Scenario }) {
   const prefix = useId();
   const [eventIndex, setEventIndex] = useState(0);
   const [stopPage, setStopPage] = useState(0);
+  const [technicalOpen, setTechnicalOpen] = useState(false);
   const decisions = a.coverage.applied_decisions + a.coverage.unresolved_inputs > 0;
   const event = a.events[eventIndex];
   const eventStart = Math.floor(eventIndex / PAGE_SIZE) * PAGE_SIZE;
@@ -67,6 +69,13 @@ function Findings({ analysis: a, inspect }: { analysis: BehaviorAnalysis; inspec
     ["Maximum route deviation", a.route.max_deviation], ["Mean route deviation", a.route.mean_deviation],
     ["Recorded route progress", a.route.recorded_progress], ["Recorded route length", a.route.recorded_length], ["Recorded route completion", a.route.recorded_completion_fraction]];
   return <>
+    <BehaviorSummary analysis={a} scenario={scenario} inspect={inspect} openDetails={eventId => {
+      const index = a.events.findIndex(event => event.anchor.id === eventId);
+      if (index >= 0) setEventIndex(index);
+      setTechnicalOpen(true);
+    }} />
+    <details className="behavior-technical" open={technicalOpen} onToggle={event => setTechnicalOpen(event.currentTarget.open)}>
+      <summary>All {a.events.length} timing references, measurements and exact frames</summary>
     {a.mode === "test" && <p className="notice">Synthetic test evidence. These findings do not establish real-world or CARLA driving performance.</p>}
     {(a.execution_status !== "completed" || a.coverage.telemetry_gaps > 0 || a.coverage.decision_coverage !== "complete") && <p className="notice">Evidence may be incomplete: execution {a.execution_status}, decision coverage {a.coverage.decision_coverage}, {a.coverage.telemetry_gaps} telemetry gaps. Available measurements describe only their recorded samples.</p>}
     <AgentIdentity simulation={a} inputs={a.agent_inputs} />
@@ -117,10 +126,11 @@ function Findings({ analysis: a, inspect }: { analysis: BehaviorAnalysis; inspec
       <details><summary>Recorded braking evaluation settings</summary><pre>{JSON.stringify(a.braking.settings, null, 2)}</pre></details>
     </details>
     <section className="behavior-section"><h3>Evidence limits &amp; interpretation</h3><p>Agent-reported diagnostics appear separately in the decision timeline. They are the agent’s own statements, not verified internal reasoning.</p><ul>{a.interpretation_notes.map((note, i) => <li key={i}>{note}</li>)}</ul></section>
+    </details>
   </>;
 }
 
-export function BehaviorReview({ simulationId, active, inspect }: { simulationId: string; active: boolean; inspect: InspectEvidence }) {
+export function BehaviorReview({ simulationId, active, inspect, scenario }: { simulationId: string; active: boolean; inspect: InspectEvidence; scenario?: Scenario }) {
   const prefix = useId();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<{ key: string; loading: boolean; data?: BehaviorAnalysis; error?: string } | null>(null);
@@ -142,10 +152,10 @@ export function BehaviorReview({ simulationId, active, inspect }: { simulationId
   const visible = state?.key === key ? state : null;
   const loading = active && (!visible || visible.loading);
   return <section className="panel behavior-review" aria-labelledby={`${prefix}-title`} aria-busy={loading}>
-    <div className="panel-header"><div><p className="eyebrow">RECORDED BEHAVIOR</p><h2 id={`${prefix}-title`}>How the vehicle responded</h2><p>Measured responses with traceable evidence and explicit limits.</p></div><button type="button" className="button secondary small" disabled={!active || loading} onClick={() => setAttempt(a => a + 1)}>Refresh analysis</button></div>
+    <div className="panel-header"><div><p className="eyebrow">SCENARIO REVIEW</p><h2 id={`${prefix}-title`}>How the vehicle responded</h2></div><button type="button" className="button secondary small" disabled={!active || loading} onClick={() => setAttempt(a => a + 1)}>Refresh analysis</button></div>
     <div className="form-section">{loading && <p role="status">Analyzing saved run evidence…</p>}{!active && !visible && <p>Open this workspace to load behavior analysis.</p>}
       {visible?.error && <div className="notice error-notice" role="alert"><p>{visible.error}</p><button type="button" className="button secondary small" disabled={!active} onClick={() => setAttempt(a => a + 1)}>Retry analysis</button></div>}
-      {visible?.data && <Findings key={key} analysis={visible.data} inspect={inspect} />}
+      {visible?.data && <Findings key={key} analysis={visible.data} inspect={inspect} scenario={scenario} />}
     </div>
   </section>;
 }

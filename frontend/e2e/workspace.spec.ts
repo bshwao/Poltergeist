@@ -82,6 +82,8 @@ test("telemetry hover coordinates match recorded frames on desktop and mobile", 
   const speed = Math.hypot(velocity.x, velocity.y, velocity.z);
   const deceleration = Math.max(0, -(acceleration.x * velocity.x + acceleration.y * velocity.y + acceleration.z * velocity.z) / speed);
   await page.goto(`/#simulations/${run}`);
+  await page.getByText("Explore recorded evidence", { exact: true }).click();
+  await page.getByText("Inspect measured motion", { exact: true }).click();
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [name, expected] of [["Ego speed", `${speed.toFixed(3)} m/s`], ["Longitudinal deceleration", `${deceleration.toFixed(3)} m/s²`]]) {

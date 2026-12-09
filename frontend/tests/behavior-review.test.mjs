@@ -14,6 +14,7 @@ const { locateFrame } = await loaded.moduleAt("components/evidence-navigation.ts
 const { api, createApiClient, ApiError } = await loaded.moduleAt("services/api.ts");
 // Exported from the real backend analysis engine; all frames are synthetic.
 const fixture = JSON.parse(await readFile(new URL("fixtures/behavior-review.json", import.meta.url), "utf8"));
+const pedestrian = JSON.parse(await readFile(new URL("fixtures/pedestrian-summary.json", import.meta.url), "utf8"));
 const ID = fixture.analysis.simulation_id, OTHER = "00000000-0000-4000-8000-000000000002";
 const originalFetch = globalThis.fetch;
 const browserGlobals = Object.fromEntries(["document", "window", "HTMLElement"].map(key => [key, globalThis[key]]));
@@ -94,6 +95,46 @@ test("review shows real measurements, task and provenance with evidence limits",
     /Completed stopping episodes/, /23 applied/, /Maximum deceleration/]) assert.match(content, pattern);
   assert.equal(view.root.findAllByType("svg").length, 1);
   assert.equal(view.root.findAllByType("svg")[0].props.role, "img");
+});
+
+test("the primary pedestrian review is concise and leaves full evidence closed and available", async t => {
+  const targets = [];
+  api.getBehaviorAnalysis = async () => structuredClone(pedestrian.analysis);
+  const view = await mount(t, BehaviorReview, { scenario: pedestrian.scenario, inspect: (...args) => targets.push(args) });
+  const primary = view.root.findByProps({ "aria-label": "Scenario response summary" });
+  assert.equal(primary.findAllByProps({ className: "response-summary-event" }).length, 1);
+  assert.match(text(primary), /Pedestrian crossing command/);
+  for (const expected of pedestrian.expected.response_timings) assert.ok(text(primary).includes(expected));
+  assert.doesNotMatch(text(primary), /0\.900|0\.950|Proposed braking|Maximum route deviation|No response observed/);
+  assert.equal(view.root.findByProps({ className: "behavior-technical" }).props.open, false);
+  await click(view, "Inspect slowdown"); assert.deepEqual(targets.at(-1), ["telemetry", 39]);
+  await click(view, "Inspect braking decision"); assert.deepEqual(targets.at(-1), ["decisions", 38]);
+});
+
+test("summary links open the evidence group and correct inspector before navigating", async t => {
+  const simulation = { id: pedestrian.analysis.simulation_id, status: "completed", mode: "test", agent: "baseline", progress: 1,
+    scenario: structuredClone(pedestrian.scenario) };
+  api.getSimulation = async () => ({ simulation, revision: 1, job: null, result: { simulation, metrics: pedestrian.analysis.stored_safety_metrics,
+    measured_duration_s: 10, telemetry_frames: 201, artifacts: [], runtime: null } });
+  api.getBehaviorAnalysis = async () => structuredClone(pedestrian.analysis);
+  let telemetryReads = 0, decisionReads = 0;
+  api.getTelemetry = async () => { telemetryReads++; return { total: 0, offset: 0, limit: 200, frames: [] }; };
+  api.getDecisions = async () => { decisionReads++; return { simulation_id: simulation.id, available: false, coverage: "unavailable", total: 0,
+    applied: 0, transitions: 0, offset: 0, limit: 10, reset: null, recording_artifact_index: null, records: [], telemetry: [] }; };
+  const view = await mount(t, RunDetail, { id: simulation.id });
+  const disclosure = label => view.root.findAllByType("details").find(node => text(node.findAllByType("summary")[0]) === label);
+  assert.equal(disclosure("Explore recorded evidence").props.open, false);
+  assert.equal(disclosure("Inspect measured motion").props.open, false);
+  assert.equal(telemetryReads, 0); assert.equal(decisionReads, 0);
+  await click(view, "Inspect slowdown");
+  assert.equal(disclosure("Explore recorded evidence").props.open, true);
+  assert.equal(disclosure("Inspect measured motion").props.open, true);
+  assert.equal(view.root.findByType(MetricsChart).props.focus.frame, 39);
+  assert.ok(telemetryReads > 0);
+  await click(view, "Inspect braking decision");
+  assert.equal(disclosure("Inspect inputs and controls").props.open, true);
+  assert.equal(view.root.findByType(DecisionTimeline).props.focus.frame, 38);
+  assert.ok(decisionReads > 0);
 });
 
 test("observed zero latency, already-active, missing response and unknown stay distinct", async t => {
@@ -241,7 +282,7 @@ test("a stale telemetry lookup cannot replace a newer evidence selection", async
 
 test("run detail wires analysis links to both real evidence components", async t => {
   const simulation = { id: ID, status: "completed", mode: "test", agent: "custom", progress: 1, started_at: null, finished_at: null,
-    scenario: { name: "Synthetic behavior review", seed: 0, map: "Town03", duration_s: 1.2, fixed_delta_seconds: .05 } };
+    scenario: { name: "Synthetic behavior review", seed: 0, map: "Town03", duration_s: 1.2, fixed_delta_seconds: .05, actors: [], events: [] } };
   api.getSimulation = async () => ({ simulation, revision: 1, job: null, result: { simulation, metrics: fixture.analysis.stored_safety_metrics,
     measured_duration_s: 1.15, telemetry_frames: 24, artifacts: [], runtime: null, driving_outcome: fixture.analysis.driving_outcome } });
   api.getBehaviorAnalysis = async () => clone(); api.getDecisions = async (id, query) => decisions(query); api.getTelemetry = async (id, query) => telemetry(query);
@@ -261,7 +302,7 @@ test("keyboard evidence return restores the finding and respects reduced motion"
   globalThis.document = { activeElement: source, getElementById(id) { return id.startsWith("behavior-") ? review : destination; } };
   globalThis.window = { matchMedia: () => ({ matches: true }) };
   const simulation = { id: ID, status: "completed", mode: "test", agent: "custom", progress: 1,
-    scenario: { name: "Synthetic review", seed: 0, map: "Town03", duration_s: 1.2, fixed_delta_seconds: .05 } };
+    scenario: { name: "Synthetic review", seed: 0, map: "Town03", duration_s: 1.2, fixed_delta_seconds: .05, actors: [], events: [] } };
   api.getSimulation = async () => ({ simulation, revision: 1, job: null, result: { simulation, metrics: fixture.analysis.stored_safety_metrics,
     measured_duration_s: 1.15, telemetry_frames: 24, artifacts: [], runtime: null } });
   api.getBehaviorAnalysis = async () => clone(); api.getDecisions = async (id, query) => decisions(query); api.getTelemetry = async (id, query) => telemetry(query);

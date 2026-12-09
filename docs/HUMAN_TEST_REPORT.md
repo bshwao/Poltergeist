@@ -28,7 +28,10 @@ answers. Automated and source-inspection evidence are recorded separately.
   background processes. Launch identity, commands and logs are retained in
   `validation-evidence/human-acceptance-20261102/session.json`. Saved process IDs
   are historical identities, not permission to stop a reused PID.
-- No browser automation or native window control was used for this session.
+- No browser automation or native window control was used for the initial
+  November 2 walkthrough. Later isolated browser engineering checks are
+  recorded separately; they neither control the tester's windows nor supply
+  personal acceptance verdicts.
 
 ## Initial November 2 environment and feature boundaries
 
@@ -156,7 +159,7 @@ scenarios, unaided first-time Guided lab use, negative paths, performance and
 release/integration gates remain separate. Ask for each observed result before
 advancing any further manual verdict.
 
-## December 5–6 Test B — pedestrian crossing
+## December 5–8 Test B — pedestrian crossing
 
 Instructed workspace: <http://localhost:5174/#scenarios>, using the preserved
 human acceptance profile. The initial history check showed only Test A. A later
@@ -181,6 +184,20 @@ open. Earlier acknowledgments do not substitute for its recorded settings.
 | B11 validate the corrected recipe | “Yes, Recipe validated appears” after the requested rename/validation | PASS for the validation badge only; the requested name ending in “verified” is not established by this answer |
 | B12 save the corrected recipe | Screenshot shows HUMAN-B Pedestrian seed102, revision 1, saved ID `8d495fa1-81e3-4b6d-b737-9babff7bf36f` and a success message. Separately the user answered “Saving fails or no confirmation appears” to the question requiring the “verified” suffix. | PASS for the visible save under the original name. API confirms all planned inputs, including seed 102, duration 10 s, ego 8 m/s and pedestrian event at 1 s / 1.4 m/s. The reported save/name problem remains unresolved; do not infer either its cause or a successful rename. Further saves were not requested. |
 | B13 launch the corrected recipe | “Yes, a new Run accepted appears”; screenshot identifies `52bedabb-2bcc-4715-bf39-ab8bac1fd87f`, Synthetic test, Built-in baseline and live status completed / 100% | PASS for visible admission and live completion. API independently confirms the exact saved scenario, 201 frames and completed status. Detailed human settings/event/outcome checks remain open. |
+| B14 open the corrected run — December 8 | “yes” to the explicit question whether `52bedabb-2bcc-4715-bf39-ab8bac1fd87f` shows Completed and 201 telemetry frames | PASS for the user's observed run-page status/frame count. Recorded-settings, pedestrian event, controls, outcome and export review remain open. |
+| B15 inspect the recorded recipe | “yes” after expanding Recorded recipe and execution settings and checking seed 102, duration_s 10 and ego_speed_mps 8 | PASS for those three human-observed frozen recipe values. Event/control/outcome and export review remain open. |
+| B16 inspect safety values and observation coverage | “Yes, all values and coverage match” for Collisions 0, Minimum clearance 0.47 m, Minimum TTC “Unavailable / no relevant observation,” all coverage rows 201/201 and no timing gaps | PASS for the user's observed metrics and coverage, including the nonnumeric TTC. Event/control and export review remain open; this is synthetic trace evidence only. |
+| B17 inspect the pedestrian event interval | “Yes, those values match” for the pedestrian event at 1.000 s, anchor frame 20, Applied braking 0.900 s after the anchor and response frame 38 | PASS for the event/control interval shown to the tester. The interval describes recorded controls, not known perception time; following measured motion and decision inspection remain open. |
+| B18 follow the deceleration citation | “Yes, the frame, time and values match” after Inspect telemetry frame 39 in the Measured deceleration supporting frames; Measured motion selects frame 39 at 1.950 s, speed 7.600 m/s and deceleration 8.000 m/s² | PASS for the exact citation and measured-motion values. The producing decision is inspected separately; this does not establish perception time or real-driving safety. |
+| B19 follow the producing decision | “Yes, all decision details match” after Inspect decision frame 38 in the Applied braking supporting frames; input 38 → result 39, proposed/applied brake 1.000 and following measured speed 7.600 m/s | PASS for the linked input, controls and following motion shown to the tester. Exports and saved-result reopening remain open. |
+| B20 export and open HTML | “Yes, the report opens and both identifiers match” for the downloaded HTML report, HUMAN-B Pedestrian seed102 and run `52bedabb-2bcc-4715-bf39-ab8bac1fd87f` | PASS for the user-opened readable HTML export and its two identifiers. JSON/CSV exports and saved-result reopening remain open. |
+| B21 export and open JSON | “Yes, both match” after downloading/opening the JSON report and finding run `52bedabb-2bcc-4715-bf39-ab8bac1fd87f` with collision_count 0 | PASS for the user-opened JSON export and requested fields. CSV export and saved-result reopening remain open. |
+
+After B21, the user reported that the response information is repetitive and
+overwhelming, requested rounded display values, and asked for information
+relevant to the scenario. This is new S11 usability work. Existing B14–B21
+observations apply to the presentation reviewed before those changes; the
+updated summary and evidence navigation require their own human retest.
 
 The pictured corrected run is the manual review target:
 `52bedabb-2bcc-4715-bf39-ab8bac1fd87f`. The API also contains matching completed
@@ -191,7 +208,18 @@ acceptance is not claimed. No additional launch was requested after identifying
 the pictured run. Its API metrics are collisions 0, minimum clearance
 0.4724232 m, minimum TTC unavailable, peak deceleration 8 m/s² and one hard
 braking episode, with 201/201 covered frames and no gaps. These are independent
-record checks, not yet human observations of those metrics.
+record checks. B16–B19 separately establish the user's observed safety fields,
+coverage, event interval, exact motion citation and producing decision.
+
+A read-only independent frame audit additionally checks every one of the 201
+telemetry frames and 200 decision transitions. Observations match their input
+frames, proposed/applied controls match the following telemetry controls, and
+no intervention is recorded. Speed changes independently reproduce the 8 m/s²
+peak at frame 39 and one hard-braking episode. Direct separation of these
+axis-aligned recorded boxes reproduces minimum clearance 0.4724232 m at frame
+58. The original run response remains byte-identical. The null TTC is retained
+without claiming an independent TTC recomputation. This automated audit is not
+a manual verdict or another execution; see the [scoped receipt](validation/human-b-frame-audit-20261208.json).
 
 An isolated engineering browser check reproduced saved-A loading, switching to
 Pedestrian Crossing, generating/validating/saving a separate B recipe and one
@@ -225,7 +253,7 @@ time. Its expected outcomes are test criteria, not observations.
 | Requirement / case | Planned evidence | Current human status |
 | --- | --- | --- |
 | A emergency braking / complete first journey | Saved recipe/revision, run ID, progress, recorded settings, controls/motion, safety coverage, JSON/CSV/HTML exports, reopen | PASS for the assisted synthetic A1–A14 journey on this PC; dated observations above retain each scope |
-| B pedestrian crossing | Event timing, proximity, controls and measured outcome | In progress; corrected seed-102 / 10-second / 8 m/s run identified, with screenshot-confirmed completion. Human recorded-settings/event/outcome checks remain open; the earlier seed-0 variant is preserved. |
+| B pedestrian crossing | Event timing, proximity, controls and measured outcome | In progress; the user confirms completed status, frozen settings, safety fields/coverage, event interval, exact motion citation and producing decision. Exports and saved-result reopening remain open; the earlier seed-0 variant is preserved. |
 | C intersection conflict | Actor interactions, timing, controls and measured outcome | NOT RUN |
 | D occluded pedestrian | Synthetic plumbing separately from rendered CARLA visibility/capture evidence | NOT RUN |
 | E repeated identical conditions | Three synthetic trials, equal frozen settings/seeds, trace/metric comparison; CARLA variation assessed separately | NOT RUN |
@@ -357,6 +385,32 @@ recovery and live CARLA human retests remain pending.
   See [scoped validation](validation/launch-settings-20261208.json).
 - **Human retest:** Pending. These engineering checks do not accept the whole
   S11 display/screen-reader matrix or replace the remaining human B review.
+
+### H06 — Repetitive result information and visual overload
+
+- **Severity:** Medium usability finding, explicitly reported by the tester
+  after reviewing B's HTML and JSON. The tester requested fewer repeated
+  interpretations, rounded display values, situation-relevant information,
+  smoother layouts and a purple color scheme.
+- **Expected:** The first view explains the important recorded outcome and
+  response without requiring a review of every channel and timing reference.
+  Exact evidence, unavailable data and observation limits remain reachable.
+- **Change:** Shared light/dark purple tokens; compact history and run metadata;
+  relevant outcome cards; a short command/control/motion summary; expandable
+  detailed measurements and inspection tools. The two clocks for identical B
+  responses are grouped only in the short view. Missing, contradictory or later
+  threshold observations are retained. Full channel interpretations, original
+  precision and null values remain in the report snapshot, JSON and CSV.
+- **Engineering checks:** Saved B remains byte-identical. Full-page light/dark
+  checks at four widths find no automated accessibility violations or document
+  overflow; exact frame 39 and decision 38 shortcuts open their inspectors and
+  return keyboard focus to the finding. Browser checks create no human runs.
+  Test B's 201 frames and 200 transitions also pass the separate read-only
+  [frame audit](validation/human-b-frame-audit-20261208.json).
+- **Human retest:** NOT RUN for the new summary, presentation or HTML. B14–B21
+  remain observations of the earlier display. Remaining B CSV/reopen and native
+  variant checks are still open. See the
+  [presentation receipt](validation/purple-scenario-review-20261208.json).
 
 ## Release assessment and remaining work
 

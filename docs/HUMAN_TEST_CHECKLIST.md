@@ -110,10 +110,13 @@ Do not assume synthetic and CARLA brake times or collision counts will match.
 
 **Status: IN PROGRESS.** The corrected synthetic run is
 `52bedabb-2bcc-4715-bf39-ab8bac1fd87f`; its screenshot shows completion and its
-recorded recipe matches the planned values below. Continue its human evidence
-review rather than launching again. The earlier seed-0 variant and another
+recorded recipe matches the planned values below. The user has confirmed its
+201 frames, settings, safety values/coverage, pedestrian event, frame 39,
+decision 38 and opened HTML/JSON exports. The redesigned purple summary needs a
+separate human retest; CSV export, saved-result reopening and native variants
+remain open. Continue reviewing this run rather than launching again. The earlier seed-0 variant and another
 matching completed run remain preserved. See the dated
-[human observations](HUMAN_TEST_REPORT.md#december-56-test-b--pedestrian-crossing).
+[human observations](HUMAN_TEST_REPORT.md#december-58-test-b--pedestrian-crossing).
 For a separate future run, use **Scenarios → Pedestrian Crossing**. Set map
 `Town10HD_Opt`, seed `102`, duration `10` s, **Ego Speed** `8` m/s,
 **Pedestrian Speed** `1.4` m/s, **Pedestrian Distance** `18` m,

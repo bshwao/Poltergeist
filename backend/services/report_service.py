@@ -19,7 +19,7 @@ from backend.persistence_errors import ConflictError
 from backend.repositories import FailureRepository, SimulationRepository
 from backend.services.persistence_service import PersistenceService
 from backend.services.behavior_service import read_behavior_analysis
-from backend.services.behavior_report import DiagnosticEvidence, behavior_html, qualified_interpretations
+from backend.services.behavior_report import DiagnosticEvidence, behavior_html, display_number, outcome_html, qualified_interpretations
 from shared.models.api import JobInfo, SimulationRecord
 from shared.models.behavior import BehaviorSettings
 
@@ -188,25 +188,28 @@ def _html(report: dict) -> bytes:
     interpretation = report["interpretation"]
     metrics = result["metrics"]
     rows = "".join(
-        f"<tr><th scope='row'>{escape(key.replace('_', ' '))}</th><td>{escape('Unknown / no relevant interaction' if metrics[key] is None else str(metrics[key]))}</td><td>{escape(unit)}</td></tr>"
+        f"<tr><th scope='row'>{escape(key.replace('_', ' '))}</th><td>{escape('Unknown / no relevant interaction' if metrics[key] is None else display_number(metrics[key]))}</td><td>{escape(unit)}</td></tr>"
         for key, unit in METRIC_UNITS.items()
     )
     notes = "".join(f"<li>{escape(note)}</li>" for note in interpretation["notes"])
     behavior = behavior_html(report) if "behavior_analysis" in report else ""
-    navigation = ("<nav aria-label='Report sections'><a href='#behavior'>Measured behavior</a> · <a href='#agent-statements'>Agent diagnostics</a> · <a href='#qualified-interpretations'>Qualified interpretations</a> · <a href='#snapshot'>Complete snapshot</a></nav>" if behavior else "")
+    navigation = ("<nav aria-label='Report sections'><a href='#response-summary'>Response summary</a> · <a href='#all-metrics'>All measurements</a> · <a href='#behavior-details'>Exact behavior evidence</a> · <a href='#snapshot'>Complete snapshot</a></nav>" if behavior else "")
+    summary_style = """body{background:#faf8ff}.outcome-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}.outcome-summary>div,.response-summary-event{background:#fff;border:1px solid #e2dbea;border-radius:10px;padding:20px}.outcome-summary dt,.response-summary-list dt{font-size:13px;color:#695e7b}.outcome-summary dd{font-size:28px;font-weight:650;margin:10px 0 0}.outcome-summary small{font-size:13px;font-weight:400}.response-summary-event{margin:16px 0}.response-summary-event h3{margin-top:0}.response-summary-list{margin:0}.response-summary-list>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 0;border-top:1px solid #e2dbea}.response-summary-list dd{margin:0;font-weight:600}.warning{color:#765217}details{margin:18px 0}summary{font-weight:600}#all-metrics,#behavior-details{border-top:1px solid #e2dbea;padding-top:10px}@media(max-width:600px){.response-summary-list>div{grid-template-columns:1fr;gap:6px}}@media print{body{background:#fff}.outcome-summary dd{font-size:18px}.response-summary-event{padding:12px}}"""
     content = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poltergeist run {escape(simulation['id'])}</title>
+<style>{summary_style}</style>
 <style>body{{font:16px/1.6 system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#222}}h1,h2,h3,h4{{line-height:1.3;overflow-wrap:anywhere}}h2{{margin-top:36px}}.label,a{{color:#5632a0}}.label{{font-weight:bold}}nav{{padding:16px;background:#f5f4f8}}table{{width:100%;border-collapse:collapse}}th,td{{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:8px;overflow-wrap:anywhere}}caption{{text-align:left;font-weight:600;padding:12px 0}}.table-scroll{{overflow-x:auto;max-width:100%;margin:18px 0}}.table-scroll table{{min-width:680px;font-size:13px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f4f8;padding:20px;font-size:12px}}summary{{cursor:pointer;padding:12px 0}}:focus-visible{{outline:3px solid #7053dc;outline-offset:3px}}.event{{border-top:1px solid #ddd;margin:24px 0;padding-top:12px}}@media(max-width:600px){{body{{padding:0 16px;margin:24px auto;font-size:14px}}pre{{padding:12px}}}}@media print{{@page{{margin:12mm}}body{{margin:0;padding:0;font-size:10px}}nav{{display:none}}.table-scroll{{overflow:visible}}.table-scroll table{{min-width:0;font-size:9px;table-layout:fixed}}th,td{{padding:4px}}thead{{display:table-header-group}}tr,li{{break-inside:avoid}}h1,h2,h3,h4{{break-after:avoid}}pre{{font-size:8px}}}}</style></head>
-<body><p class="label">Poltergeist · persisted run report</p><h1>{escape(simulation['scenario']['name'])}</h1>
+<body><main><p class="label">Poltergeist · persisted run report</p><h1>{escape(simulation['scenario']['name'])}</h1>
 <p>{escape(interpretation['mode_label'])} · {escape(simulation['status'])} · Coverage: {escape(interpretation['coverage'])} · {"Scored" if interpretation['scored'] else "Unscored"}</p>
 <p>Run ID: {escape(simulation['id'])}<br>Exported: {escape(report['generated_at'])}<br>Started: {escape(str(simulation['started_at']))}<br>Finished: {escape(str(simulation['finished_at']))}</p>
 {navigation}
-<h2>Safety metrics</h2><table><thead><tr><th>Metric</th><th>Recorded value</th><th>Unit</th></tr></thead><tbody>{rows}</tbody></table>
-<h2>Interpretation</h2><ul>{notes}</ul>
+<h2>Run outcome</h2>{outcome_html(report)}
+<details id="all-metrics"><summary>All safety measurements and scoring details</summary><h2>Safety metrics</h2><table><thead><tr><th>Metric</th><th>Recorded value</th><th>Unit</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>Interpretation</h2><ul>{notes}</ul></details>
 {behavior}
 <h2 id="snapshot">Complete export snapshot</h2><p>Includes the immutable recipe, recorded settings, coverage, runtime provenance and {len(report['failures'])} failure report(s). JSON null values retain their original meaning.</p>
-<details><summary>Expand full machine-readable snapshot</summary><pre id="export-snapshot">{escape(_json(report, pretty=True))}</pre></details></body></html>"""
+<details><summary>Expand full machine-readable snapshot</summary><pre id="export-snapshot">{escape(_json(report, pretty=True))}</pre></details></main></body></html>"""
     return content.encode("utf-8")
 
 

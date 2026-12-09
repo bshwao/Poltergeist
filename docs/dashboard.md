@@ -219,7 +219,10 @@ name, seed, and mode before retrying to avoid duplicate runs.
 Open **Simulations** to read ten saved executions per page. Filter by execution
 mode or status, move between pages, and use **Refresh history** for a new
 snapshot. The list reports real saved data, with unscored results labeled
-**Unscored**. History is a snapshot; it does not poll every listed run.
+**Unscored** in each row's **Run details**, alongside its ID and creation time.
+The compact columns show the scenario, mode/controller, status and creation
+time; phones keep the timestamp in Run details. History is a snapshot; it does
+not poll every listed run. It collapses when a run is selected.
 
 Select a run name, or use the launch receipt's **Track this run** link. The URL
 ends with `#simulations/<run UUID>`, so a run can be bookmarked or reopened after
@@ -230,8 +233,10 @@ temporary errors retain the last confirmed observation and retry with a bounded
 delay. A missing run requires an explicit refresh. Leaving the Simulations page
 aborts its requests and polling; reopening it reads the current saved state.
 
-The detail view shows mode, saved agent identity, progress, queue position, timestamps, recipe
-seed/map, revision, and the frozen recipe/execution/evaluation settings.
+The detail view shows mode, saved agent identity and recipe seed/map/duration.
+Active executions also show progress and queue position. Expand **Recorded
+recipe and execution settings** for the ID, timestamps, revision, full agent
+identity and frozen recipe/execution/evaluation settings.
 For a registered agent, inspect its saved registration ID, manifest version,
 observation mode, configuration, worker settings and fingerprints. This identity
 comes from the accepted run snapshot, so deactivating or replacing a current
@@ -249,12 +254,31 @@ Existing queue/restart behavior is described in [the API guide](api.md#simulatio
 
 ## Inspect finalized observations
 
-Once a result is available, safety cards show severity, observed collision/rule
-counts, minimum TTC/clearance, braking, and completed-stop metrics. **Unknown**
-remains distinct from an observed zero. Expand observation coverage for each
-measurement's frame and actor-pair counts, and inspect scoring settings/runtime
-provenance before comparing runs. Failed/cancelled traces and observation gaps
-remain visible. A completed run alone does not establish safety or full coverage.
+Once a result is available, **Run outcome** emphasizes observations relevant to
+that recipe. For a pedestrian crossing, these include collisions, closest
+recorded gap and peak deceleration. A measured TTC, rule violation or completed
+stop adds its corresponding fact. Display values use up to two decimals without
+padding; a tiny nonzero value stays distinct from zero. **Not measured** stays
+distinct from an observed zero. Partial-coverage warnings remain visible.
+Expand **All measurements and coverage** for every safety metric, actor-pair
+and frame coverage, scoring settings and runtime provenance. A completed run
+alone does not establish safety or full observation coverage.
+
+**How the vehicle responded** starts with scenario commands and distinct
+recorded control/motion changes. Alternate clocks for the same recorded
+responses are grouped in the short summary. Different observations, missing
+channels, partial windows and scripted assistance remain explicit. No interval
+is a measurement of perception or an explanation of the controller's reasoning.
+Expand **All timing references, measurements and exact frames** for the full
+review, including unchanged signals and other timing references.
+
+**Inspect slowdown** and the other summary links open the relevant inspector
+at its exact recorded frame; **Return to behavior finding** returns focus to
+the source. Open **Explore recorded evidence** to browse inputs/controls,
+measured motion, Motion highlights, Evidence Analyst, recordings and failure
+reporting. Telemetry and decision pages load when their inspector is opened.
+The HTML download starts with the same concise outcome/response structure;
+its complete snapshot, JSON and CSV retain original precision and null values.
 
 **Measured motion** loads at most 200 finalized telemetry frames per request.
 Use **Previous frames** and **Next frames** to inspect longer traces. Chart labels

@@ -68,6 +68,8 @@ class Driver(AutonomousAgent):
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`/#simulations/${candidate}`);
   const analyst = page.getByRole("region", { name: "Evidence Analyst", exact: true });
+  await page.getByText("Explore recorded evidence", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Evidence Analyst$/ }).click();
   await analyst.getByRole("button", { name: "Analyze recorded evidence", exact: true }).click();
   await expect(analyst).toContainText("recorded frames contain contact events");
   const analysisDownload = page.waitForEvent("download");

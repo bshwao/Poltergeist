@@ -5,6 +5,42 @@ Started October 29, 2026 from GitHub `main` at
 `codex/s11-visual-usability`. S11 is in progress; this first checkpoint does not
 close the roadmap's first-run or supported-display acceptance gate.
 
+## December 8 — Purple appearance and scenario summaries
+
+The user's review of the pedestrian report found too much repetitive detail.
+The local and connected dashboards now share a restrained purple palette in
+light and dark appearance. The run page leads with relevant outcomes and
+distinct control/motion changes, then exports and expandable inspection tools.
+The pedestrian case presents three outcome facts and one command with two
+response rows, while retaining both timing references and all twelve channel
+interpretations in the full evidence/report snapshot.
+
+Research informed the information hierarchy: [Foxglove panels](https://docs.foxglove.dev/docs/visualization/panels)
+group views and expose settings for the selected panel; [Rerun selection](https://rerun.io/docs/viewer/ui/selection)
+connects a selection to its contextual data. Poltergeist applies those ideas
+through short scenario summaries and links to exact saved frames. No assets,
+simulation behavior or provider integrations were copied from those products.
+
+Display rounding removes padded zeros, preserves tiny nonzero values and keeps
+unknown measurements distinct from zero. Relevance rules retain positive
+events, incomplete evidence, scripted assistance, differing proposals/applied
+controls and missing physical responses. Detailed tools remain available and
+exact citations open their containing panels with keyboard focus and a return
+action. Reduced-motion and forced-color support remain part of the shared
+styles. Two full-page accessibility findings in the local shell were corrected:
+the brand's accessible name now follows all its visible text, and the top bar
+is a header landmark.
+
+Read-only checks of the saved Test B cover four widths in both appearances,
+with zero automated accessibility violations or document overflow. They verify
+the two exact-frame shortcuts, restored source focus, deferred timeline reads,
+zero submissions and an unchanged original record. These engineering results
+do not close human, native Windows, screen-reader or independent-tester gates.
+See [H06](HUMAN_TEST_REPORT.md#h06--repetitive-result-information-and-visual-overload)
+and the [scoped validation receipt](validation/purple-scenario-review-20261208.json).
+Earlier forest-green checkpoints below are
+historical results, not the current palette.
+
 ## December 8 — Inspect actual settings before launch
 
 The scenario launch action and its acceptance receipt now expose the actual

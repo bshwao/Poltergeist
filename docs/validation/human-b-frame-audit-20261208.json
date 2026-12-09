@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-08",
+  "run_id": "52bedabb-2bcc-4715-bf39-ab8bac1fd87f",
+  "mode": "synthetic",
+  "passed": true,
+  "scope": "Read-only independent review of recorded frames and decision transitions",
+  "telemetry_frames_checked": 201,
+  "decision_transitions_checked": 200,
+  "input_observations_match_telemetry": true,
+  "proposed_applied_and_following_controls_match": true,
+  "interventions": 0,
+  "pedestrian_event_anchor": { "frame": 20, "time_s": 1.0 },
+  "first_applied_braking_input": { "frame": 38, "time_s": 1.9, "brake": 1.0 },
+  "following_motion": { "frame": 39, "time_s": 1.95, "speed_mps": 7.6, "deceleration_mps2": 8.0 },
+  "independent_minimum_box_clearance": { "value_m": 0.47242320055882536, "frame": 58 },
+  "independent_peak_speed_deceleration_mps2": 8.000000000000036,
+  "independent_hard_braking_episodes": 1,
+  "run_record_bytes_unchanged": true,
+  "new_executions": 0,
+  "manual_acceptance": false,
+  "limitations": [
+    "Synthetic measurements are not CARLA or driving-safety evidence",
+    "Control intervals do not establish perception time",
+    "Direct box-clearance computation is specific to this trace's axis-aligned boxes",
+    "Null TTC retained; TTC was not independently recomputed"
+  ],
+  "private_receipt_with_raw_response_hashes": "validation-evidence/human-b-frame-audit-20261208/receipt.json"
+}

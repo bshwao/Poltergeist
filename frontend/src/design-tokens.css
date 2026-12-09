@@ -2,44 +2,48 @@
 :root {
   color-scheme: light;
   --lab-font: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-  --lab-ink: #182b24;
-  --lab-muted: #52665b;
-  --lab-canvas: #f4f7f3;
+  --lab-ink: #281e39;
+  --lab-muted: #695e7b;
+  --lab-canvas: #f6f3fb;
   --lab-surface: #ffffff;
-  --lab-soft: #edf3e9;
-  --lab-line: #d9e2d8;
-  --lab-accent: #246b4b;
-  --lab-accent-hover: #195337;
-  --lab-action: #246b4b;
-  --lab-action-hover: #195337;
-  --lab-sidebar: #18372d;
-  --lab-focus: #815400;
+  --lab-soft: #f0eafa;
+  --lab-line: #e2dbea;
+  --lab-accent: #7137bf;
+  --lab-accent-hover: #542396;
+  --lab-action: #7137bf;
+  --lab-action-hover: #542396;
+  --lab-sidebar: #241634;
+  --lab-focus: #7137bf;
+  --lab-nav-muted: #c7badc;
+  --lab-nav-active: #43275e;
+  --lab-nav-line: #81649b;
+  --lab-nav-accent: #d7baff;
   --lab-radius: 12px;
 }
 
 @media (prefers-color-scheme: dark) and (forced-colors: none) {
   :root {
     color-scheme: dark;
-    --lab-ink: #edf3ee;
-    --lab-muted: #b1c5b8;
-    --lab-canvas: #101a16;
-    --lab-surface: #192720;
+    --lab-ink: #f0eafa;
+    --lab-muted: #bcb0cf;
+    --lab-canvas: #120e1c;
+    --lab-surface: #1c1629;
     --lab-soft: var(--lab-dark-soft);
     --lab-line: var(--lab-dark-line);
-    --lab-accent: #9ee0b8;
-    --lab-accent-hover: #b8efcd;
-    --lab-action: #2a6c49;
-    --lab-action-hover: #347853;
-    --lab-sidebar: #12251d;
-    --lab-focus: #f7d597;
+    --lab-accent: #d0b3fa;
+    --lab-accent-hover: #e0ccff;
+    --lab-action: #7137bf;
+    --lab-action-hover: #8247cf;
+    --lab-sidebar: #130e1e;
+    --lab-focus: #d0b3fa;
 
     /* Component fallbacks retain their original light shades. */
-    --lab-dark-soft: #25382e;
-    --lab-dark-line: #40574a;
-    --lab-dark-field: #111e18;
-    --lab-dark-strong: #e1ece4;
-    --lab-dark-muted: #aac1b4;
-    --lab-dark-input-line: #698477;
+    --lab-dark-soft: #261d35;
+    --lab-dark-line: #463653;
+    --lab-dark-field: #171020;
+    --lab-dark-strong: #eee6f9;
+    --lab-dark-muted: #bcb0cf;
+    --lab-dark-input-line: #857099;
     --lab-dark-positive: #a5dfb9;
     --lab-dark-positive-surface: #213b2c;
     --lab-dark-positive-line: #577f65;
@@ -84,6 +88,10 @@
     --lab-accent-hover: LinkText;
     --lab-sidebar: Canvas;
     --lab-focus: Highlight;
+    --lab-nav-muted: CanvasText;
+    --lab-nav-active: Canvas;
+    --lab-nav-line: ButtonText;
+    --lab-nav-accent: LinkText;
 
     /* Component palette overrides follow the selected system colors. */
     --lab-dark-soft: Canvas;

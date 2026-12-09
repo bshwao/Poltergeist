@@ -899,3 +899,32 @@ save/name problem, which remains unresolved rather than assumed fixed.
 The stopped local services were reopened against the same preserved databases.
 The corrected B record is byte-identical to its December 6 receipt. S10 signing,
 broader S11/S12/manual acceptance and live S17–S19 account gates remain open.
+
+## December 8 — concise purple result review
+
+`codex/purple-scenario-review` adds a shared light/dark purple palette and a
+shorter run review after the tester reported repetitive information. Relevant
+outcomes and distinct recorded responses lead the page; raw measurements,
+alternate clocks, diagnostics and inspection tools remain expandable. Display
+values are rounded without changing stored measurements, nulls, evaluation or
+controller behavior. Exact citations open the appropriate drawer with keyboard
+focus and a return action. The printable HTML follows the same hierarchy and
+retains its complete machine-readable snapshot.
+
+All 416 frontend tests, 109 report tests, both production builds, generated
+contracts, 62 local browser cases and three hosted browser cases pass. Two
+pre-existing opt-in browser cases remain skipped. Saved B's compact view passes
+full-page automated accessibility/overflow checks at four widths in light and
+dark appearance; its offline HTML passes at desktop/phone widths and with
+details expanded. The browser and export checks preserve the original B record
+byte for byte and submit no new human experiments. The private standalone
+bundle also verifies 6,338 file hashes, all 235 first-party modules against the
+current source and the new report renderer. This is unsigned private QA, not
+trusted-release or installed visual acceptance.
+
+B14–B21 now retain the tester's actual status/settings/outcome/event/frame and
+HTML/JSON observations. An independent read-only audit checks all 201 telemetry
+frames and 200 decisions. Those observations apply to the earlier display;
+new-summary retesting, CSV/reopen/native variants and the remaining S10–S19
+gates remain open. See [H06](HUMAN_TEST_REPORT.md#h06--repetitive-result-information-and-visual-overload)
+and the [presentation receipt](validation/purple-scenario-review-20261208.json).
