@@ -1413,6 +1413,10 @@
   ],
   "human_acceptance": "NOT RUN for these new engineering runs",
   "private_evidence_directory": "validation-evidence/s16-cross-scenes-20261209",
+  "subsequent_route_fix": {
+    "receipt": "explicit-route-fix-20261210.json",
+    "scope": "Separately verified supplied-route initialization using the original routes and one short baseline run. Historical sensor-policy attempts and their destination-only workaround remain unchanged."
+  },
   "subsequent_response_window_fix": {
     "receipt": "native-response-window-fix-20261209.json",
     "original_native_execution_source_unchanged": true,

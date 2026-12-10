@@ -162,3 +162,11 @@ and original historical registrations remain visible. Subsequent
 uses these unchanged recordings without more CARLA executions. Its runtime
 source change needs fresh environment preparation/registration for future
 inference; it does not rewrite any frozen historical model snapshot.
+
+The later [explicit-route initialization fix](validation/explicit-route-fix-20261210.json)
+validates the original intersection/occluded-pedestrian routes and a one-second
+live baseline regression. It addresses startup progress and overlapping road
+projections without changing policy weights. That baseline check does not
+requalify trained inference, destination completion or safety. Use a fresh
+managed environment/registration for the updated runtime source; retain the
+older frozen environments and their recorded evidence.

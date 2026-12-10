@@ -1,0 +1,222 @@
+{
+  "schema_version": "poltergeist-explicit-route-regression-v1",
+  "date": "2026-12-10",
+  "source_base_commit": "29f58b32634b2a508652ce4e0f0da5725d3b1b5e",
+  "navigation_module_sha256": "98c380c0d4d6fae7426c73ba6e19127f48348c36d68e14946030e0a1402ce118",
+  "scope": "E08 supplied-route initialization and connected-lane validation. Actual supplied routes are retained; no destination-only workaround. This is engineering evidence, not human acceptance, destination completion or trained-policy inference.",
+  "original_failure": {
+    "simulation_id": "681c3674-6128-486a-9e39-9d45d19dc4bf",
+    "retained": true,
+    "measured_initial_progress_past_first_point_m": 0.19999962576295277,
+    "first_rejected_index": 0,
+    "separate_overlapping_projection_indices": {
+      "intersection": 6,
+      "occluded_pedestrian": 14
+    }
+  },
+  "changes": [
+    "Validate the complete original corridor and reverse-connected traversed prefix before trimming startup progress.",
+    "Search directed native waypoint edges through all supplied positions, retaining lane alternatives until later positions disambiguate them.",
+    "Refine native arc distance on curves; never assign a projected lane identity to a coincident reached node.",
+    "Retain both original and projected geometry when CARLA reprojection shifts a centreline; preserve valid caller offsets/elevation and immutable task inputs.",
+    "Keep bounded search, forward-only connectivity, non-driving-lane, elevation, disconnected-crossing, sparse-corridor and approach-curve checks."
+  ],
+  "tests": {
+    "reproduction_before": {
+      "tests": 8,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "6c79970891fcea44afff149eeaf11e9bf56455cd1ac04d4082eeeeff7e3b51f5"
+    },
+    "focused_final": {
+      "tests": 168,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "3b48e93b4e1fb12cc51318bfa0a0ba51b29fba32782bd872cfc27e67cbb94937"
+    },
+    "adapter_runner_regression": {
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "sha256": "81061c9997c1c144d18ea35722e5f0b0d2c4cb5ff277b167def2d00b5baf2cfc"
+    },
+    "existing_optional_skips": "Four unchanged reference-scene cases require cv2, which is absent in the core validation environment. They are skipped, not counted as passes.",
+    "new_cases": 16
+  },
+  "packaged_map": {
+    "opendrive_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+    "checks": [
+      {
+        "case": "intersection",
+        "initial_source": "mapped_spawn",
+        "passed": true,
+        "route_points": 38,
+        "initial_pose": {
+          "position": {
+            "x": -29.7598876953125,
+            "y": 16.60130500793457,
+            "z": 0.5
+          },
+          "rotation": {
+            "pitch_deg": 360.0,
+            "yaw_deg": 180.15919494628906,
+            "roll_deg": 0.0
+          }
+        }
+      },
+      {
+        "case": "intersection",
+        "initial_source": "retained_failed_native_initial_packet",
+        "passed": true,
+        "route_points": 38,
+        "initial_pose": {
+          "position": {
+            "x": -29.95988655090332,
+            "y": 16.600749969482422,
+            "z": 0.48530006408691406
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -179.84078979492188,
+            "roll_deg": 0.0
+          }
+        }
+      },
+      {
+        "case": "occluded_pedestrian",
+        "initial_source": "mapped_spawn",
+        "passed": true,
+        "route_points": 32,
+        "initial_pose": {
+          "position": {
+            "x": -64.64484405517578,
+            "y": 24.471010208129883,
+            "z": 0.5999999642372131
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919798612594604,
+            "roll_deg": 0.0
+          }
+        }
+      },
+      {
+        "case": "occluded_pedestrian",
+        "initial_source": "aim_completed_native_initial_packet",
+        "passed": true,
+        "route_points": 32,
+        "initial_pose": {
+          "position": {
+            "x": -64.44483947753906,
+            "y": 24.47157096862793,
+            "z": 0.5853000283241272
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919795632362366,
+            "roll_deg": 0.0
+          }
+        }
+      },
+      {
+        "case": "occluded_pedestrian",
+        "initial_source": "transfuser_completed_native_initial_packet",
+        "passed": true,
+        "route_points": 32,
+        "initial_pose": {
+          "position": {
+            "x": -64.44483947753906,
+            "y": 24.47157096862793,
+            "z": 0.5853000283241272
+          },
+          "rotation": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.15919795632362366,
+            "roll_deg": 0.0
+          }
+        }
+      }
+    ],
+    "new_simulations": 0
+  },
+  "live_baseline": {
+    "passed": true,
+    "simulation_id": "93cf5636-e116-4cee-8a6e-0fec6cc1ca20",
+    "admitted": 1,
+    "frames": 21,
+    "decisions": 20,
+    "horizontal_ego_endpoint_displacement_m": 2.386913013008615,
+    "unchanged_supplied_route_points": 37,
+    "resolved_route_points": 38,
+    "route_status": "timed_out",
+    "world_restored": true,
+    "wall_seconds": 3.639999999999418,
+    "scope": "Live baseline initialization and a one-second native window; not trained-policy inference, destination completion, safety or human acceptance.",
+    "recorded_route_audit": {
+      "original_route_points": 37,
+      "resolved_route_points": 38,
+      "measured_initial_is_route_start": true,
+      "future_supplied_points_unchanged": true,
+      "destination_unchanged": true
+    },
+    "mode": "carla",
+    "map": "Town10HD_Opt",
+    "quality": "Low",
+    "offscreen": true,
+    "camera_lidar_capture": false,
+    "maximum_admissions": 1,
+    "maximum_simulated_seconds": 1.0,
+    "wall_limit_s": 120,
+    "stored_simulations": 1,
+    "initial_invalid_launch_fixture": {
+      "previous_request": "9456ec3e-378f-4844-8f0b-f2f5b3082036",
+      "stored_simulations": 0,
+      "issues": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "agent"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "baseline"
+        }
+      ],
+      "corrected_field": "Baseline is selected by omitting agent_id; SimulationLaunch has no agent field.",
+      "admission_limit_unchanged": 1
+    },
+    "owned_game_stopped": true,
+    "prior_s13_s15_or_completed_s16_coverage_readmitted": false
+  },
+  "preservation": {
+    "historical_database": {
+      "simulations": {
+        "prior_rows_byte_identical": 43,
+        "current_rows": 46
+      },
+      "optimization_operations": {
+        "prior_rows_byte_identical": 5,
+        "current_rows": 5
+      }
+    },
+    "three_s16_followup_payloads_results_revisions_unchanged": true,
+    "human_b_record_unchanged": true,
+    "validation_storage_separate": true
+  },
+  "retained_probe_results": [
+    "The first local correction passed unit tests but failed the real map: a locally coincident branch later diverges, and curved-lane sampling misses a target by about 2 cm. Full ordered position matching replaces that greedy correction.",
+    "A subsequent projected-only variant passed unit checks but rejected three saved occluded-pedestrian poses. Native centreline reprojection is not perfectly idempotent; both original and normal projected geometry are retained before the final five-map-check pass.",
+    "The initial live probe used an unsupported agent field and received HTTP 422. The fresh database contained zero simulations. The corrected locally validated request selected baseline by omitting agent_id and admitted exactly one execution."
+  ],
+  "limitations": [
+    "One one-second baseline window proves initialization and measured native motion, not destination completion, avoidance, trained perception or safety.",
+    "The original four-attempt S16 sensor-policy batch is closed and unchanged; this is a separate ordinary routing regression.",
+    "Managed environments/registrations remain fingerprinted to their source; prepare a fresh environment before future trained inference.",
+    "The new routing source is not present in the earlier private-cf45ac6a497070f8 package, which remains valid only as built at its recorded source.",
+    "Broader human/hardware, trusted signing/feed/update/rollback, exact checkpoint redistribution permission and live S17-S19 account gates remain open."
+  ],
+  "human_retest": "NOT RUN",
+  "private_evidence_directory": "validation-evidence/explicit-route-regression-20261210"
+}

@@ -12,6 +12,7 @@ from simulator.errors import SimulationError
 from simulator.navigation import RouteTracker, TaskMonitor, finite_local_route, resolve_carla_route
 from simulator.reference_scene import CarlaReferenceScene
 from simulator.test_adapter import TestSimulationAdapter
+from simulator.transforms import from_carla
 
 
 def pose(x=0.0, y=0.0, z=0.0):
@@ -50,12 +51,42 @@ class Point:
         self.s = float(x if s is None else s)
         self.lane_type, self.lane_width = "Driving", 3.5
         self.children = []
+        self.parents = []
+        self.virtual = False
         self.calls = 0
 
     def next(self, distance):
-        assert distance == 2.0
         self.calls += 1
-        return self.children
+        return self._walk(distance, False)
+
+    def previous(self, distance):
+        self.calls += 1
+        return self._walk(distance, True)
+
+    def _walk(self, distance, backwards):
+        result = []
+        for following in self.parents if backwards else self.children:
+            if backwards and not self.virtual and self not in following.children:
+                continue
+            a, b = self.transform.location, following.transform.location
+            length = math.dist((a.x, a.y, a.z), (b.x, b.y, b.z))
+            if length <= 1e-9:
+                continue
+            if distance < length - 1e-6:
+                fraction = distance / length
+                road = self.road_id if backwards else following.road_id
+                x, y = a.x + fraction * (b.x - a.x), a.y + fraction * (b.y - a.y)
+                point = Point(x, y, road=road, s=y if road in {2, 9} else x)
+                point.transform.location.z = a.z + fraction * (b.z - a.z)
+                point.lane_type = following.lane_type
+                point.virtual = True
+                point.parents, point.children = ([following], [self]) if backwards else ([self], [following])
+                result.append(point)
+            elif abs(distance - length) <= 1e-6:
+                result.append(following)
+            else:
+                result.extend(following._walk(distance - length, backwards))
+        return result
 
 
 class RoadMap:
@@ -69,6 +100,9 @@ class RoadMap:
         for a, b in zip(self.branch, self.branch[1:]):
             a.children = [b]
         self.points = self.main + self.branch
+        for point in self.points:
+            for child in point.children:
+                child.parents.append(point)
 
     def get_waypoint(self, location, **kwargs):
         assert kwargs == {"project_to_road": False, "lane_type": "Driving"}
@@ -232,6 +266,128 @@ def test_supplied_route_keeps_directed_initial_approach_around_turn():
     route = resolve_carla_route(road_map, CARLA, task, pose(6))
     assert [(p.position.x, p.position.y) for p in route] == [
         (6.0, 0.0), (8.0, 0.0), (8.0, 2.0), (8.0, 4.0), (8.0, 8.0)]
+
+
+@pytest.mark.parametrize("initial_x,expected_x", [(2, [2, 4, 8]), (6, [6, 8])])
+def test_supplied_route_can_start_before_the_measured_ego(initial_x, expected_x):
+    task = DrivingTask(route=[pose(), pose(4), pose(8)])
+    original = task.model_copy(deep=True)
+    route = resolve_carla_route(RoadMap(), CARLA, task, pose(initial_x))
+    assert [p.position.x for p in route] == expected_x
+    assert all(p.position.y == 0 for p in route)
+    assert task == original
+
+
+@pytest.mark.parametrize("initial_x", [0, 2])
+@pytest.mark.parametrize("lateral,height", [(.5, 0.), (0., .5), (.5, .5)])
+def test_supplied_route_preserves_valid_lane_offsets_and_elevation(initial_x, lateral, height):
+    task = DrivingTask(route=[pose(x, lateral, height) for x in (0, 4, 8)])
+    initial = pose(initial_x, lateral, height)
+    route = resolve_carla_route(RoadMap(), CARLA, task, initial)
+    assert route == [initial, *task.route[1:]]
+
+
+class CrossingMap(RoadMap):
+    """Position projection prefers another road at a coincident crossing."""
+    def __init__(self, *, connected=True, offset_y=0., elevation=0.):
+        super().__init__()
+        self.crossing = [Point(8, offset_y + y, road=9, s=y) for y in (0, 2, 4)]
+        for point in self.crossing:
+            point.transform.location.z = elevation
+            point.transform.rotation.yaw = 90
+        for a, b in zip(self.crossing, self.crossing[1:]):
+            a.children = [b]
+            b.parents.append(a)
+        if not connected:
+            self.main[4].children = [self.main[5]]
+        self.points.extend(self.crossing)
+
+    def get_waypoint(self, location, **kwargs):
+        preferred = next((p for p in self.crossing if math.hypot(
+            p.transform.location.x - location.x, p.transform.location.y - location.y) < .001), None)
+        return preferred if preferred is not None else super().get_waypoint(location, **kwargs)
+
+
+def test_supplied_route_retains_the_reached_lane_at_a_coincident_crossing():
+    road_map = CrossingMap()
+    task = DrivingTask(route=[pose(), pose(4), pose(8), pose(12)])
+    assert resolve_carla_route(road_map, CARLA, task, pose()) == task.route
+    assert all(point.calls == 0 for point in road_map.crossing)
+
+
+def test_later_route_positions_disambiguate_overlapping_connected_branches():
+    road_map = RoadMap()
+    wrong = [Point(6, 0, road=0), Point(8, 0, road=0), Point(10, 1, road=0)]
+    road_map.main[2].children.insert(0, wrong[0])
+    wrong[0].parents = [road_map.main[2]]
+    for a, b in zip(wrong, wrong[1:]):
+        a.children = [b]
+        b.parents = [a]
+    road_map.points.extend(wrong)
+    project = road_map.get_waypoint
+    road_map.get_waypoint = lambda location, **kw: next((p for p in wrong[:2]
+        if abs(p.transform.location.x - location.x) < .001 and abs(location.y) < .001),
+        None) or project(location, **kw)
+    task = DrivingTask(route=[pose(), pose(4), pose(6), pose(8), pose(10), pose(12)])
+    assert resolve_carla_route(road_map, CARLA, task, pose()) == task.route
+    assert wrong[1].calls > 0  # The first locally valid branch is a later dead end.
+
+
+class CurvedPoint:
+    def __init__(self, s):
+        self.road_id, self.section_id, self.lane_id, self.s = 1, 0, -1, s
+        self.lane_type = "Driving"
+        angle = s / 5
+        self.transform = NativeTransform(Location(5 * math.cos(angle), 5 * math.sin(angle)),
+            Rotation(yaw=math.degrees(angle) + 90))
+
+    def next(self, distance):
+        return [CurvedPoint(self.s + distance)] if self.s + distance <= 8 else []
+
+    def previous(self, distance):
+        return [CurvedPoint(self.s - distance)] if self.s - distance >= 0 else []
+
+
+def test_supplied_curve_position_uses_native_arc_distance_without_changing_lanes():
+    target = CurvedPoint(1.9)
+    alias = Point(target.transform.location.x, target.transform.location.y, road=9)
+
+    def project(location, **kwargs):
+        if math.hypot(location.x - alias.transform.location.x, location.y - alias.transform.location.y) < .001:
+            return alias
+        s = 5 * math.atan2(location.y, location.x)
+        return CurvedPoint(s) if 0 <= s <= 8 else None
+
+    task = DrivingTask(route=[from_carla(CurvedPoint(s).transform) for s in (0, 1.9, 3.8)])
+    road_map = NS(get_waypoint=project)
+    assert resolve_carla_route(road_map, CARLA, task, task.route[0]) == task.route
+
+
+def test_coincident_route_point_cannot_transfer_to_a_disconnected_crossing():
+    road_map = CrossingMap(connected=False)
+    task = DrivingTask(route=[pose(), pose(4), pose(8), pose(8, 2), pose(8, 4)])
+    with pytest.raises(SimulationError, match="not reachable"):
+        resolve_carla_route(road_map, CARLA, task, pose())
+
+
+@pytest.mark.parametrize("offset_y,elevation", [(.1, 0.), (0., .1)])
+def test_supplied_route_does_not_treat_nearby_or_stacked_lanes_as_coincident(offset_y, elevation):
+    road_map = CrossingMap(connected=False, offset_y=offset_y, elevation=elevation)
+    task = DrivingTask(route=[pose(), pose(4), pose(8, offset_y, elevation)])
+    with pytest.raises(SimulationError, match="not reachable"):
+        resolve_carla_route(road_map, CARLA, task, pose())
+
+
+def test_initial_route_progress_does_not_hide_an_offroad_prefix():
+    task = DrivingTask(route=[pose(0, 4), pose(4), pose(8)])
+    with pytest.raises(SimulationError, match="outside a driving lane"):
+        resolve_carla_route(RoadMap(), CARLA, task, pose(4))
+
+
+def test_initial_route_progress_does_not_hide_a_backward_prefix():
+    task = DrivingTask(route=[pose(4), pose(), pose(8)])
+    with pytest.raises(SimulationError, match="not reachable"):
+        resolve_carla_route(RoadMap(), CARLA, task, pose(2))
 
 
 def test_stateful_loop_guidance_continues_on_final_leg_at_second_origin():

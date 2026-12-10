@@ -1007,3 +1007,42 @@ a script-path import context; the repository-root launcher restored the same
 database and healthy service. No user data was replaced. These are engineering
 checks; remaining human, signing, checkpoint-distribution and live-account gates
 remain open.
+
+## December 10 — connected explicit routes after startup motion
+
+`codex/connected-explicit-routes` fixes E08 using the original supplied routes,
+not the earlier destination-only workaround. Inspection of the retained native
+initial packet shows that the ego has already rolled about 0.2 m beyond its
+first requested point. Further along the route, overlapping native roads can
+project the same world position onto another lane; a locally plausible branch
+can also diverge later. A single greedy lane choice therefore does not establish
+connectivity through the complete supplied route.
+
+The bounded validator now follows native directed waypoint edges through all
+requested positions, retains alternatives until later positions disambiguate
+them, and refines arc distance on curves. It verifies the complete original
+corridor and reverse-connected startup prefix before beginning guidance at
+measured progress. Valid caller offsets/elevation and immutable task inputs are
+preserved. Rejections for backward/disconnected routes, nearby or stacked lanes,
+non-driving edges and grass shortcuts remain covered. The focused selection
+passes 168 checks, including 16 new cases; adapter/runner checks pass 83 cases
+with four unchanged optional `cv2` cases skipped.
+
+All five packaged CARLA 0.9.16 OpenDRIVE checks pass using the original routes
+and saved initial poses. A separately bounded ordinary baseline regression
+admits exactly one one-second Low/offscreen CARLA run in fresh storage:
+`93cf5636-e116-4cee-8a6e-0fec6cc1ca20`. It completes with 21 telemetry frames,
+20 decisions and 2.387 m horizontal ego endpoint displacement. The original
+37-point recipe is unchanged; resolved guidance begins at the measured pose and
+retains every future supplied point and the destination. World state is restored
+and the owned server is stopped. The prior sensor-policy four-attempt batch and
+S13/S15 operations are not renewed or readmitted. An invalid launch-probe field
+was rejected with HTTP 422 before admission; its zero-record evidence is retained.
+
+The first local correction passed unit checks but failed the real map and was
+replaced before acceptance. Those failed probe results, exact source/record
+hashes, preservation of the 46 prior engineering runs and all remaining human,
+trained-runtime, hardware, signing and external-account limits are recorded in
+the [routing receipt](validation/explicit-route-fix-20261210.json). Fresh managed
+environment preparation is required before future inference against the new
+source; no historical environment or registration was silently repaired.

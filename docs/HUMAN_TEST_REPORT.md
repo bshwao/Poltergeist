@@ -574,12 +574,22 @@ manual retests remain NOT RUN; no new personal PASS is inferred.
   failed during initialization with “Driving task destination is not reachable
   through the bounded forward road network.” One initial telemetry frame and
   two sensor samples were retained; simulated execution duration was zero.
-  Read-only map inspection reproduces a supplied point being mapped onto the
-  perpendicular crossing road. Actor-placement preflight had omitted the full
-  route resolver. The follow-up uses supported destination-only framework
-  routing, verified through that resolver before admission. The original
-  supplied-waypoint limitation remains OPEN; selecting a connected lane using
-  the route's topology/heading needs a separate reliable fix and validation.
+  The retained native initial packet first fails because the car has rolled
+  about 0.2 m beyond the first supplied point. Separate read-only map inspection
+  reproduces later projection onto an overlapping road. Actor-placement
+  preflight had omitted the full route resolver. The original sensor-policy
+  follow-up used destination-only routing; that historical workaround is retained.
+  The December 10 engineering fix validates the complete corridor and traversed
+  prefix, starts guidance at measured progress, and retains alternative connected
+  native lanes until subsequent supplied positions disambiguate them. Original
+  inputs, valid lane offsets/elevation and destination are preserved. Five real
+  packaged-map checks, 168 focused checks and a separate one-second live baseline
+  regression pass. The latter retains all 37 supplied points in the recipe and
+  all future points in resolved guidance; it records 21 frames, 20 decisions and
+  clean world restoration. This fixes the reproduced initialization issue in
+  engineering scope. Human retest: NOT RUN; trained-policy inference is not
+  requalified by that baseline check. See the
+  [routing receipt](validation/explicit-route-fix-20261210.json).
 - **E09 — Medium: complete native response windows appeared truncated.**
   All 18 response channels across the three saved follow-up runs reported an
   incomplete window despite continuous telemetry and complete decision coverage.

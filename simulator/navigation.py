@@ -326,6 +326,132 @@ def _forward_path(start: Any, goal: Any, *, max_expansions: int = 20_000) -> lis
     raise SimulationError("Driving task destination is not reachable through the bounded forward road network")
 
 
+def _position_distance(point: Any, target: Transform) -> float:
+    p, q = point.transform.location, target.position
+    return math.hypot(p.x - q.x, p.y - q.y, p.z - q.z)
+
+
+def _position_matches(point: Any, target: Transform, backwards: bool) -> list[Any]:
+    """Find an exact position through native edges, without projecting its lane ID."""
+    distance = _position_distance(point, target)
+    if distance <= 0.01:
+        return [point]
+    if distance > 2.05:
+        return []
+    step = point.previous if backwards else point.next
+    pending, seen, matches = [(distance, 0)], set(), {}
+    # Refine arc distance rather than assuming that a curved lane's chord is
+    # its arc. Every candidate is returned by CARLA's directed waypoint API.
+    while pending and len(seen) < 16:
+        guess, iteration = pending.pop()
+        key = round(guess, 6)
+        if key in seen or not 1e-6 < guess <= 2.05:
+            continue
+        seen.add(key)
+        for candidate in step(guess):
+            if candidate.lane_type != point.lane_type:
+                continue
+            if _position_distance(candidate, target) <= 0.01:
+                matches[_waypoint_key(candidate)] = candidate
+            elif iteration < 4:
+                t, q = candidate.transform, target.position
+                yaw, pitch = math.radians(t.rotation.yaw), math.radians(t.rotation.pitch)
+                correction = ((q.x - t.location.x) * math.cos(pitch) * math.cos(yaw)
+                    + (q.y - t.location.y) * math.cos(pitch) * math.sin(yaw)
+                    + (q.z - t.location.z) * math.sin(pitch))
+                pending.append((guess + (-correction if backwards else correction), iteration + 1))
+    return list(matches.values())
+
+
+def _position_paths(start: Any, target: Transform, backwards: bool, budget: list[int]) -> list[list[Any]]:
+    """Retain alternative connected lanes when their world positions overlap."""
+    if _position_distance(start, target) <= 0.01:
+        return [[start]]
+    limit = _position_distance(start, target) + 8.0
+    first = _waypoint_key(start)
+    costs, points, parents = {first: 0.0}, {first: start}, {}
+    pending, counter, closed, matches = [(0.0, 0, first)], 0, set(), {}
+    expanded = 0
+    while pending and expanded < 2_000:
+        cost, _, key = heapq.heappop(pending)
+        if key in closed:
+            continue
+        closed.add(key)
+        budget[0] -= 1
+        if budget[0] < 0:
+            raise SimulationError("Driving task route exceeds the bounded waypoint search")
+        expanded += 1
+        current = points[key]
+        for candidate in _position_matches(current, target, backwards):
+            total = cost + _native_distance(current, candidate)
+            identity = _waypoint_key(candidate)
+            if total > limit or identity in matches and matches[identity][0] <= total:
+                continue
+            path, previous = [current], key
+            while previous in parents:
+                previous = parents[previous]
+                path.append(points[previous])
+            path.reverse()
+            if _native_distance(path[-1], candidate) > 1e-6:
+                path.append(candidate)
+            matches[identity] = total, path
+        step = current.previous if backwards else current.next
+        for child in sorted(step(2.0), key=_waypoint_key):
+            if child.lane_type != start.lane_type:
+                continue
+            identity = _waypoint_key(child)
+            distance = _native_distance(current, child)
+            total = cost + distance
+            if distance <= 1e-6 or total > limit or total >= costs.get(identity, math.inf):
+                continue
+            costs[identity], points[identity], parents[identity] = total, child, key
+            counter += 1
+            heapq.heappush(pending, (total, counter, identity))
+    return [path for _, path in matches.values()]
+
+
+def _match_positions(start: Any, route: list[Transform], *, backwards: bool = False,
+                     originals: list[Transform] | None = None) -> list[list[Any]]:
+    # Do not commit to one lane at an overlapping junction. A later supplied
+    # position disambiguates which connected continuation actually fits.
+    first = (0, _waypoint_key(start))
+    points, costs, parents = {first: start}, {first: 0.0}, {}
+    pending, counter, closed, budget = [(0.0, 0, first)], 0, set(), [max(20_000, len(route) * 16)]
+    while pending:
+        cost, _, state = heapq.heappop(pending)
+        if state in closed:
+            continue
+        closed.add(state)
+        budget[0] -= 1
+        if budget[0] < 0:
+            raise SimulationError("Driving task route exceeds the bounded waypoint search")
+        index, _ = state
+        if index == len(route):
+            paths = []
+            while state in parents:
+                state, path = parents[state]
+                paths.append(path)
+            return list(reversed(paths))
+        targets = [route[index]]
+        if originals is not None and math.dist(
+                tuple(getattr(originals[index].position, axis) for axis in ("x", "y", "z")),
+                tuple(getattr(route[index].position, axis) for axis in ("x", "y", "z"))) > 1e-6:
+            # Native centreline poses can shift when projected again. Keep the
+            # original geometry as well as the normal projection used for
+            # valid caller-supplied lane offsets and elevation.
+            targets.insert(0, originals[index])
+        for target in targets:
+            for path in _position_paths(points[state], target, backwards, budget):
+                following = (index + 1, _waypoint_key(path[-1]))
+                total = cost + sum(_native_distance(a, b) for a, b in zip(path, path[1:]))
+                if total >= costs.get(following, math.inf):
+                    continue
+                costs[following], points[following], parents[following] = total, path[-1], (state, path)
+                counter += 1
+                heapq.heappush(pending, (total, counter, following))
+    raise SimulationError("Driving task route is not reachable through the bounded forward road network")
+
+
 def resolve_carla_route(map_: Any, carla: Any, task, initial: Transform) -> list[Transform]:
     """Validate task positions and resolve only explicitly requested guidance."""
     destination = _map_point(map_, carla, task.destination, "destination")
@@ -352,23 +478,31 @@ def resolve_carla_route(map_: Any, carla: Any, task, initial: Transform) -> list
         if _distance(route[-1], task.destination) > task.completion_radius_m or abs(
                 route[-1].position.z - task.destination.position.z) > task.completion_height_tolerance_m:
             raise SimulationError("Driving task route must end at its destination")
-        previous = start
-        approach = [initial.model_copy(deep=True)]
-        for index, point in enumerate(route):
-            mapped = _map_point(map_, carla, point, f"route point {index}")
-            if _native_distance(previous, mapped) > 0.01:
-                path = _forward_path(previous, mapped, max_expansions=2_000)
-                if sum(_native_distance(a, b) for a, b in zip(path, path[1:])) > (
-                        _native_distance(previous, mapped) + 8.0):
-                    raise SimulationError("Driving task route contains a disconnected shortcut")
-                if index == 0:
-                    approach.extend(from_carla(item.transform) for item in path[1:-1])
-            previous = mapped
-        # A sparse straight segment must not cut across grass between valid
-        # endpoints. Validate its corridor as well as directed connectivity.
+        # Validate the entire requested corridor, including any prefix already
+        # traversed during initial physics settling. Clipping must not hide an
+        # off-road point or a shortcut across grass.
+        mapped_route = [from_carla(_map_point(map_, carla, point, f"route point {index}").transform)
+                        for index, point in enumerate(route)]
         for a, b in zip(route, route[1:]):
             for step in range(1, max(1, math.ceil(_distance(a, b) / 2.0))):
                 _map_point(map_, carla, _lerp(a, b, step / math.ceil(_distance(a, b) / 2.0)), "route segment")
+        projected = _projection(route, initial, height_tolerance=2.0, max_progress_m=8.0)
+        if projected is not None and projected[0] <= 0.25 and projected[1] > 1e-6:
+            _, _, index, fraction, _ = projected
+            current = _lerp(route[index], route[index + 1], fraction)
+            # The skipped prefix must itself be forward-connected. Then begin
+            # guidance at measured progress, rather than steering back to spawn.
+            mapped_current = from_carla(_map_point(map_, carla, current, "route progress").transform)
+            _match_positions(start, [mapped_current, *reversed(mapped_route[:index + 1])], backwards=True,
+                originals=[current, *reversed(route[:index + 1])])
+            route = [current, *route[index + 1:]]
+            mapped_route = [mapped_current, *mapped_route[index + 1:]]
+        # Preserve the caller's valid lane offsets/elevation in guidance. Only
+        # native connectivity uses their projected geometry, as before; the
+        # projected road identity must not switch lanes at overlapping roads.
+        paths = _match_positions(start, mapped_route, originals=route)
+        approach = [initial.model_copy(deep=True)]
+        approach.extend(from_carla(item.transform) for item in paths[0][1:-1])
         # The first supplied point may lie a few metres ahead beyond a turn.
         # Retain the directed approach rather than steering across its chord.
         merged = []
