@@ -1046,3 +1046,35 @@ trained-runtime, hardware, signing and external-account limits are recorded in
 the [routing receipt](validation/explicit-route-fix-20261210.json). Fresh managed
 environment preparation is required before future inference against the new
 source; no historical environment or registration was silently repaired.
+
+## December 10 — current acceptance guide and saved native review
+
+`codex/native-review-acceptance-guide` corrects a contradictory statement in the
+manual model checklist: AIM uses front RGB, while the trained TransFuser model
+uses RGB and LiDAR. Each selected model needs its own preparation and inputs;
+managed CUDA remains unavailable. New checks must respect separately reviewed
+limits rather than readmitting completed native plans.
+
+The human report now leads with the current application-code checkpoint,
+`08b90a7`, whose branch and main workflows both passed all five jobs. Its fresh
+private portable build verifies 6,338 shipped files and 235 first-party modules,
+passes five native-map route checks, and reproduces 18 saved response channels.
+A new frozen managed TransFuser environment completes a three-decision synthetic
+fixture with two learned predictions, consistent JSON/CSV/HTML exports and
+result reopening. That fixture does not establish native driving or human
+acceptance. The installed older QA copies and historical model environments are
+preserved; source pulls do not update them.
+
+The saved native review workspace is reopened on ports 5175/8011, separately
+from the assisted A/B workspace on 5174/8001. A read-only isolated browser check
+renders the completed two-case twelve-run comparison and the original
+121-frame native candidate. All 46 earlier run rows and five operation rows are
+unchanged, queues remain idle, providers are disabled and CARLA automatic
+startup is off. No new simulation, provider call or manual observation was
+created. The first probe's capitalization assumption was corrected against the
+exact frozen registration labels in a separate retained probe.
+
+The [current checkpoint](validation/current-review-checkpoint-20261210.json)
+records these boundaries, package fingerprints and remaining signing/feed,
+personal/hardware, checkpoint-permission and live-account gates. No milestone
+is declared fully accepted by this documentation update.

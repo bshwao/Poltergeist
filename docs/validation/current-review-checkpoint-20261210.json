@@ -1,0 +1,103 @@
+{
+  "schema_version": "poltergeist-current-review-checkpoint-v1",
+  "checked_at": "2026-12-10T04:49:19.124422+00:00",
+  "application_code_commit": "08b90a785ea5e40fe7cce57812aff5bc5985f912",
+  "application_workflows": [
+    {
+      "run_id": 48468087253,
+      "branch": "codex/connected-explicit-routes",
+      "successful_jobs": 5,
+      "url": "https://github.com/bshwao/Poltergeist/actions/runs/48468087253"
+    },
+    {
+      "run_id": 48471017437,
+      "branch": "main",
+      "successful_jobs": 5,
+      "url": "https://github.com/bshwao/Poltergeist/actions/runs/48471017437"
+    }
+  ],
+  "workspaces": {
+    "assisted_synthetic": "http://localhost:5174/#overview",
+    "saved_native_comparison": "http://localhost:5175/#lab/suite-run/97d512f2-8505-4e9c-a7f0-190c33bc3ff2",
+    "saved_native_run": "http://localhost:5175/#simulations/1033955b-efe0-4003-9682-2a01296909dc"
+  },
+  "saved_review": {
+    "pages": [
+      {
+        "url": "http://127.0.0.1:5175/#lab/suite-run/97d512f2-8505-4e9c-a7f0-190c33bc3ff2",
+        "completed": true,
+        "bothCasesVisible": true,
+        "frozenModelNamesVisible": true
+      },
+      {
+        "url": "http://127.0.0.1:5175/#simulations/1033955b-efe0-4003-9682-2a01296909dc",
+        "completed": true,
+        "mode": "carla",
+        "telemetryFrames": 121
+      }
+    ],
+    "queue_idle": true,
+    "browser_errors": [],
+    "writes": 0,
+    "unchanged_records": {
+      "simulations": 46,
+      "optimization_operations": 5
+    },
+    "providers": {
+      "8001/assistant": {
+        "enabled": false,
+        "configured": false
+      },
+      "8001/github": {
+        "enabled": false,
+        "configured": false
+      },
+      "8011/assistant": {
+        "enabled": false,
+        "configured": false
+      },
+      "8011/github": {
+        "enabled": false,
+        "configured": false
+      }
+    },
+    "carla_auto_start": false
+  },
+  "current_private_portable": {
+    "source_commit": "08b90a785ea5e40fe7cce57812aff5bc5985f912",
+    "manifest_sha256": "aa46d9b1198991d0c065a1f9aeaff91f3f1c56711794c7e428db6510bce59d89",
+    "archive_sha256": "c8748f62b58aeb51c3805478a8547d463511f0df4bcfb39c285788a5126e013b",
+    "shipped_files_verified": 6338,
+    "first_party_modules": 235,
+    "native_map_cases": 5,
+    "saved_native_response_channels": 18,
+    "trained_synthetic_fixture": {
+      "run_id": "b57f8393-a123-450b-aeb3-7a7cec266dc1",
+      "decisions": 3,
+      "real_model_predictions": 2,
+      "input_source": "deterministic_fixture",
+      "reopened_same_result": true
+    },
+    "private_unsigned": true,
+    "ready_sha256": "c819fcc531b9fb76c4bd6c10852f865b8b10f77b57a86222c8cd24acdcc2fa4a"
+  },
+  "checklist_correction": "AIM uses front RGB; trained TransFuser uses RGB and LiDAR. Neither managed model offers CUDA. Model-specific preparation, inputs and separate new-run limits are explicit.",
+  "retained_probe_correction": "The first read-only browser probe expected display-name capitalization AIM/TransFuser. Stored names are S15 aim-camera-v1 and S15 transfuser-fusion-v2. The corrected separate probe verifies those exact frozen labels; application code was unchanged.",
+  "new_native_executions": 0,
+  "completed_native_plans_readmitted": false,
+  "new_manual_observations": 0,
+  "remaining_gates": {
+    "release_publishers": [],
+    "update_feed": null,
+    "public_checkpoint_redistribution_permission": "unconfirmed",
+    "first_time_tester_and_remaining_personal_hardware_workflows": "not verified",
+    "live_s17_s19_accounts": "not set up per owner; no substitute credentials used"
+  },
+  "evidence": {
+    "browser_sha256": "06fca59828279d63fa8041d88c70ccb9f164498e9097142f9d4fb1253f10510b",
+    "preservation_sha256": "245a33ee1ceb27e33eab615484bbc9da62b27be2a82f7ce80d9b68e86bd158a8",
+    "private_package_closure_sha256": "90471b670aa9ec4902c3e38310341f24e561d84770c23ca496b93f80132f5246"
+  },
+  "full_acceptance_complete": false,
+  "scope": "Documentation correction, restored saved-evidence availability and current private package qualification. Historical observations retain their scope. No new human, signed-release, native driving or live-provider acceptance claim."
+}

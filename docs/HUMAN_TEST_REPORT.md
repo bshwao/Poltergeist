@@ -4,6 +4,38 @@ Session opened November 2, 2026. **Acceptance is in progress; release readiness
 is not established.** Manual results below come only from the tester's explicit
 answers. Automated and source-inspection evidence are recorded separately.
 
+## Current review checkpoint — December 10
+
+The latest application-code checkpoint is `08b90a7`, merged to main after all
+five branch and all five main workflow jobs passed. It includes the native
+response-window and supplied-route startup fixes. A fresh private portable build
+matches all 235 shipped first-party Python modules, passes five native-map route
+checks and reproduces 18 response channels from the unchanged saved runs. Its
+fresh frozen TransFuser environment passes a separate three-decision synthetic
+sensor fixture, with two learned predictions and JSON/CSV/HTML exports. These
+are engineering results, not additional manual passes or native driving trials.
+The receipts remain under `validation-evidence/explicit-route-package-20261210/`.
+
+- The assisted A/B workspace remains at <http://localhost:5174/#overview>, using
+  the same preserved acceptance database and API on port 8001.
+- The saved native comparison is available separately at
+  <http://localhost:5175/#lab/suite-run/97d512f2-8505-4e9c-a7f0-190c33bc3ff2>,
+  using the retained engineering database and API on port 8011. Opening it does
+  not launch CARLA or repeat any trial. Providers and automatic CARLA startup
+  are disabled in this review service.
+- Pulling source does not update an installed Companion. The current private
+  portable build is at
+  `validation-evidence/explicit-route-package-20261210/portable/Poltergeist-S1-windows-x64`.
+  Its model fixture profile is engineering evidence, not the clean first-time
+  tester profile. Use a separate prepared acceptance profile for manual checks.
+- Trusted signing/feed/update/rollback, remaining personal accessibility and
+  workflow observations, a first-time Guided lab tester, independent hardware
+  acceptance and live S17–S19 accounts remain open. Checkpoint redistribution
+  permission remains unconfirmed; weights have not been published.
+
+The following initial-environment section is historical. Later dated observations
+retain their original scope; this checkpoint does not replace them.
+
 ## Application and preserved data
 
 - Source: GitHub `main` at `a6f1044dad81028dcc33eaa8d1c5931995bb830c`, checked

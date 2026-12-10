@@ -301,7 +301,7 @@ core journey and report its result before continuing.
 | K — evidence review | In a finalized run click **Analyze recorded evidence** under **Evidence Analyst**, inspect a cited frame, then **Download evidence analysis**. | Every claimed observation points to stored evidence; missing coverage and unverified hypotheses remain explicit. Agent diagnostics do not become claimed internal reasoning. |
 | L — regression review | In G2/G3, use two prepared frozen registrations in reference order, collect four matched pairs (seeds `106, 107`, repetitions `2`), then **Regression Agent → Review version regression**. | The default policy requires at least three observed pairs. Only observed compatible pairs support a verdict. Insufficient evidence should remain inconclusive; no new execution starts merely from reviewing. |
 
-### M — managed camera and Hugging Face controls — NOT RUN
+### M — managed camera, sensor fusion and Hugging Face controls — NOT RUN
 
 The current source also includes **TransFuser RGB + LiDAR (CPU)**. Use a verified
 current QA bundle/source build for that check; an older installed Companion is
@@ -331,11 +331,16 @@ separate acceptance profile; never remove an existing user's model environment.
    inspect the next-step guidance. **Install / resume AI** prepares the supported
    CPU environment and pinned weights; downloading weights alone must not claim
    inference readiness. Record actual installation/readiness messages and errors.
-2. Once prerequisites pass, a separate rendered CARLA run needs the documented
-   front-camera calibration, framework driving task and `0.05` s timestep.
-   Record its run ID, delivered input, controls, measured motion and deadlines.
-   Synthetic fixtures cannot establish camera perception. Trained LiDAR and
-   managed CUDA are not delivered by this integration.
+2. Once prerequisites pass, an **AIM camera** check uses the documented front
+   RGB calibration, framework driving task and `0.05` s timestep. For the trained
+   fusion check, select **TransFuser RGB + LiDAR (CPU)** and prepare/enable that
+   selected model separately; its rendered CARLA run needs the released RGB and
+   64-channel LiDAR rig in the [policy guide](transfuser-policy.md). AIM does not
+   use LiDAR; TransFuser uses both sensors. Managed CUDA remains unavailable.
+   Review a new run's settings and limits before execution; do not readmit the
+   completed S13/S15 operations or exhausted S16 batch. Record its run ID,
+   delivered inputs, controls, measured motion and deadlines. Synthetic fixtures
+   cannot establish native camera or LiDAR perception.
 3. Select **PlanT 2.0**, then **Check pinned source**. Inspect the immutable
    revision, declared size/hash/license and any actionable network error. A
    source check must not claim saved weights or successful inference.
