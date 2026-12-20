@@ -52,7 +52,9 @@ export function ReportDownloads({ simulationId, active = true }: { simulationId:
   const cancel = () => { request.current?.abort(); request.current = null; if (timer.current !== null) clearTimeout(timer.current); timer.current = null; setState({ id: simulationId, busy: false, message: "Report download cancelled." }); };
   return <section className="panel report-downloads" aria-labelledby={`${id}-heading`}>
     <div className="panel-header"><div><p className="eyebrow">TAKE THE EVIDENCE WITH YOU</p><h2 id={`${id}-heading`}>Export this run</h2></div></div>
-    <div className="form-section"><p>Download the summary or the complete recorded evidence.</p>
+    <div className="form-section"><p>Read the report in HTML or explore individual fields in CSV. {telemetry
+      ? "Only the JSON report includes all recorded telemetry frames."
+      : "For every recorded telemetry frame, enable telemetry in the JSON export options."}</p>
       <details className="export-options"><summary>Export options and contents</summary>
       <p className="field-hint">Reports include the recorded recipe, agent/version identity, input provenance, safety metrics, settings and failure reports. Unknown observations stay unknown.</p>
       <label className="checkbox-field"><input type="checkbox" checked={telemetry} disabled={busy || !active} onChange={event => setTelemetry(event.target.checked)} />Include finalized telemetry in the JSON report</label>

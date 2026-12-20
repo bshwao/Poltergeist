@@ -231,6 +231,16 @@ relevant to the scenario. This is new S11 usability work. Existing B14–B21
 observations apply to the presentation reviewed before those changes; the
 updated summary and evidence navigation require their own human retest.
 
+**Engineering follow-up on December 20, 2026.** In an isolated Edge session
+at 390 px, keyboard activation downloaded the corrected pedestrian run's CSV
+and JSON and a reload showed the completed run with 201 frames. All 917 CSV
+rows matched the corresponding JSON fields after accounting for the separate
+generation times and JSON-only telemetry option. All 201 JSON frames matched
+the two saved telemetry pages. The exported record matched the preserved
+December 6 record. The export panel now explains how to include the frames.
+The first reload probe selected a hidden history link. A second check verified
+the visible run name and outcome. Manual CSV and reopen checks remain open.
+
 The pictured corrected run is the manual review target:
 `52bedabb-2bcc-4715-bf39-ab8bac1fd87f`. The API also contains matching completed
 run `494f7eae-3b3e-443b-99f3-2520b2350d5f`, created about 12 seconds earlier.

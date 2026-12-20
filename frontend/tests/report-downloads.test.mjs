@@ -16,11 +16,13 @@ test("run exports request full telemetry only after the user selects it for JSON
   act(() => { view = TestRenderer.create(React.createElement(ReportDownloads, { simulationId: id })); });
   t.after(() => act(() => view.unmount()));
   const links = () => view.root.findAllByType("a");
+  assert.match(text(view.root), /enable telemetry in the JSON export options/);
   assert.equal(links().length, 3);
   assert.ok(links().every(link => link.props.download === true && link.props.href.includes(`/reports/simulations/${id}?format=`)));
   assert.ok(links().every(link => !link.props.href.includes("include_telemetry")));
   assert.ok(links().every(link => link.props.href.endsWith("&include_behavior=true")));
   act(() => view.root.findAllByType("input")[0].props.onChange({ target: { checked: true } }));
+  assert.match(text(view.root), /Only the JSON report includes all recorded telemetry frames/);
   assert.match(links()[0].props.href, /format=json&include_telemetry=true&include_behavior=true$/);
   assert.match(links()[1].props.href, /format=csv&include_behavior=true$/);
   assert.match(links()[2].props.href, /format=html&include_behavior=true$/);
