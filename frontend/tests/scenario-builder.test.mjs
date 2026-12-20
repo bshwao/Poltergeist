@@ -261,7 +261,7 @@ test("a bound recipe duration edit requires regeneration and JSON validation res
   assert.equal(JSON.parse(jsonDraft()).duration_s, 90, "The existing JSON is kept until regeneration");
   assert.equal(button("Update saved recipe").props.disabled, true);
   assert.match(text(renderer.root), /Form changed/);
-  await click("Validate JSON");
+  await click("Discard form edits and validate JSON");
   assert.equal(field("scenario-duration").props.value, "90");
   assert.equal(button("Update saved recipe").props.disabled, true, "Validation restored the unchanged saved recipe");
   const edited = { ...JSON.parse(jsonDraft()), duration_s: 135 };
@@ -269,6 +269,27 @@ test("a bound recipe duration edit requires regeneration and JSON validation res
   await click("Validate JSON");
   assert.equal(field("scenario-duration").props.value, "135");
   assert.equal(button("Update saved recipe").props.disabled, false);
+});
+
+test("pending form edits cannot be silently overwritten by ordinary JSON validation", async () => {
+  await mount();
+  await openAndLoad();
+  await edit("scenario-seed", "102");
+  await edit("scenario-duration", "10");
+  await edit("parameter-ego_speed_mps", "8");
+  await edit("recipe-name", "Verified crossing");
+  assert.equal(renderer.root.findAllByType("button").some(node => text(node) === "Validate JSON"), false);
+  assert.equal(button("Regenerate from form").props.form, "scenario-parameters");
+  assert.equal(button("Discard form edits and validate JSON").props["aria-describedby"], "parameter-choice");
+  assert.equal(button("Save a copy").props.disabled, true);
+  assert.equal(JSON.parse(jsonDraft()).seed, 47);
+  api.generateScenario = async input => ({ ...templateRecipe, seed: input.seed, duration_s: input.duration_s,
+    parameters: input.parameters, actors: [{ ...templateRecipe.actors[0], speed_mps: input.parameters.ego_speed_mps }, templateRecipe.actors[1]] });
+  await generate();
+  await click("Validate JSON");
+  const draft = JSON.parse(jsonDraft());
+  assert.deepEqual([draft.name, draft.seed, draft.duration_s, draft.actors[0].speed_mps], ["Verified crossing", 102, 10, 8]);
+  assert.equal(button("Save a copy").props.disabled, false);
 });
 
 test("custom recipe duration edits update JSON and require validation, with invalid input kept out of requests", async () => {

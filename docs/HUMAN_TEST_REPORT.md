@@ -408,6 +408,15 @@ recovery and live CARLA human retests remain pending.
   `c29cdab7-dfbf-44b5-a093-80b353685d1e` is named HUMAN-B Pedestrian seed102 but
   records seed 0, duration 30 s and initial ego speed 12 m/s. The subsequent
   corrected run is retained separately. Neither name alone proves its inputs.
+- **December 20 follow-up:** In isolated storage, generating the pedestrian
+  defaults, changing the form to seed 102, 10 s and 8 m/s, then validating
+  the earlier JSON restored seed 0 and 30 s. This reproduces one path to
+  the mismatch. The original user's sequence remains unknown.
+  Pending edits now offer **Regenerate from form** or **Discard form edits
+  and validate JSON**. A 390 px Edge check verified both paths. Keyboard
+  regeneration kept 102 / 10 / 8 through validation, copying and reopening,
+  with the source recipe unchanged. No simulation ran during the check.
+  Manual retest remains open.
 - **Engineering reproduction:** Validate a recipe whose name includes seed102
   while its actual seed/duration/ego speed remain 0 / 30 / 12. Before the fix,
   the launch area and acceptance receipt did not expose those three values.

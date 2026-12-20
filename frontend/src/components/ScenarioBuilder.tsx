@@ -297,6 +297,7 @@ export function ScenarioBuilder({ templates, active = true, registryRevision = 0
     {fieldErrors.duration_s && <span id="duration-error" className="field-error">{fieldErrors.duration_s}</span>}
   </div>;
   const isCurrent = !formChanged && recipeStatus !== "edited";
+  const pendingParameters = formChanged && selected !== undefined;
   const statusLabel = busy === "generate" ? "Generating…" : busy === "validate" ? "Validating…" : formChanged ? "Form changed" : recipeStatus === "validated" ? "Recipe validated" : recipeStatus === "generated" ? "Generated" : recipeStatus === "edited" ? "Draft · needs validation" : "Template preview";
   let invalidAssigned = Boolean(fieldErrors.duration_s);
 
@@ -340,7 +341,7 @@ export function ScenarioBuilder({ templates, active = true, registryRevision = 0
       </section>
 
       <div className="builder-grid">
-        {selected ? <form className="panel builder-form" onSubmit={generate} noValidate aria-busy={busy === "generate"}>
+        {selected ? <form id="scenario-parameters" className="panel builder-form" onSubmit={generate} noValidate aria-busy={busy === "generate"}>
           <div className="panel-header"><div><p className="eyebrow">02 / Configure the recipe</p><h2>Parameters</h2></div><button className="button text-button" type="button" onClick={() => { editForm(); setValues(parameterDefaults(selected.parameters)); setSeed("0"); setDuration(String(selected.scenario.duration_s)); }}>Reset defaults</button></div>
           <p className="muted">Set the values for this experiment. The same template, seed, and values produce the same recipe. CARLA selects a suitable road layout when the run starts.</p>
           <div className="scenario-run-fields"><div className="field seed-field">
@@ -371,16 +372,25 @@ export function ScenarioBuilder({ templates, active = true, registryRevision = 0
 
         <section className="panel recipe-panel" aria-labelledby="recipe-heading">
           <div className="panel-header"><div><p className="eyebrow">03 / Inspect & validate</p><h2 id="recipe-heading">Recipe preview</h2></div><span className={`badge ${busy ? "badge-neutral" : recipeStatus === "validated" && !formChanged ? "badge-success" : formChanged || recipeStatus === "edited" ? "badge-warning" : "badge-neutral"}`} role="status">{statusLabel}</span></div>
-          <div className="recipe-title"><strong>{summary.name}</strong><span className="muted">{recipe ? !isCurrent ? "Last normalized recipe" : "Normalized recipe" : "Bundled template"}</span></div>
+          <div className="recipe-title"><strong>{summary.name}</strong><span className="muted">{recipe ? !isCurrent ? "Last normalized recipe" : "Normalized recipe" : "Bundled template"} · Seed {summary.seed}</span></div>
           <div className="field recipe-name-field"><label htmlFor="recipe-name">Recipe name</label><input id="recipe-name" type="text" value={typeof parsedDraft.recipe?.name === "string" ? parsedDraft.recipe.name : ""} disabled={!parsedDraft.recipe} placeholder="Generate or load a recipe" onChange={(event) => { if (!parsedDraft.recipe) return; invalidate(); setEditor(JSON.stringify({ ...parsedDraft.recipe, name: event.target.value }, null, 2)); setRecipeStatus("edited"); setEditorError(null); }} /><span className="field-hint">Changing the name requires validation again.</span></div>
           <dl className="recipe-facts"><div><dt>Map</dt><dd>{summary.map}</dd></div><div><dt>Duration</dt><dd>{summary.duration_s} s</dd></div><div><dt>Time step</dt><dd>{summary.fixed_delta_seconds} s</dd></div><div><dt>Actors / events</dt><dd>{summary.actors.length} / {summary.events.length}</dd></div></dl>
           <div className="actor-list" aria-label="Actors in the last normalized recipe">{summary.actors.map((actor, index) => <div className="actor-row" key={actor.id ?? index}><span className={`actor-dot ${actor.type === "ego_vehicle" ? "ego" : ""}`} aria-hidden="true" /><span>{actor.id ?? actor.type}<small>{readableName(actor.type)}</small></span><strong>{actor.speed_mps} <small>m/s</small></strong></div>)}</div>
-          {formChanged && <p className="notice warning-notice">Parameters changed. Regenerate to apply them, or validate the JSON to keep that recipe and restore its parameter values.</p>}
           <div className="editor-heading"><label htmlFor="scenario-json" className="field-label">Full recipe JSON</label><span className="muted">Editable</span></div>
           <textarea id="scenario-json" className="editor json-editor" value={editor} spellCheck={false} aria-invalid={Boolean(editorError)} aria-describedby={`recipe-json-help${editorError ? " recipe-json-error" : ""}`} placeholder="Generate a recipe or paste a complete scenario JSON object." onChange={(event) => { invalidate(); setEditor(event.target.value); setRecipeStatus("edited"); setEditorError(null); }} />
           <p id="recipe-json-help" className="field-hint">Validation checks recipe structure and normalizes actor IDs. Map placement is checked by the simulation adapter.</p>
           {editorError && <p id="recipe-json-error" className="field-error" role="alert">{editorError}</p>}
-          <div className="form-actions"><button className="button secondary" type="button" onClick={validate} disabled={!editor.trim() || busy === "validate" || (!selected && Boolean(fieldErrors.duration_s))}>{busy === "validate" ? "Validating…" : "Validate JSON"}</button><span className="muted" aria-live="polite">{recipeStatus === "validated" ? "The current JSON passed recipe validation." : "JSON edits require validation."}</span></div>
+          {pendingParameters && <p id="parameter-choice" className="notice warning-notice" role="status">
+            Form edits are pending. Regenerating replaces the JSON with the form settings. Using the JSON restores its settings in the form.
+          </p>}
+          <div className="form-actions">
+            {pendingParameters && <button className="button primary" type="submit" form="scenario-parameters" aria-describedby="parameter-choice" disabled={busy !== null}>Regenerate from form</button>}
+            <button className="button secondary" type="button" onClick={validate} aria-describedby={pendingParameters ? "parameter-choice" : undefined}
+              disabled={!editor.trim() || busy !== null || (!selected && Boolean(fieldErrors.duration_s))}>
+              {busy === "validate" ? "Validating…" : pendingParameters ? "Discard form edits and validate JSON" : "Validate JSON"}
+            </button>
+            {!pendingParameters && <span className="muted" aria-live="polite">{recipeStatus === "validated" ? "The current JSON passed recipe validation." : "JSON edits require validation."}</span>}
+          </div>
         </section>
       </div>
       <div aria-live="polite" aria-atomic="true">{failure && <section className="notice error-notice" role="alert"><strong>Recipe request failed</strong><p>{failure.message}</p>{failure.issues.length > 0 && <ul>{failure.issues.map((issue, index) => <li key={`${issue.path}-${index}`}><code>{issue.path || "recipe"}</code>: {issue.message}</li>)}</ul>}<p>Review the fields or JSON, then try the request again.</p></section>}</div>
