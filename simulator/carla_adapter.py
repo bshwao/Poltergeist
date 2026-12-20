@@ -14,6 +14,7 @@ from .protocols import ActorCommand, DrivingObservation, SensorSample, Simulatio
 from .rule_monitor import RuleMonitor
 from .sensor_manager import SensorManager
 from .spectator import position_spectator
+from .transforms import to_carla
 from .world_manager import WorldManager
 
 
@@ -114,7 +115,10 @@ class CarlaSimulationAdapter:
         before = self.world.get_snapshot()
         # Prime temporal rule checks before the initialization tick; otherwise
         # the first recorded frame can never have signal-crossing coverage.
-        self.rules.observe(before.frame, 0.0)
+        # CARLA returns an origin placeholder for newly spawned actors until
+        # the first tick. Use the accepted spawn for the start of that interval.
+        self.rules.observe(before.frame, 0.0, spawn_transform=to_carla(
+            self.actor_manager.resolved_spawns[self.ego_id], self.carla))
         # Actors and attached periodic sensors need one initialization tick.
         self.world.tick()
         snapshot = self.world.get_snapshot()

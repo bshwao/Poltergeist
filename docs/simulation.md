@@ -287,6 +287,14 @@ APIs, unreadable map state, ambiguous transitions, or an unknown prior entry lea
 the affected family unchecked. This is a project detector definition, not a
 regulatory driving assessment.
 
+Before the initialization tick, the rule monitor uses the accepted ego spawn
+pose to locate the vehicle and reads the live traffic signals. CARLA can still
+return a placeholder pose at the origin for a new actor. Starting with the
+first recorded frame, the monitor uses the live actor pose. The pre-tick
+sample adds no telemetry frame. A missing lane or unstable signal can still
+leave the first red-light check unavailable. Earlier recordings keep their
+original coverage.
+
 `rule_checks` explicitly lists observed families; known violations can remain
 present under partial coverage. The evaluator does not interpret unavailable
 checks as compliance. See [contracts](data-contracts.md) and

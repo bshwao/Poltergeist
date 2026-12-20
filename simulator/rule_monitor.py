@@ -102,7 +102,9 @@ class RuleMonitor:
             event_id=f"rule:{self.actor_id}:{rule.value}:{source}:{frame}", details=details,
         )
 
-    def observe(self, frame: int, time_s: float) -> tuple[list[TrafficViolation], list[TrafficRule]]:
+    def observe(self, frame: int, time_s: float, *, spawn_transform: Any = None) -> tuple[list[TrafficViolation], list[TrafficRule]]:
+        if spawn_transform is not None and self._last_frame is not None:
+            raise ValueError("The accepted spawn transform is only valid before the first tick")
         if self._last_frame is not None and frame <= self._last_frame:
             raise ValueError("Rule observations require increasing frame numbers")
         if not isfinite(time_s) or time_s < 0 or (
@@ -113,7 +115,7 @@ class RuleMonitor:
         events: list[TrafficViolation] = []
         checked: list[TrafficRule] = []
         try:
-            transform = self.ego.get_transform()
+            transform = self.ego.get_transform() if spawn_transform is None else spawn_transform
             location = transform.location
             position = _xyz(location)
             velocity = _xyz(self.ego.get_velocity())

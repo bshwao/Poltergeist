@@ -78,7 +78,8 @@ def setup_adapter(monkeypatch):
             assert kwargs["actor_id"] == "driver"
             assert kwargs["speeding_tolerance_mps"] == 1.0
             self.previous = None
-        def observe(self, frame, time_s):
+        def observe(self, frame, time_s, *, spawn_transform=None):
+            assert (spawn_transform is not None) == (self.previous is None)
             if self.previous is not None:
                 assert time_s > self.previous
             self.previous = time_s

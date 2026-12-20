@@ -508,6 +508,18 @@ observed severity pairs because comparisons require complete coverage.
 The zero change in contact counts therefore cannot establish equal severity.
 These checks add no human acceptance verdict.
 
+**Separate startup check on December 20.** On CARLA 0.9.16, Town10HD_Opt,
+Low graphics, spawn index 0, the pre-tick ego handle returned the origin
+while the accepted spawn was near (−64.64, 24.47) m. The original monitor
+found no lane or prior signals. With the accepted pose it found lane −1
+on road 296 and 15 signals. The first recorded frame then included the
+red-light check. The first short baseline test's output writer failed after
+execution. A second 0.1 s check (seed 301, run
+`4e997f51-9404-4e05-a6b7-b1ac0cb04c7a`) confirmed all five rule families on
+frames 15898–15900. The world returned to asynchronous mode and no test
+actors remained. This checks startup coverage for one spawn, without
+replaying the comparison or changing any earlier result.
+
 This is a separate engineering-results workspace on source `be11f1d`, served at
 `http://localhost:5175` with API `http://127.0.0.1:8011` and preserved storage
 `validation-evidence/s10-s19-20261105/data`. It does not replace the earlier

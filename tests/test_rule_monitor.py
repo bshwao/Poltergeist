@@ -178,6 +178,30 @@ def test_speeding_threshold_uses_evaluator_settings():
     assert monitor.observe(1, 0.0)[0] == []
 
 
+def test_spawn_pose_replaces_pre_tick_origin_only_and_detects_first_crossing():
+    ego = Ego()
+    ego.pose = Pose(vector(0, 0))
+    monitor = RuleMonitor(World([Light()]), ego, CARLA)
+    initial = Pose(vector(-3))
+    assert TrafficRule.RED_LIGHT not in monitor.observe(10, 0, spawn_transform=initial)[1]
+    ego.pose = Pose(vector(-1))
+    with pytest.raises(ValueError, match="first tick"):
+        monitor.observe(11, .05, spawn_transform=initial)
+    events, checked = monitor.observe(11, .05)
+    assert TrafficRule.RED_LIGHT in checked
+    assert [event.rule for event in events] == [TrafficRule.RED_LIGHT]
+
+
+def test_spawn_pose_does_not_invent_signal_coverage_when_map_is_missing():
+    world = World([Light()])
+    world.map_missing = True
+    monitor = RuleMonitor(world, Ego(), CARLA)
+    monitor.observe(10, 0, spawn_transform=Pose(vector(-3)))
+    world.map_missing = False
+    events, checked = monitor.observe(11, .05)
+    assert events == [] and TrafficRule.RED_LIGHT not in checked
+
+
 def test_waiting_at_red_does_not_report_crossing_and_front_crossing_does():
     light, ego = Light(), Ego()
     monitor = RuleMonitor(World([light]), ego, CARLA)
