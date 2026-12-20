@@ -244,8 +244,30 @@ test("telemetry finding opens final measured packet even when it has no decision
   const calls = []; api.getTelemetry = async (id, query) => { calls.push(query); return telemetry(query); };
   const view = await mount(t, MetricsChart, { focus: { frame: 123, token: 1 } });
   assert.match(text(view.root), /Opened supporting telemetry at native frame 123/); assert.match(text(view.root), /123 \/ 1.150 s/);
-  assert.ok(calls.some(q => q.offset === 23 && q.limit === 200));
-  await click(view, "Previous frames"); assert.match(text(view.root), /100 \/ 0.000 s/);
+  assert.ok(calls.some(q => q.offset === 0 && q.limit === 200));
+  assert.equal(button(view, "Previous frames").props.disabled, true);
+  assert.equal(button(view, "Next frames").props.disabled, true);
+});
+
+test("evidence selection keeps page boundaries and selects by position for sparse frame IDs", async t => {
+  const frames = Array.from({ length: 201 }, (_, i) => ({ ...fixture.telemetry[0], frame: 100 + 2 * i, time_s: i / 20 }));
+  api.getTelemetry = async (_, { offset, limit }) => ({ offset, limit, total: frames.length, frames: frames.slice(offset, offset + limit) });
+  const view = await mount(t, MetricsChart, { focus: { frame: 180, token: 1 } });
+  assert.match(text(view.root), /Frames 1–200 of 201/);
+  assert.match(text(view.root), /180 \/ 2.000 s/);
+  assert.equal(button(view, "Next frames").props.disabled, false);
+  await click(view, "Next frames");
+  assert.match(text(view.root), /Frames 201–201 of 201/);
+  assert.match(text(view.root), /500 \/ 10.000 s/);
+  await click(view, "Previous frames");
+  assert.match(text(view.root), /100 \/ 0.000 s/);
+});
+
+test("a changed telemetry page cannot substitute a nearby frame after lookup", async t => {
+  api.getTelemetry = async (_, query) => query.limit === 1 ? telemetry(query) : telemetry({ offset: 1 });
+  const view = await mount(t, MetricsChart, { focus: { frame: 112, token: 1 } });
+  assert.match(text(view.root), /Could not confirm telemetry at frame 112/);
+  assert.equal(view.root.findAllByType("input").length, 0);
 });
 
 test("missing telemetry target has an explicit unavailable state", async t => {

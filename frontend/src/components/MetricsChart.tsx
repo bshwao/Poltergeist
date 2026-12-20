@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { api, ApiError } from "../services/api";
 import type { TelemetryPage } from "../types/generated";
@@ -125,19 +125,24 @@ export function MetricsChart({ simulationId, active = true, maxSampleGapS, focus
     const deadline = setTimeout(() => request.abort(), 30_000);
     setLoading(true); setError(null);
     void (async () => {
-      let start = offset;
+      let start = offset, selection = 0;
       if (target) {
         const index = await locateFrame(target.frame, async at => {
           const data = await api.getTelemetry(simulationId, { offset: at, limit: 1 }, { signal: request.signal });
           return { total: data.total, items: data.frames };
         }, request.signal);
         if (index === null) throw new ApiError(`No measured telemetry exists at frame ${target.frame}. No nearby frame has been substituted.`);
-        start = index;
+        // Keep the same page boundaries as ordinary Previous/Next navigation.
+        selection = index % PAGE_SIZE;
+        start = index - selection;
       }
       if (request.signal.aborted) return;
       const data = await api.getTelemetry(simulationId, { limit: PAGE_SIZE, offset: start }, { signal: request.signal });
       if (!current || request.signal.aborted) return;
-      setPage({ id: simulationId, token: target?.token, data }); setSelected(0); setLoading(false);
+      if (target && data.frames[selection]?.frame !== target.frame) {
+        throw new ApiError(`Could not confirm telemetry at frame ${target.frame}. No nearby frame has been substituted.`);
+      }
+      setPage({ id: simulationId, token: target?.token, data }); setSelected(selection); setLoading(false);
     })().catch(cause => {
       if (!current) return;
       setPage(null); setError(request.signal.aborted ? "Telemetry request timed out. Retry when the API is available." : cause instanceof ApiError ? cause.message : "Could not load this telemetry page."); setLoading(false);
@@ -146,7 +151,24 @@ export function MetricsChart({ simulationId, active = true, maxSampleGapS, focus
   }, [simulationId, offset, active, retry, target?.token, target?.frame]);
 
   const data = page?.id === simulationId && page.token === target?.token && (target || page.data.offset === offset) ? page.data : null;
-  const move = (next: number) => { setDismissedFocus(focus?.token ?? null); setOffset(next); };
+  const inspector = useRef<HTMLInputElement>(null);
+  const pendingPage = useRef<{ id: string; offset: number } | null>(null);
+  const move = (next: number) => {
+    pendingPage.current = { id: simulationId, offset: next };
+    setDismissedFocus(focus?.token ?? null); setOffset(next);
+  };
+  useEffect(() => {
+    const pending = pendingPage.current;
+    if (!pending) return;
+    if (!active || target || pending.id !== simulationId || error) {
+      pendingPage.current = null;
+    } else if (data?.offset === pending.offset && !loading) {
+      pendingPage.current = null;
+      // Disabling the paging button drops focus. Respect users who moved on.
+      const input = inspector.current;
+      if (input && input.ownerDocument.activeElement === input.ownerDocument.body) input.focus();
+    }
+  }, [active, data, error, loading, simulationId, target]);
   const points = useMemo(() => telemetryPoints(data?.frames ?? []), [data]);
   const sample = data?.frames[selected];
   const point = points[selected];
@@ -165,7 +187,7 @@ export function MetricsChart({ simulationId, active = true, maxSampleGapS, focus
         <p className="muted">Speed is the measured velocity magnitude. Deceleration projects measured acceleration against the direction of travel and is unknown at rest or when either vector is missing. Aggregate braking metrics may also use adjacent velocities and recorded scoring settings.</p>
         {sample && point && <div className="telemetry-inspector">
           <div className="field"><label htmlFor={`${prefix}-frame`}>Inspect frame on this page</label><input id={`${prefix}-frame`} type="range" min="0" max={data.frames.length - 1} value={selected}
-            aria-valuetext={`Frame ${sample.frame} at ${measurement(sample.time_s, 3)} seconds`}
+            ref={inspector} aria-valuetext={`Frame ${sample.frame} at ${measurement(sample.time_s, 3)} seconds`}
             onChange={event => setSelected(Number(event.target.value))} /></div>
           <dl className="frame-values"><div><dt>Frame / time</dt><dd>{sample.frame} / {measurement(sample.time_s, 3)} s</dd></div><div><dt>Speed</dt><dd>{measurement(point.speed, 3)} {point.speed === null ? "" : "m/s"}</dd></div><div><dt>Deceleration</dt><dd>{measurement(point.deceleration, 3)} {point.deceleration === null ? "" : "m/s²"}</dd></div><div><dt>Throttle / brake / steer</dt><dd>{measurement(sample.control.throttle, 2)} / {measurement(sample.control.brake, 2)} / {measurement(sample.control.steer, 2)}</dd></div><div><dt>Collision / rule events</dt><dd>{sample.collisions === null ? "Unknown" : sample.collisions.length} / {sample.traffic_violations === null ? "Unknown" : sample.traffic_violations.length}</dd></div></dl>
         </div>}
