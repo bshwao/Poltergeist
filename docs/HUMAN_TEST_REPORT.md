@@ -491,6 +491,23 @@ CSV/reopen PASS.
 
 ### November 5–6 human S15 comparison and native evidence checks
 
+**December 20 engineering follow-up.** A read-only check of all twelve
+saved trials matched 48 frame-linked Analyst references and 42 replay
+highlights to their telemetry times. All twelve braking peaks matched the
+velocity and acceleration projections after applying each saved stopped-speed
+threshold. In wet dusk seed 103, AIM frame 845477 contributes 19.764 m/s².
+Frame 845478 projects to 24.001 m/s² at 0.006 m/s, below the 0.1 m/s
+stopped threshold, so its scored deceleration is zero. A 390 px keyboard
+check confirmed the inspector explains this and identifies the missing
+red-light check on frame 845448. No new simulation was submitted.
+
+Every run lacked the red-light check on its first frame. The six clear
+runs recorded zero contact episodes and no severity score. Each wet-dusk
+run recorded one contact episode and a score of 100. Both cases had zero
+observed severity pairs because comparisons require complete coverage.
+The zero change in contact counts therefore cannot establish equal severity.
+These checks add no human acceptance verdict.
+
 This is a separate engineering-results workspace on source `be11f1d`, served at
 `http://localhost:5175` with API `http://127.0.0.1:8011` and preserved storage
 `validation-evidence/s10-s19-20261105/data`. It does not replace the earlier

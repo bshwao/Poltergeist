@@ -1,13 +1,26 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { api, ApiError } from "../services/api";
-import type { TelemetryPage } from "../types/generated";
+import type { TelemetryFrame, TelemetryPage, TrafficRule } from "../types/generated";
 import { measurement, seriesSegments, telemetryPoints } from "./visual-data";
 import type { TelemetryPoint } from "./visual-data";
 import { locateFrame } from "./evidence-navigation";
 import type { EvidenceFocus } from "./evidence-navigation";
 
 const PAGE_SIZE = 200;
+
+const ruleNames: Record<TrafficRule, string> = {
+  red_light: "red lights", stop_sign: "stop signs", speeding: "speeding", wrong_way: "wrong-way driving", sidewalk: "sidewalk driving",
+};
+
+function ruleGap(frame: TelemetryFrame) {
+  if (frame.traffic_violations === null) return "Rule observations unavailable.";
+  const checked = frame.rule_checks;
+  if (!checked) return null; // Older recordings use a full event feed.
+  if (!checked.length) return "No traffic rules checked on this frame.";
+  const missing = (Object.keys(ruleNames) as TrafficRule[]).filter(rule => !checked.includes(rule));
+  return missing.length ? `Unchecked on this frame: ${missing.map(rule => ruleNames[rule]).join(", ")}.` : null;
+}
 
 function SeriesChart({ points, metric, label, unit, maxSampleGapS }: { points: TelemetryPoint[]; metric: "speed" | "deceleration"; label: string; unit: string; maxSampleGapS?: number }) {
   const title = useId();
@@ -104,7 +117,7 @@ function SeriesChart({ points, metric, label, unit, maxSampleGapS }: { points: T
   </div>;
 }
 
-export function MetricsChart({ simulationId, active = true, maxSampleGapS, focus }: { simulationId: string; active?: boolean; maxSampleGapS?: number; focus?: EvidenceFocus }) {
+export function MetricsChart({ simulationId, active = true, maxSampleGapS, stoppedSpeedMps, focus }: { simulationId: string; active?: boolean; maxSampleGapS?: number; stoppedSpeedMps?: number; focus?: EvidenceFocus }) {
   const prefix = useId();
   const [offset, setOffset] = useState(0);
   const [page, setPage] = useState<{ id: string; token?: number; data: TelemetryPage } | null>(null);
@@ -172,6 +185,9 @@ export function MetricsChart({ simulationId, active = true, maxSampleGapS, focus
   const points = useMemo(() => telemetryPoints(data?.frames ?? []), [data]);
   const sample = data?.frames[selected];
   const point = points[selected];
+  const gap = sample && ruleGap(sample);
+  const stopped = stoppedSpeedMps !== undefined && point?.speed != null && point.speed <= stoppedSpeedMps
+    && point.deceleration != null && point.deceleration > 0;
   return <section className="panel metrics-chart" aria-label="Telemetry charts" aria-busy={loading}>
     <div className="panel-header"><div><p className="eyebrow">FINALIZED TELEMETRY</p><h2>Measured motion</h2>
       <p>Pages of up to {PAGE_SIZE} frames. Charts show this page, not a downsampled full run. Hover over a graph to see a point’s coordinates.</p></div></div>
@@ -188,8 +204,13 @@ export function MetricsChart({ simulationId, active = true, maxSampleGapS, focus
         {sample && point && <div className="telemetry-inspector">
           <div className="field"><label htmlFor={`${prefix}-frame`}>Inspect frame on this page</label><input id={`${prefix}-frame`} type="range" min="0" max={data.frames.length - 1} value={selected}
             ref={inspector} aria-valuetext={`Frame ${sample.frame} at ${measurement(sample.time_s, 3)} seconds`}
+            aria-describedby={gap || stopped ? `${prefix}-context` : undefined}
             onChange={event => setSelected(Number(event.target.value))} /></div>
           <dl className="frame-values"><div><dt>Frame / time</dt><dd>{sample.frame} / {measurement(sample.time_s, 3)} s</dd></div><div><dt>Speed</dt><dd>{measurement(point.speed, 3)} {point.speed === null ? "" : "m/s"}</dd></div><div><dt>Deceleration</dt><dd>{measurement(point.deceleration, 3)} {point.deceleration === null ? "" : "m/s²"}</dd></div><div><dt>Throttle / brake / steer</dt><dd>{measurement(sample.control.throttle, 2)} / {measurement(sample.control.brake, 2)} / {measurement(sample.control.steer, 2)}</dd></div><div><dt>Collision / rule events</dt><dd>{sample.collisions === null ? "Unknown" : sample.collisions.length} / {sample.traffic_violations === null ? "Unknown" : sample.traffic_violations.length}</dd></div></dl>
+          {(gap || stopped) && <div id={`${prefix}-context`} className="field-hint">
+            {gap && <p>{gap}</p>}
+            {stopped && <p>At or below {stoppedSpeedMps} m/s, this run counts the vehicle as stopped. The chart shows the raw projection. The braking score uses 0 m/s² for this frame.</p>}
+          </div>}
         </div>}
       </>}
       <div className="chart-controls"><button className="button secondary small" disabled={!active || loading || !data || data.offset === 0} onClick={() => move(Math.max(0, data!.offset - PAGE_SIZE))}>Previous frames</button>

@@ -159,7 +159,7 @@ test("recorded CARLA contacts remain reviewable while severity coverage is unkno
   const contacts = rows.find(row => text(row).includes("Contact episodes"));
   assert.match(text(severity), /0 \/ 3.*Unavailable.*Inconclusive/);
   assert.match(text(contacts), /3 \/ 3.*Worsening pattern observed/);
-  assert.match(text(view.toJSON()), /Unchecked channels remain unknown; severity needs complete safety coverage/);
+  assert.match(text(view.toJSON()), /Unchecked channels remain unknown.*Severity comparisons require complete safety coverage for both runs/);
   assert.match(text(view.toJSON()), /Unavailable selected measurements: severity/);
 });
 

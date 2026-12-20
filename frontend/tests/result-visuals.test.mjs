@@ -119,6 +119,33 @@ test("frame scrubber reports unknown measurements instead of fabricated zeros", 
   const inspector = view.root.findByProps({ className: "telemetry-inspector" });
   assert.match(text(inspector), /SpeedUnknown/); assert.match(text(inspector), /Collision \/ rule eventsUnknown \/ 0/);
 });
+test("frame context distinguishes unchecked rules and a stopped-speed projection from scored braking", async t => {
+  const frames = [["speeding", "sidewalk", "wrong_way", "stop_sign"], [], null, ["speeding", "sidewalk", "wrong_way", "stop_sign", "red_light"]]
+    .map((checks, i) => ({ ...frame(i, i / 20, i ? 1 : .006), rule_checks: checks }));
+  frames[0].ego.acceleration_mps2 = { x: -24, y: 0, z: 0 };
+  frames.push({ ...frames[2], frame: 4, time_s: .2, traffic_violations: null });
+  api.getTelemetry = async () => ({ offset: 0, total: frames.length, limit: 200, frames });
+  const view = setup(t, MetricsChart, { simulationId: ID, stoppedSpeedMps: .1 });
+  await act(async () => {});
+  const slider = () => view.root.findByProps({ type: "range" });
+  const select = value => act(() => slider().props.onChange({ target: { value } }));
+  assert.match(text(view.root), /24.000 m\/s²/);
+  assert.match(text(view.root), /Unchecked on this frame: red lights/);
+  assert.match(text(view.root), /At or below 0.1 m\/s.*uses 0 m\/s²/);
+  assert.ok(slider().props["aria-describedby"]);
+  select(1);
+  assert.match(text(view.root), /No traffic rules checked/);
+  for (const i of [2, 3]) {
+    select(i);
+    assert.equal(slider().props["aria-describedby"], undefined);
+  }
+  select(4);
+  assert.match(text(view.root), /Rule observations unavailable/);
+  await act(async () => view.update(React.createElement(MetricsChart, { simulationId: ID })));
+  select(0);
+  assert.doesNotMatch(text(view.root), /counts the vehicle as stopped/);
+});
+
 test("a recorded time-gap limit splits otherwise contiguous plotted observations", async t => {
   api.getTelemetry = async () => ({ offset: 0, limit: 200, total: 3, frames: [frame(1, 0, 4), frame(2, 0.1, 3), frame(3, 2, 2)] });
   const view = setup(t, MetricsChart, { simulationId: ID, maxSampleGapS: 0.5 }); await act(async () => {});
