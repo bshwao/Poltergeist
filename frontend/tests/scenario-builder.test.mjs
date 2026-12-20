@@ -351,6 +351,30 @@ test("loading over a dirty workspace requires an explicit choice and Keep curren
   assert.match(text(renderer.root), /Revision 7 · Saved/);
 });
 
+test("a renamed copy shows its validated settings and replaces stale save confirmations", async () => {
+  await mount();
+  await openAndLoad();
+  const panel = () => text(renderer.root.findByProps({ className: "panel save-panel" }));
+  api.updateScenario = async (_, scenario) => ({ ...source, revision: 4, scenario });
+  await editNameAndValidate("Original crossing");
+  await click("Update saved recipe");
+  assert.match(panel(), /Saved “Original crossing” at revision 4/);
+  await edit("scenario-seed", "102");
+  assert.doesNotMatch(panel(), /Saved “Original crossing” at revision 4/);
+  api.generateScenario = async input => ({ ...source.scenario, seed: input.seed });
+  await generate();
+  await editNameAndValidate("Verified crossing");
+  assert.match(panel(), /Verified crossing.+Seed 102/);
+  assert.match(panel(), /Original crossing/);
+  api.createScenario = async scenario => ({ ...source, id: copyId, revision: 1, scenario });
+  await click("Save a copy");
+  assert.match(panel(), /Saved a separate copy “Verified crossing” at revision 1/);
+  assert.match(panel(), new RegExp(copyId));
+  assert.doesNotMatch(panel(), /Original crossing/);
+  await edit("recipe-name", "Another edit");
+  assert.doesNotMatch(panel(), /Saved a separate copy/);
+});
+
 test("a revision conflict preserves validated JSON and offers a separate copy using the exact draft", async () => {
   await mount();
   await openAndLoad();

@@ -322,7 +322,7 @@ code, pre, .json-editor { font-family: "Cascadia Code", "SFMono-Regular", Consol
 .recipe-name-field { margin: 21px 24px 0; }
 .custom-recipe-panel > p { padding: 24px; font-size: 12px; color: var(--muted); }
 .save-panel, .launch-panel { margin-top: 24px; }
-.save-content { padding: 22px 24px 0; font-size: 12px; }
+.save-content { padding: 22px 24px 0; font-size: 12px; overflow-wrap: anywhere; }
 .save-content > code { display: block; overflow-wrap: anywhere; font-size: 12px; margin: 0 0 12px; color: var(--muted); }
 .save-panel .form-actions .primary { margin-left: 0; }
 .save-panel .notice p { margin-top: 0; }

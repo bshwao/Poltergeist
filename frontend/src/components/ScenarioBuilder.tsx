@@ -72,6 +72,7 @@ export function ScenarioBuilder({ templates, active = true, registryRevision = 0
   }
 
   function invalidate() {
+    setSaveNotice(previous => previous?.error ? previous : null);
     serial.current += 1;
     activeRequest.current?.abort();
     activeRequest.current = null;
@@ -187,7 +188,8 @@ export function ScenarioBuilder({ templates, active = true, registryRevision = 0
       associate(result.record);
       if (result.replaceDraft) { acceptRecipe(persisted.scenario, "validated"); syncForm(persisted.scenario); }
       setLibraryVersion((value) => value + 1);
-      setSaveNotice({ error: false, message: `Saved “${persisted.scenario.name}” at revision ${persisted.revision}.${result.replaceDraft ? "" : " Your newer workspace edits are preserved."}` });
+      const action = kind === "create" && source ? "Saved a separate copy" : "Saved";
+      setSaveNotice({ error: false, message: `${action} “${persisted.scenario.name}” at revision ${persisted.revision}.${result.replaceDraft ? "" : " Your newer workspace edits are preserved."}` });
     } catch (error) {
       if (!mounted.current) return;
       const failure = describeFailure(error);
@@ -383,7 +385,15 @@ export function ScenarioBuilder({ templates, active = true, registryRevision = 0
       </div>
       <div aria-live="polite" aria-atomic="true">{failure && <section className="notice error-notice" role="alert"><strong>Recipe request failed</strong><p>{failure.message}</p>{failure.issues.length > 0 && <ul>{failure.issues.map((issue, index) => <li key={`${issue.path}-${index}`}><code>{issue.path || "recipe"}</code>: {issue.message}</li>)}</ul>}<p>Review the fields or JSON, then try the request again.</p></section>}</div>
       <section className="panel save-panel" aria-labelledby="save-heading"><div className="panel-header"><div><p className="eyebrow">KEEP YOUR RECIPE</p><h2 id="save-heading">{savedRecord ? "Update saved scenario" : "Save to your library"}</h2></div><span className="badge badge-neutral">{savedRecord ? `Revision ${savedRecord.revision}${dirty ? " · Unsaved edits" : " · Saved"}` : "New draft"}</span></div>
-        <div className="save-content"><p>{savedRecord ? `Editing “${savedRecord.scenario.name}”. Updates check its saved revision.` : "Save a validated recipe so you can load it again later."}</p>{savedRecord && <code>{savedRecord.id}</code>}<p className="muted">{ready ? "The current recipe is validated and ready to save." : "Validate the current JSON before saving or launching."}</p></div>
+        <div className="save-content">
+          {ready && recipe
+            ? <p><strong>{recipe.name}</strong> · Seed {recipe.seed} · {recipe.duration_s} s · {recipe.map}</p>
+            : <p className="muted">{formChanged && selected ? "Regenerate the recipe to apply your parameter changes before validation." : "Validate the current JSON before saving or launching."}</p>}
+          {savedRecord && <>
+            {dirty && <p>Update “{savedRecord.scenario.name}” or save a copy to keep the original.</p>}
+            <code>{savedRecord.id}</code>
+          </>}
+        </div>
         {saveNotice && <div className={`notice ${saveNotice.error ? "error-notice" : "success-notice"}`} role={saveNotice.error ? "alert" : "status"}><p>{saveNotice.message}</p>{saveNotice.conflictId && <button className="button secondary small" type="button" onClick={() => void loadSaved(saveNotice.conflictId!)} disabled={saving}>Load latest revision</button>}</div>}
         <div className="form-actions"><button className="button primary" type="button" disabled={!ready || saving || Boolean(savedRecord) && !dirty} onClick={() => void save(savedRecord ? "update" : "create")}>{saving ? "Saving…" : savedRecord ? "Update saved recipe" : "Save new recipe"}</button>{savedRecord && <button className="button secondary" type="button" disabled={!ready || saving} onClick={() => void save("create")}>Save a copy</button>}</div>
       </section>
