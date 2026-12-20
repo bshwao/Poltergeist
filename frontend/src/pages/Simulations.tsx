@@ -77,23 +77,27 @@ export function Simulations({ active, selectedId, focusFrame }: { active: boolea
   </div>;
 }
 
+type EvidenceOrigin = "behavior finding" | "Evidence Analyst" | "motion highlights" | "run overview";
+
 export function RunDetail({ id, active, initialFrame }: { id: string; active: boolean; initialFrame?: number }) {
-  const [focus, setFocus] = useState<(EvidenceFocus & { source: "decisions" | "telemetry" }) | null>(null);
+  const [focus, setFocus] = useState<(EvidenceFocus & { origin: EvidenceOrigin; source: "decisions" | "telemetry" }) | null>(null);
   const [motionOpen, setMotionOpen] = useState(false);
   const [decisionsOpen, setDecisionsOpen] = useState(false);
   const [inspectionOpen, setInspectionOpen] = useState(false);
+  const overview = useRef<HTMLHeadingElement>(null);
   const findingButton = useRef<HTMLElement | null>(null);
   const showElement = (element: HTMLElement | null) => {
     const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     element?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     element?.focus({ preventScroll: true });
   };
-  const inspect = (source: "decisions" | "telemetry", frame: number) => {
+  const inspect = (source: "decisions" | "telemetry", frame: number, origin: EvidenceOrigin = "behavior finding") => {
     setInspectionOpen(true);
     if (source === "decisions") setDecisionsOpen(true); else setMotionOpen(true);
-    setFocus(current => ({ source, frame, token: (current?.token ?? 0) + 1 }));
+    setFocus(current => ({ source, frame, origin, token: (current?.token ?? 0) + 1 }));
     if (typeof document !== "undefined") {
-      findingButton.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      findingButton.current = origin !== "run overview" && document.activeElement instanceof HTMLElement
+        && document.activeElement !== document.body ? document.activeElement : null;
     }
   };
   useEffect(() => {
@@ -102,7 +106,11 @@ export function RunDetail({ id, active, initialFrame }: { id: string; active: bo
     }
   }, [active, id, focus]);
   const returnToFinding = () => {
-    if (typeof document !== "undefined") showElement(findingButton.current?.isConnected ? findingButton.current : document.getElementById(`behavior-${id}`));
+    if (typeof document === "undefined") return;
+    const source = findingButton.current;
+    if (source?.isConnected && !source.closest?.("details:not([open])")) showElement(source);
+    else if (focus?.origin === "behavior finding") showElement(document.getElementById(`behavior-${id}`));
+    else showElement(overview.current);
   };
   const state = useSimulation(id, active);
   const { record, progress } = state;
@@ -114,17 +122,21 @@ export function RunDetail({ id, active, initialFrame }: { id: string; active: bo
   const error = progress?.error ?? simulation?.error;
   const openedFrame = useRef<string | null>(null);
   useEffect(() => {
+    if (!active || initialFrame === undefined) {
+      openedFrame.current = null;
+      return;
+    }
     const key = `${id}/${initialFrame}`;
-    if (active && record?.result && initialFrame !== undefined && openedFrame.current !== key) {
+    if (record?.result && openedFrame.current !== key) {
       openedFrame.current = key;
-      inspect("telemetry", initialFrame);
+      inspect("telemetry", initialFrame, "run overview");
     }
   }, [active, id, initialFrame, record?.result]);
   const queuePosition = progress ? progress.queue_position : record?.job?.queue_position;
 
   return <section className="run-detail" aria-label="Selected simulation">
     <div className="panel">
-      <div className="panel-header"><div><p className="eyebrow">SELECTED RUN</p><h2>{simulation?.scenario.name ?? "Loading simulation"}</h2></div><button type="button" className="button secondary small" disabled={state.loading} onClick={state.refresh}>Refresh run</button></div>
+      <div className="panel-header"><div><p className="eyebrow">SELECTED RUN</p><h2 ref={overview} tabIndex={-1}>{simulation?.scenario.name ?? "Loading simulation"}</h2></div><button type="button" className="button secondary small" disabled={state.loading} onClick={state.refresh}>Refresh run</button></div>
       <div className="detail-content">{!terminal && <code className="record-id">{id}</code>}
         {state.loading && <p role="status">Refreshing run…</p>}
         {state.error && <p className="notice error-notice" role="alert">{state.error}{record ? " Displaying the last confirmed observation." : ""}</p>}
@@ -153,13 +165,13 @@ export function RunDetail({ id, active, initialFrame }: { id: string; active: bo
       <ReportDownloads simulationId={id} active={active} />
       <details className="review-disclosure inspection-tools" open={inspectionOpen} onToggle={event => setInspectionOpen(event.currentTarget.open)}><summary>Explore recorded evidence</summary><div className="inspection-tools-content">
       <details className="review-disclosure" open={decisionsOpen} onToggle={event => setDecisionsOpen(event.currentTarget.open)}><summary>Inspect inputs and controls</summary>
-      <div id={`evidence-${id}-decisions`} tabIndex={-1} className="evidence-destination">{focus?.source === "decisions" && <button type="button" className="button secondary small evidence-return" onClick={returnToFinding}>Return to behavior finding</button>}<DecisionTimeline key={id} simulationId={id} active={active && inspectionOpen && decisionsOpen} focus={focus?.source === "decisions" ? focus : undefined} /></div>
+      <div id={`evidence-${id}-decisions`} tabIndex={-1} className="evidence-destination">{focus?.source === "decisions" && <button type="button" className="button secondary small evidence-return" onClick={returnToFinding}>Return to {focus.origin}</button>}<DecisionTimeline key={id} simulationId={id} active={active && inspectionOpen && decisionsOpen} focus={focus?.source === "decisions" ? focus : undefined} /></div>
       </details>
       <details className="review-disclosure" open={motionOpen} onToggle={event => setMotionOpen(event.currentTarget.open)}><summary>Inspect measured motion</summary>
-      <div id={`evidence-${id}-telemetry`} tabIndex={-1} className="evidence-destination">{focus?.source === "telemetry" && <button type="button" className="button secondary small evidence-return" onClick={returnToFinding}>Return to behavior finding</button>}<MetricsChart simulationId={id} active={active && inspectionOpen && motionOpen} focus={focus?.source === "telemetry" ? focus : undefined} maxSampleGapS={record.result.metrics.evaluation_settings?.max_sample_gap_s ?? (record.result.runtime?.fixed_delta_seconds ?? record.result.simulation.scenario.fixed_delta_seconds) * 1.5} /></div>
+      <div id={`evidence-${id}-telemetry`} tabIndex={-1} className="evidence-destination">{focus?.source === "telemetry" && <button type="button" className="button secondary small evidence-return" onClick={returnToFinding}>Return to {focus.origin}</button>}<MetricsChart simulationId={id} active={active && inspectionOpen && motionOpen} focus={focus?.source === "telemetry" ? focus : undefined} maxSampleGapS={record.result.metrics.evaluation_settings?.max_sample_gap_s ?? (record.result.runtime?.fixed_delta_seconds ?? record.result.simulation.scenario.fixed_delta_seconds) * 1.5} /></div>
       </details>
-      <details className="review-disclosure"><summary>Motion highlights</summary><ReplayHighlightsPanel simulationId={id} active={active && inspectionOpen} inspect={frame => inspect("telemetry", frame)} /></details>
-      <details className="review-disclosure"><summary>Evidence Analyst</summary><EvidenceAnalystPanel key={`analysis-${id}`} simulationId={id} active={active && inspectionOpen} inspect={(frame, source) => inspect(source === "control_audit" ? "decisions" : "telemetry", frame)} /></details>
+      <details className="review-disclosure"><summary>Motion highlights</summary><ReplayHighlightsPanel simulationId={id} active={active && inspectionOpen} inspect={frame => inspect("telemetry", frame, "motion highlights")} /></details>
+      <details className="review-disclosure"><summary>Evidence Analyst</summary><EvidenceAnalystPanel key={`analysis-${id}`} simulationId={id} active={active && inspectionOpen} inspect={(frame, source) => inspect(source === "control_audit" ? "decisions" : "telemetry", frame, "Evidence Analyst")} /></details>
       <details className="review-disclosure"><summary>Recordings and artifacts</summary>
       <SimulationViewer result={record.result} active={active && inspectionOpen} />
       </details>

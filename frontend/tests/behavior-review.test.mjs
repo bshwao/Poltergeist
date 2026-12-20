@@ -323,6 +323,26 @@ test("run detail wires analysis links to both real evidence components", async t
   await click(view, "Inspect decision frame 103"); assert.match(text(view.root), /Opened supporting decision input at native frame 103/);
 });
 
+test("revisiting a frame link after leaving it restores the exact frame after scrubbing", async t => {
+  const simulation = { id: ID, status: "completed", mode: "test", agent: "custom", progress: 1,
+    scenario: { name: "Frame link", seed: 0, map: "Town03", duration_s: 1.2, fixed_delta_seconds: .05, actors: [], events: [] } };
+  api.getSimulation = async () => ({ simulation, revision: 1, job: null, result: { simulation, metrics: fixture.analysis.stored_safety_metrics,
+    measured_duration_s: 1.15, telemetry_frames: 24, artifacts: [], runtime: null } });
+  api.getBehaviorAnalysis = async () => clone();
+  api.getTelemetry = async (_, query) => telemetry(query);
+  const props = { id: ID, active: true, initialFrame: 112 };
+  const view = await mount(t, RunDetail, props);
+  const slider = () => view.root.findByProps({ type: "range" });
+  assert.ok(button(view, "Return to run overview"));
+  for (const away of [{ initialFrame: undefined }, { active: false }]) {
+    await act(async () => slider().props.onChange({ target: { value: "13" } }));
+    assert.match(slider().props["aria-valuetext"], /Frame 113 /);
+    await act(async () => view.update(React.createElement(RunDetail, { ...props, ...away })));
+    await act(async () => view.update(React.createElement(RunDetail, props)));
+    assert.match(slider().props["aria-valuetext"], /Frame 112 /);
+  }
+});
+
 test("keyboard evidence return restores the finding and respects reduced motion", async t => {
   class Element {
     isConnected = true;
