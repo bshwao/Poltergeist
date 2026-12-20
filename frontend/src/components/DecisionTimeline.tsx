@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { api, ApiError } from "../services/api";
 import type { ControlInput, DecisionPage, DecisionRecord, DecisionSensor, TelemetryFrame } from "../types/generated";
 import { CameraFrame } from "./SimulationViewer";
@@ -94,18 +94,22 @@ export function DecisionTimeline({ simulationId, active, focus }: { simulationId
     const deadline = setTimeout(() => controller.abort(), target ? 30_000 : 12_000);
     setState({ key, loading: true });
     void (async () => {
-      let start = offset;
+      let start = offset, selection = 0;
       if (target) {
         const index = await locateFrame(target.frame, async at => {
           const data = await api.getDecisions(simulationId, { offset: at, limit: 1 }, { signal: controller.signal });
           return { total: data.total, items: data.records };
         }, controller.signal);
         if (index === null) throw new ApiError(`No recorded decision input exists at frame ${target.frame}. Inspect its telemetry evidence instead.`);
-        start = index;
+        selection = index % PAGE_SIZE;
+        start = index - selection;
       }
       if (controller.signal.aborted) return;
       const data = await api.getDecisions(simulationId, { offset: start, limit: PAGE_SIZE }, { signal: controller.signal });
-      if (current && !controller.signal.aborted) { setSelected(0); setState({ key, loading: false, data }); }
+      if (target && data.records[selection]?.frame !== target.frame) {
+        throw new ApiError(`Could not confirm decision input at frame ${target.frame}. No nearby action has been substituted.`);
+      }
+      if (current && !controller.signal.aborted) { setSelected(selection); setState({ key, loading: false, data }); }
     })().catch(error => {
       if (current) setState({ key, loading: false, error: controller.signal.aborted ? "Decision timeline timed out. Retry when the API is available."
         : error instanceof ApiError ? error.message : "Could not load decision evidence." });
@@ -115,7 +119,23 @@ export function DecisionTimeline({ simulationId, active, focus }: { simulationId
   const visible = state?.key === key ? state : null;
   const page = visible?.data;
   const record = page?.records[selected];
-  const move = (next: number) => { setDismissedFocus(focus?.token ?? null); setOffset(next); setSelected(0); };
+  const firstDecision = useRef<HTMLButtonElement>(null);
+  const pendingPage = useRef<{ id: string; offset: number } | null>(null);
+  useEffect(() => {
+    const pending = pendingPage.current;
+    if (!pending) return;
+    if (!active || target || pending.id !== simulationId || visible?.error) {
+      pendingPage.current = null;
+    } else if (page?.offset === pending.offset) {
+      pendingPage.current = null;
+      const button = firstDecision.current;
+      if (button && button.ownerDocument.activeElement === button.ownerDocument.body) button.focus();
+    }
+  }, [active, page, simulationId, target, visible?.error]);
+  const move = (next: number) => {
+    pendingPage.current = { id: simulationId, offset: next };
+    setDismissedFocus(focus?.token ?? null); setOffset(next); setSelected(0);
+  };
   return <section className="panel decision-timeline" aria-labelledby={`${prefix}-title`}>
     <div className="panel-header"><div><p className="eyebrow">DECISION EVIDENCE</p><h2 id={`${prefix}-title`}>Inputs, decisions &amp; outcomes</h2><p>Review the input before an action alongside the following measured frame.</p></div>
       <button className="button secondary small" disabled={!active || visible?.loading} onClick={() => { setSelected(0); setAttempt(value => value + 1); }}>Refresh timeline</button></div>
@@ -129,7 +149,7 @@ export function DecisionTimeline({ simulationId, active, focus }: { simulationId
         {page.reset && <details><summary>Delivered episode reset, route and sensor calibration</summary><pre>{JSON.stringify(page.reset, null, 2)}</pre></details>}
         {page.total === 0 && <p>No decision inputs were recorded before this run ended.</p>}
         {page.records.length > 0 && <><div className="table-scroll"><table className="data-table"><caption className="sr-only">Decision inputs {page.offset + 1}–{page.offset + page.records.length}</caption><thead><tr><th>Input frame</th><th>Time</th><th>State</th><th>Agent maneuver</th><th>Interventions</th></tr></thead>
-          <tbody>{page.records.map((item, index) => <tr key={item.frame} className={selected === index ? "selected-row" : undefined}><th scope="row"><button className="button secondary small" aria-pressed={selected === index} onClick={() => setSelected(index)}>Frame {item.frame}</button></th><td>{number(item.time_s)} s</td><td>{item.status}</td><td>{item.agent_result?.diagnostics?.maneuver ?? "Not reported"}</td><td>{item.interventions.length}</td></tr>)}</tbody></table></div>
+          <tbody>{page.records.map((item, index) => <tr key={item.frame} className={selected === index ? "selected-row" : undefined}><th scope="row"><button className="button secondary small" ref={index === 0 ? firstDecision : undefined} aria-pressed={selected === index} onClick={() => setSelected(index)}>Frame {item.frame}</button></th><td>{number(item.time_s)} s</td><td>{item.status}</td><td>{item.agent_result?.diagnostics?.maneuver ?? "Not reported"}</td><td>{item.interventions.length}</td></tr>)}</tbody></table></div>
           <div className="pagination"><button className="button secondary small" disabled={!active || page.offset === 0} onClick={() => move(Math.max(0, page.offset - PAGE_SIZE))}>Previous decisions</button><span>{page.offset + 1}–{page.offset + page.records.length} of {page.total} inputs</span><button className="button secondary small" disabled={!active || page.offset + page.records.length >= page.total} onClick={() => move(page.offset + PAGE_SIZE)}>Next decisions</button></div>
         </>}
         {record && <DecisionDetail key={`${simulationId}/${record.frame}`} record={record} before={page.telemetry[selected]} after={page.telemetry[selected + 1]} page={page} active={active} />}

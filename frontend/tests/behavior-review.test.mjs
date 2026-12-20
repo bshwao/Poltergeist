@@ -229,9 +229,19 @@ test("finding opens a native decision beyond the first page and manual paging st
   const calls = []; api.getDecisions = async (id, query) => { calls.push(query); return decisions(query); };
   const view = await mount(t, DecisionTimeline, { focus: { frame: 112, token: 1 } });
   assert.match(text(view.root), /Input 112 → result 113/); assert.match(text(view.root), /Opened supporting decision input at native frame 112/);
-  assert.ok(calls.some(q => q.offset === 12 && q.limit === 10));
-  await click(view, "Previous decisions"); assert.match(text(view.root), /Input 102 → result 103/);
-  await click(view, "Next decisions"); assert.match(text(view.root), /Input 112 → result 113/);
+  assert.ok(calls.some(q => q.offset === 10 && q.limit === 10));
+  assert.equal(button(view, "Frame 112").props["aria-pressed"], true);
+  await click(view, "Previous decisions"); assert.match(text(view.root), /Input 100 → result 101/);
+  await click(view, "Next decisions"); assert.match(text(view.root), /Input 110 → result 111/);
+  await click(view, "Next decisions"); assert.match(text(view.root), /Input 120 → result 121/);
+  assert.equal(button(view, "Next decisions").props.disabled, true);
+});
+
+test("decision lookup rejects a changed page instead of showing a different action", async t => {
+  api.getDecisions = async (_, query) => query.limit === 1 ? decisions(query) : decisions({ ...query, offset: query.offset + 1 });
+  const view = await mount(t, DecisionTimeline, { focus: { frame: 112, token: 1 } });
+  assert.match(text(view.root), /Could not confirm decision input at frame 112/);
+  assert.doesNotMatch(text(view.root), /Input 113 →/);
 });
 
 test("missing decision frame does not substitute a nearby action", async t => {
