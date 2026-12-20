@@ -27,9 +27,15 @@ export function RegressionPanel({ operationId, active = true, available = true, 
   const [policy, setPolicy] = useState<RegressionPolicy | null>(null), [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(0), [pairPage, setPairPage] = useState(0);
   const supported = available && typeof client.getRegressionReport === "function";
-  const identity = policy ? JSON.stringify([operationId, policy]) : null;
+  const [reviewNumber, setReviewNumber] = useState(0);
+  // A new review must not briefly expose a cached download, even after undoing an edit.
+  const identity = policy ? JSON.stringify([operationId, policy, reviewNumber]) : null;
   const state = useLabReport(identity, active && supported, (_, signal) => client.getRegressionReport(operationId, policy!, { signal }), value => value.state !== "pending");
   const report = state.value;
+  function editPolicy() {
+    setPolicy(null);
+    setError(null);
+  }
   function review() {
     const minimumPairs = Number(minimum);
     if (!minimum.trim() || !Number.isInteger(minimumPairs) || minimumPairs < 2 || minimumPairs > 200) { setError("Choose a minimum of 2–200 matched pairs."); return; }
@@ -38,7 +44,8 @@ export function RegressionPanel({ operationId, active = true, available = true, 
     if (entries.some(([key, value]) => !thresholds[key].trim() || !Number.isFinite(value) || value < 0)) { setError("Thresholds must be finite, nonnegative measurements."); return; }
     const next: RegressionPolicy = { minimum_pairs: minimumPairs, thresholds: Object.fromEntries(entries) };
     setError(null); setPage(0); setPairPage(0);
-    if (JSON.stringify(next) === JSON.stringify(policy)) state.refresh(); else setPolicy(next);
+    setReviewNumber(value => value + 1);
+    setPolicy(next);
   }
   return <section className="lab-surface panel regression-agent" aria-label="Regression Agent">
     <div className="panel-header"><h2>Regression Agent</h2><span className="lab-tag">Frozen versions · matched evidence</span></div>
@@ -46,12 +53,21 @@ export function RegressionPanel({ operationId, active = true, available = true, 
       <p>Review this suite's recorded comparisons. To collect more evidence, choose controller versions in reference order, adjust a saved suite and launch it explicitly.</p>
       {!supported ? <p role="status">Update and reconnect the companion to enable regression review.</p> : <>
         <fieldset className="review-policy"><legend>Regression review policy</legend>
-          <label>Minimum observed matched pairs<input type="number" min="2" max="200" step="1" value={minimum} onChange={event => setMinimum(event.target.value)} /></label>
+          <label>Minimum observed matched pairs<input type="number" min="2" max="200" step="1" value={minimum} onChange={event => { editPolicy(); setMinimum(event.target.value); }} /></label>
           <div className="review-metric-options">{measurements.map(item => <div key={item.key}>
-            <label className="lab-check"><input type="checkbox" checked={selected.includes(item.key)} onChange={event => setSelected(previous => event.target.checked ? [...previous, item.key] : previous.filter(key => key !== item.key))} />{item.label}</label>
-            {selected.includes(item.key) && <label>Worsening threshold · {item.label} ({item.unit})<input type="number" min="0" step="any" value={thresholds[item.key]} onChange={event => setThresholds(previous => ({ ...previous, [item.key]: event.target.value }))} /></label>}
+            <label className="lab-check"><input type="checkbox" checked={selected.includes(item.key)} onChange={event => {
+              editPolicy();
+              const checked = event.target.checked;
+              setSelected(previous => checked ? [...previous, item.key] : previous.filter(key => key !== item.key));
+            }} />{item.label}</label>
+            {selected.includes(item.key) && <label>Worsening threshold · {item.label} ({item.unit})<input type="number" min="0" step="any" value={thresholds[item.key]} onChange={event => {
+              editPolicy();
+              const value = event.target.value;
+              setThresholds(previous => ({ ...previous, [item.key]: value }));
+            }} /></label>}
           </div>)}</div>
         </fieldset>
+        {reviewNumber > 0 && !policy && <p role="status">Settings changed. Review again to update the results and download.</p>}
         <button type="button" className="button secondary" disabled={!active || state.loading} onClick={review}>{state.loading ? "Reviewing matched evidence…" : "Review version regression"}</button>
       </>}
       {(error || state.error) && <p className="notice error-notice" role="alert">{error ?? state.error}{state.error && report && " Showing the previous review; the latest source could not be confirmed."}</p>}

@@ -104,6 +104,41 @@ test("Regression review uses an explicit policy and never launches another run",
   assert.match(text(view.toJSON()), /Sample spread/);
 });
 
+test("edits retire the previous regression export and late responses cannot restore it", async t => {
+  const requests = [];
+  const client = { getRegressionReport: async (_, policy, { signal }) => {
+    const pending = deferred();
+    requests.push({ ...pending, signal, policy });
+    await pending.promise;
+    return { ...fixture.regression, policy };
+  } };
+  const view = await render(t, RegressionPanel, { operationId: fixture.regression.operation_id, client });
+  const review = () => act(async () => button(view, "Review version regression").props.onClick());
+  const download = () => button(view, "Download regression review");
+  const change = (find, target) => act(async () => view.root.findAllByType("input").find(find).props.onChange({ target }));
+  await review();
+  await act(async () => requests[0].resolve());
+  assert.ok(download());
+  const minimum = node => node.props.max === "200";
+  await change(minimum, { value: "4" });
+  assert.equal(download(), undefined);
+  assert.match(text(view.toJSON()), /Settings changed/);
+  await change(minimum, { value: "3" });
+  await review();
+  assert.equal(download(), undefined);
+  await change(node => node.props.step === "any", { value: "7" });
+  assert.equal(requests[1].signal.aborted, true);
+  await act(async () => requests[1].resolve());
+  assert.equal(download(), undefined);
+  await review();
+  await act(async () => requests[2].resolve());
+  assert.equal(requests[2].policy.thresholds.severity, 7);
+  assert.ok(download());
+  await change(node => node.props.type === "checkbox", { checked: false });
+  assert.equal(download(), undefined);
+  assert.equal(requests.length, 3);
+});
+
 test("invalid review policies are rejected before making a request", async t => {
   let calls = 0;
   const view = await render(t, RegressionPanel, { operationId: fixture.regression.operation_id,
